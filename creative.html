@@ -147,24 +147,8 @@ globalThis.tailwind.config = {
         <a href="#cta-banner" class="font-label text-label-lg text-light-on-surface hover:text-accent transition-colors duration-state-change">About</a>
       </nav>
 
-      <!-- Right: Definitive Icon Links (Hub + Capture) + Search + CTA + Mobile Menu -->
+      <!-- Right: Search + CTA + Mobile Menu -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Definitive Icon-Only Switcher: Hub & Capture -->
-        <div class="flex items-center gap-1 p-1 rounded-full bg-light-outline/80 border border-light-outline">
-          <a href="index.html" title="Hub" aria-label="Go to Hub" class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="8" height="16" rx="2"/>
-              <rect x="13" y="4" width="8" height="16" rx="2"/>
-            </svg>
-          </a>
-          <a href="photography.html" title="Capture — Photography" aria-label="Go to Capture Photography" class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full text-light-on-surface hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-              <circle cx="12" cy="13" r="4"/>
-            </svg>
-          </a>
-        </div>
-
         <button id="open-search-btn" type="button" aria-label="Search portfolio" class="inline-flex items-center justify-center w-10 h-10 md:w-11 md:h-11 rounded-full bg-light-outline text-light-on-surface hover:bg-light-on-surface hover:text-light-on-primary transition-colors duration-state-change">
           <span class="material-symbols-outlined text-[18px] md:text-headline-sm" aria-hidden="true">search</span>
         </button>
@@ -542,8 +526,23 @@ globalThis.tailwind.config = {
         </div>
 
       </div>
-      <div class="border-t border-dark-outline pt-4 text-xs text-dark-on-surface-variant text-center sm:text-left">
+      <div class="border-t border-dark-outline pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dark-on-surface-variant">
         <span>© 2026 HARI ART Creator — Harith Nirmal. All rights reserved.</span>
+        <!-- Definitive Icon-Only Cross-Page Switcher (Hub & Capture) -->
+        <div class="flex items-center gap-1.5 p-1 rounded-full bg-dark-surface-container border border-dark-outline">
+          <a href="index.html" title="Hub" aria-label="Go to Hub" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-dark-on-surface hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="8" height="16" rx="2"/>
+              <rect x="13" y="4" width="8" height="16" rx="2"/>
+            </svg>
+          </a>
+          <a href="photography.html" title="Capture — Photography" aria-label="Go to Capture Photography" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-dark-on-surface hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </footer>

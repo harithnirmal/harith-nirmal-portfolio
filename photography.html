@@ -68,28 +68,8 @@
                 </a>
             </nav>
 
-            <!-- Definitive Icon-Only Switcher (Hub + Creator) & Official Social Icons -->
-            <div class="flex flex-col items-center gap-4 w-full px-2">
-                <!-- Definitive Page Switcher Icons (Only place linking to Hub & Creator on Desktop) -->
-                <div class="flex flex-col group-hover:flex-row items-center justify-center gap-2 border-t border-white/15 pt-4 w-full">
-                    <a href="index.html" title="Hub" aria-label="Go to Hub"
-                        class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black hover:border-white transition-colors">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="4" width="8" height="16" rx="2"/>
-                            <rect x="13" y="4" width="8" height="16" rx="2"/>
-                        </svg>
-                    </a>
-                    <a href="creative.html" title="Creator" aria-label="Go to Creator"
-                        class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/20 text-white/80 hover:bg-[#F26419] hover:text-white hover:border-[#F26419] transition-colors">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
-                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
-                            <path d="M2 2l7.586 7.586"/>
-                            <circle cx="11" cy="11" r="2"/>
-                        </svg>
-                    </a>
-                </div>
-
+            <!-- Official Social Icons -->
+            <div class="flex flex-col items-center gap-6 w-full px-2">
                 <!-- Social Icons on Sidebar Hover -->
                 <div
                     class="flex items-center justify-center gap-3 opacity-0 transition-all duration-300 group-hover:opacity-100 delay-100">
@@ -106,28 +86,9 @@
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                     </a>
                 </div>
+                <div class="h-12 w-[1px] bg-gradient-to-b from-white/40 to-transparent"></div>
             </div>
         </aside>
-
-        <!-- Mobile Top-Left Definitive Icon-Only Switcher (Hub + Creator) -->
-        <div class="fixed top-5 left-5 z-[70] md:hidden flex items-center gap-1 p-1 rounded-full bg-black/55 backdrop-blur-xl border border-white/20">
-            <a href="index.html" title="Hub" aria-label="Go to Hub"
-                class="inline-flex items-center justify-center w-9 h-9 rounded-full text-white/85 active:bg-white active:text-black transition-colors">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="4" width="8" height="16" rx="2"/>
-                    <rect x="13" y="4" width="8" height="16" rx="2"/>
-                </svg>
-            </a>
-            <a href="creative.html" title="Creator" aria-label="Go to Creator"
-                class="inline-flex items-center justify-center w-9 h-9 rounded-full text-white/85 active:bg-[#F26419] active:text-white transition-colors">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 19l7-7 3 3-7 7-3-3z"/>
-                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
-                    <path d="M2 2l7.586 7.586"/>
-                    <circle cx="11" cy="11" r="2"/>
-                </svg>
-            </a>
-        </div>
 
         <!-- Mobile Menu Button -->
         <button id="mobile-menu-btn" aria-label="Toggle Menu"
@@ -427,9 +388,28 @@
                                     <span class="text-neutral-400">Sri Lanka · Available Worldwide</span>
                                 </div>
                             </div>
-                            <div class="mt-10 md:mt-12 text-[10px] text-neutral-400 uppercase tracking-widest text-center sm:text-right">
-                                © 2026 Hari Art Photography — Harith Nirmal
-                            </div>
+                            <footer class="mt-10 md:mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-neutral-400 uppercase tracking-widest">
+                                <span>© 2026 Hari Art Photography — Harith Nirmal</span>
+                                <!-- Definitive Icon-Only Cross-Page Switcher (Hub & Creator) -->
+                                <div class="flex items-center gap-1.5 p-1 rounded-full bg-white/5 border border-white/15">
+                                    <a href="index.html" title="Hub" aria-label="Go to Hub"
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-full text-white/85 hover:bg-white hover:text-black transition-colors">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="3" y="4" width="8" height="16" rx="2"/>
+                                            <rect x="13" y="4" width="8" height="16" rx="2"/>
+                                        </svg>
+                                    </a>
+                                    <a href="creative.html" title="Creator" aria-label="Go to Creator"
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-full text-white/85 hover:bg-[#F26419] hover:text-white transition-colors">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                                            <path d="M2 2l7.586 7.586"/>
+                                            <circle cx="11" cy="11" r="2"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </footer>
                         </div>
                     </div>
                 </div>
