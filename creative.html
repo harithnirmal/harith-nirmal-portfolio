@@ -14,8 +14,8 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'accent': '#C6F135',
-        'on-accent': '#141414',
+        'accent': '#F26419',
+        'on-accent': '#FFFFFF',
         'light-primary': '#141414',
         'light-on-primary': '#FFFFFF',
         'light-surface': '#FAF9F6',
@@ -131,16 +131,11 @@ globalThis.tailwind.config = {
   <!-- 1. TOP NAVIGATION BAR -->
   <header class="sticky top-0 w-full z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline/60">
     <div class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
-      <!-- Left: Back to Hub Brand Badge -->
+      <!-- Left: Brand Badge -->
       <div class="flex items-center gap-3">
-        <a href="index.html" title="Back to Harith Nirmal Hub" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:opacity-80 transition-opacity duration-state-change">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:opacity-80 transition-opacity duration-state-change">
           <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-label-sm tracking-tight">HART</span>
           <span class="font-headline text-headline-sm tracking-tight">HARI ART</span>
-        </a>
-        <span class="hidden sm:inline-block text-light-outline">/</span>
-        <a href="photography.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-light-outline/80 text-light-on-surface-variant hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
-          <span>Photography</span>
-          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
         </a>
       </div>
 
@@ -178,14 +173,6 @@ globalThis.tailwind.config = {
         <a href="#creative-disciplines" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline/60">Branding</a>
         <a href="#recent-releases" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline/60">Social Media</a>
         <a href="#cta-banner" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline/60">About</a>
-        <a href="photography.html" class="font-label text-label-lg py-2 border-b border-light-outline/60 flex items-center justify-between">
-          <span>Switch to Photography</span>
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
-        </a>
-        <a href="index.html" class="font-label text-label-lg py-2 text-light-on-surface-variant flex items-center justify-between">
-          <span>Back to Split-Screen Hub</span>
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
-        </a>
         <button type="button" data-open-inquiry class="mt-2 inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
           <span>Start a Project</span>
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
@@ -202,11 +189,6 @@ globalThis.tailwind.config = {
 
         <!-- Left Column (45% ~ 5 cols) -->
         <div class="lg:col-span-5 flex flex-col items-start gap-gutter-lg">
-          <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors">
-            <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
-            <span>Harith Nirmal · Creator</span>
-          </a>
-
           <h1 class="font-display text-display-hero-mobile md:text-display-hero text-light-on-surface text-balance">
             Crafted Brand &amp; Digital Visuals
           </h1>
@@ -215,19 +197,12 @@ globalThis.tailwind.config = {
             Brand Identity. Logo Design. Strategic Marketing.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="#featured-work" class="inline-flex items-center gap-gutter-md pl-gutter-lg pr-gutter-xs py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
-              <span>Explore portfolio</span>
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-primary" aria-hidden="true">
-                <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
-              </span>
-            </a>
-
-            <a href="photography.html" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface font-label text-label-lg hover:border-light-primary transition-colors duration-state-change">
-              <span>Photography</span>
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
-            </a>
-          </div>
+          <a href="#featured-work" class="inline-flex items-center gap-gutter-md pl-gutter-lg pr-gutter-xs py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+            <span>Explore portfolio</span>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-primary" aria-hidden="true">
+              <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
+            </span>
+          </a>
         </div>
 
         <!-- Right Column (55% ~ 7 cols: Continuously Moving 3-Column Vertical Bento Reel) -->
@@ -640,7 +615,7 @@ globalThis.tailwind.config = {
           <option value="Complete Brand + Photography Package">Complete Brand + Photography Package</option>
         </select>
         <textarea id="inq-brief" rows="3" required placeholder="Briefly describe your goals, timeline, or deliverables..." class="w-full rounded-sm border border-light-outline bg-light-surface px-4 py-3 text-body-md focus:border-light-primary focus:ring-0"></textarea>
-        <div id="inq-status" hidden class="p-3 rounded-sm bg-accent/25 text-on-accent text-sm font-medium"></div>
+        <div id="inq-status" hidden class="p-3 rounded-sm bg-accent/15 border border-accent/30 text-light-on-surface text-sm font-medium"></div>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
           <a href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-light-on-surface-variant hover:text-light-on-surface">Or chat on WhatsApp (075 075 0252) →</a>
           <button type="submit" class="inline-flex items-center gap-2 pl-5 pr-2 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
