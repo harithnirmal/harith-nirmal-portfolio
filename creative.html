@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HARI ART — Brand Identity &amp; Digital Creative Studio</title>
-  <meta name="description" content="HARI ART by Harith Nirmal — Brand identity, logo design, packaging, print, and strategic social media visuals.">
+  <title>HARI ART — Creator</title>
+  <meta name="description" content="HARI ART Creator by Harith Nirmal — Brand identity, logo design, packaging, print, UI, and strategic social media visuals.">
   <link rel="icon" type="image/png" href="assets/photography/logo/logo.png">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -84,6 +84,46 @@ globalThis.tailwind.config = {
       box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
     }
     [hidden] { display: none !important; }
+
+    /* Animated 3-Column Hero Bento Reel */
+    @keyframes heroReelUp {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(0, -50%, 0); }
+    }
+    @keyframes heroReelDown {
+      0% { transform: translate3d(0, -50%, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    .hero-track-up {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      animation: heroReelUp 28s linear infinite;
+    }
+    .hero-track-down {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      animation: heroReelDown 34s linear infinite;
+    }
+    .hero-track-up-alt {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      animation: heroReelUp 31s linear infinite;
+    }
+    .hero-reel-container:hover .hero-track-up,
+    .hero-reel-container:hover .hero-track-down,
+    .hero-reel-container:hover .hero-track-up-alt {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-track-up,
+      .hero-track-down,
+      .hero-track-up-alt {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent min-h-screen flex flex-col">
@@ -156,7 +196,7 @@ globalThis.tailwind.config = {
 
   <main class="flex-1">
 
-    <!-- 2. HERO SECTION (Split Layout: 45% Left / 55% Right 3-Column Vertical Reel) -->
+    <!-- 2. HERO SECTION (Split Layout: 45% Left / 55% Right Animated 3-Column Vertical Reel) -->
     <section id="top" class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin pt-gutter-lg pb-section">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
@@ -164,7 +204,7 @@ globalThis.tailwind.config = {
         <div class="lg:col-span-5 flex flex-col items-start gap-gutter-lg">
           <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors">
             <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
-            <span>Harith Nirmal · Hub</span>
+            <span>Harith Nirmal · Creator</span>
           </a>
 
           <h1 class="font-display text-display-hero-mobile md:text-display-hero text-light-on-surface text-balance">
@@ -190,42 +230,26 @@ globalThis.tailwind.config = {
           </div>
         </div>
 
-        <!-- Right Column (55% ~ 7 cols: 3-Column Vertical Bento Reel) -->
-        <div class="lg:col-span-7 relative h-[460px] md:h-[580px] overflow-hidden rounded-xl">
-          <!-- 3-Column Grid with outer columns slightly cropped at edges -->
-          <div class="grid grid-cols-3 gap-gutter-md -mx-10 md:-mx-12 h-full items-center">
-            <!-- Left Cropped Column -->
-            <div class="flex flex-col gap-gutter-md -mt-8">
-              <div class="aspect-[4/5] rounded-md overflow-hidden bg-light-surface-container border border-light-outline">
-                <img src="assets/creative/image_1.png" alt="Little Looms pastel kids apparel logo and yellow sweatshirt mockup" class="w-full h-full object-cover">
-              </div>
-              <div class="aspect-[4/5] rounded-md overflow-hidden bg-light-surface-container border border-light-outline">
-                <img src="assets/creative/image_2.png" alt="Minimalist business cards and printed hang-tag packaging" class="w-full h-full object-cover">
-              </div>
+        <!-- Right Column (55% ~ 7 cols: Continuously Moving 3-Column Vertical Bento Reel) -->
+        <div class="hero-reel-container lg:col-span-7 relative h-[480px] md:h-[580px] overflow-hidden rounded-xl">
+          <!-- 3-Column Moving Grid with outer columns slightly cropped at edges -->
+          <div class="grid grid-cols-3 gap-gutter-md -mx-8 md:-mx-12 h-full overflow-hidden">
+
+            <!-- Left Column (Scrolls UP seamlessly) -->
+            <div class="overflow-hidden h-full">
+              <div id="hero-col-1" class="hero-track-up"></div>
             </div>
 
-            <!-- Center Focal Column -->
-            <div class="flex flex-col gap-gutter-md">
-              <div class="aspect-[4/5] rounded-md overflow-hidden bg-dark-surface-container border border-light-outline">
-                <img src="assets/creative/image_3.png" alt="Hari Art Photography sleek monochrome HN monogram flat-lay with cameras" class="w-full h-full object-cover">
-              </div>
-              <div class="aspect-[4/5] rounded-md overflow-hidden bg-light-surface-container border border-light-outline">
-                <img src="assets/creative/image_4.png" alt="Roo Dhari Batik vibrant traditional-modern batik bird emblem" class="w-full h-full object-cover">
-              </div>
-              <div class="aspect-[4/5] rounded-md overflow-hidden bg-light-surface-container border border-light-outline">
-                <img src="assets/creative/image_5.png" alt="Wareswander misty olive-and-cream monumental W monogram" class="w-full h-full object-cover">
-              </div>
+            <!-- Center Focal Column (Scrolls DOWN seamlessly) -->
+            <div class="overflow-hidden h-full">
+              <div id="hero-col-2" class="hero-track-down"></div>
             </div>
 
-            <!-- Right Cropped Column -->
-            <div class="flex flex-col gap-gutter-md -mt-12">
-              <div class="aspect-[4/5] rounded-md overflow-hidden bg-light-surface-container border border-light-outline">
-                <img src="assets/creative/image_6.png" alt="Tag Pulse bold social media campaign flyers and smartphone mockup" class="w-full h-full object-cover">
-              </div>
-              <div class="aspect-[4/5] rounded-md overflow-hidden bg-light-surface-container border border-light-outline">
-                <img src="assets/creative/image_5.png" alt="Wareswander brand stationery and dark cards" class="w-full h-full object-cover">
-              </div>
+            <!-- Right Column (Scrolls UP seamlessly) -->
+            <div class="overflow-hidden h-full">
+              <div id="hero-col-3" class="hero-track-up-alt"></div>
             </div>
+
           </div>
 
           <!-- Top & Bottom Gradient Fades blending seamlessly into #FAF9F6 -->
@@ -233,11 +257,11 @@ globalThis.tailwind.config = {
           <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-light-surface to-transparent z-10" aria-hidden="true"></div>
 
           <!-- Floating Social Proof Badge (Upper-Right) -->
-          <div class="absolute top-gutter-lg right-gutter-md md:right-gutter-lg z-20 bg-light-surface-container border border-light-outline rounded-full px-gutter-md py-gutter-sm flex items-center gap-gutter-md shadow-sm">
+          <div class="absolute top-gutter-lg right-gutter-md md:right-gutter-lg z-20 bg-light-surface-container/95 backdrop-blur-md border border-light-outline rounded-full px-gutter-md py-gutter-sm flex items-center gap-gutter-md shadow-sm">
             <div class="flex items-center -space-x-2">
-              <img src="assets/creative/image_4.png" alt="Roo Dhari Batik avatar" class="w-8 h-8 rounded-full object-cover border-2 border-light-surface-container">
-              <img src="assets/creative/image_5.png" alt="Wareswander avatar" class="w-8 h-8 rounded-full object-cover border-2 border-light-surface-container">
-              <img src="assets/creative/image_1.png" alt="Little Looms avatar" class="w-8 h-8 rounded-full object-cover border-2 border-light-surface-container">
+              <img src="assets/creative/projects/roo-dhari-logo.jpg" alt="Roo Dhari Batik avatar" class="w-8 h-8 rounded-full object-cover border-2 border-light-surface-container">
+              <img src="assets/creative/projects/wareswander-logo.jpg" alt="WaresWander avatar" class="w-8 h-8 rounded-full object-cover border-2 border-light-surface-container">
+              <img src="assets/creative/projects/little-looms-logo.jpg" alt="Little Looms avatar" class="w-8 h-8 rounded-full object-cover border-2 border-light-surface-container">
             </div>
             <div class="flex flex-col leading-tight pr-gutter-xs">
               <span class="font-headline text-headline-sm text-light-on-surface tabular-nums">50+</span>
@@ -260,6 +284,9 @@ globalThis.tailwind.config = {
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
               Identities shaping growing brands
             </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Click any brand to explore its full multi-slide visual identity, concept, and mockups.
+            </p>
           </div>
 
           <a href="#recent-releases" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors mt-gutter-lg">
@@ -269,11 +296,12 @@ globalThis.tailwind.config = {
 
         <!-- Column 2: Roo Dhari Batik • Brand Identity & Packaging -->
         <button type="button" data-project-id="roo-dhari" class="text-left group relative aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          <img src="assets/creative/image_7.png" alt="Roo Dhari Batik vibrant logo and luxury shopping bag mockup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
+          <img src="assets/creative/projects/roo-dhari-hangtags.jpg" alt="Roo Dhari Batik hangtags and vibrant Sri Lankan batik fabric" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-transparent" aria-hidden="true"></div>
+          <span class="absolute top-gutter-md left-gutter-md px-3 py-1 rounded-full bg-dark-surface/70 backdrop-blur-sm text-[11px] font-semibold text-dark-on-surface">5 Slides</span>
           <div class="absolute inset-x-0 bottom-0 p-gutter-lg flex items-end justify-between gap-gutter-sm">
             <div class="flex items-center gap-gutter-sm min-w-0">
-              <img src="assets/creative/image_4.png" alt="Roo Dhari Batik emblem" class="w-9 h-9 shrink-0 rounded-full object-cover border border-dark-outline">
+              <img src="assets/creative/projects/roo-dhari-logo.jpg" alt="Roo Dhari Batik emblem" class="w-9 h-9 shrink-0 rounded-full object-cover border border-dark-outline">
               <div class="flex flex-col min-w-0">
                 <span class="font-headline text-headline-sm text-dark-on-surface leading-snug">Roo Dhari Batik</span>
                 <span class="font-body text-body-md text-dark-on-surface-variant leading-snug">Brand Identity &amp; Packaging</span>
@@ -285,15 +313,16 @@ globalThis.tailwind.config = {
           </div>
         </button>
 
-        <!-- Column 3: Wareswander • Logo & Visual System -->
+        <!-- Column 3: WaresWander • Logo & Visual System -->
         <button type="button" data-project-id="wareswander" class="text-left group relative aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          <img src="assets/creative/image_8.png" alt="Wareswander misty landscape, ornate W monogram and dark business cards" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
+          <img src="assets/creative/projects/wareswander-logo.jpg" alt="WaresWander monumental ornate W monogram over misty pine forest" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-transparent" aria-hidden="true"></div>
+          <span class="absolute top-gutter-md left-gutter-md px-3 py-1 rounded-full bg-dark-surface/70 backdrop-blur-sm text-[11px] font-semibold text-dark-on-surface">5 Slides</span>
           <div class="absolute inset-x-0 bottom-0 p-gutter-lg flex items-end justify-between gap-gutter-sm">
             <div class="flex items-center gap-gutter-sm min-w-0">
-              <img src="assets/creative/image_5.png" alt="Wareswander monogram" class="w-9 h-9 shrink-0 rounded-full object-cover border border-dark-outline">
+              <img src="assets/creative/projects/wareswander-cards.jpg" alt="WaresWander cards" class="w-9 h-9 shrink-0 rounded-full object-cover border border-dark-outline">
               <div class="flex flex-col min-w-0">
-                <span class="font-headline text-headline-sm text-dark-on-surface leading-snug">Wareswander</span>
+                <span class="font-headline text-headline-sm text-dark-on-surface leading-snug">WaresWander</span>
                 <span class="font-body text-body-md text-dark-on-surface-variant leading-snug">Logo &amp; Visual System</span>
               </div>
             </div>
@@ -305,11 +334,12 @@ globalThis.tailwind.config = {
 
         <!-- Column 4: Little Looms • Kids Apparel Branding -->
         <button type="button" data-project-id="little-looms" class="text-left group relative aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          <img src="assets/creative/image_9.png" alt="Little Looms soft pastel logo, hang tags and warm yellow sweatshirt" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
+          <img src="assets/creative/projects/little-looms-hangtag.jpg" alt="Little Looms woven garment hangtag and pastel palette" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-transparent" aria-hidden="true"></div>
+          <span class="absolute top-gutter-md left-gutter-md px-3 py-1 rounded-full bg-dark-surface/70 backdrop-blur-sm text-[11px] font-semibold text-dark-on-surface">5 Slides</span>
           <div class="absolute inset-x-0 bottom-0 p-gutter-lg flex items-end justify-between gap-gutter-sm">
             <div class="flex items-center gap-gutter-sm min-w-0">
-              <img src="assets/creative/image_1.png" alt="Little Looms logo" class="w-9 h-9 shrink-0 rounded-full object-cover border border-dark-outline">
+              <img src="assets/creative/projects/little-looms-logo.jpg" alt="Little Looms logo" class="w-9 h-9 shrink-0 rounded-full object-cover border border-dark-outline">
               <div class="flex flex-col min-w-0">
                 <span class="font-headline text-headline-sm text-dark-on-surface leading-snug">Little Looms</span>
                 <span class="font-body text-body-md text-dark-on-surface-variant leading-snug">Kids Apparel Branding</span>
@@ -328,11 +358,15 @@ globalThis.tailwind.config = {
     <section id="creative-disciplines" class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
-        <!-- Left Column: Hari Art Photography Brand Identity with Lime-Green Accent -->
+        <!-- Left Column: Real Hari Art Photography Brand Signage & Business Cards -->
         <div class="lg:col-span-4">
-          <div class="relative aspect-square rounded-xl overflow-hidden bg-light-surface-container border border-light-outline">
-            <img src="assets/creative/image_10.png" alt="Hari Art Photography monochrome identity with matte black cards, signage and HN monogram framed with lime green accent" class="w-full h-full object-cover">
-          </div>
+          <button type="button" data-project-id="hari-art-photo" class="group relative block w-full aspect-square rounded-xl overflow-hidden bg-dark-surface-container border border-light-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="assets/creative/projects/hari-art-signage.jpg" alt="Hari Art Photography matte black signage and embossed business cards" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-dark-surface/90 to-transparent text-left">
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-accent">Brand Case Study</span>
+              <p class="font-headline text-sm text-dark-on-surface">Hari Art Photography — 4 Slides</p>
+            </div>
+          </button>
         </div>
 
         <!-- Middle Column: Copy + Outlined Pill Button -->
@@ -356,7 +390,7 @@ globalThis.tailwind.config = {
         <div class="lg:col-span-4 flex flex-col gap-gutter-md">
           <button type="button" data-open-inquiry data-service="Brand Identity & Logos" class="text-left group flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-light-primary transition-colors duration-state-change">
             <div class="flex items-center gap-gutter-md">
-              <img src="assets/creative/image_3.png" alt="Brand Identity and Logos" class="w-12 h-12 shrink-0 rounded-full object-cover">
+              <img src="assets/creative/projects/hari-art-flatlay.jpg" alt="Brand Identity and Logos" class="w-12 h-12 shrink-0 rounded-full object-cover">
               <div class="flex flex-col">
                 <span class="font-headline text-headline-sm text-light-on-surface">Brand Identity &amp; Logos</span>
                 <span class="font-body text-body-md text-light-on-surface-variant">Complete visual systems</span>
@@ -369,7 +403,7 @@ globalThis.tailwind.config = {
 
           <button type="button" data-open-inquiry data-service="Social Media & Flyers" class="text-left group flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-light-primary transition-colors duration-state-change">
             <div class="flex items-center gap-gutter-md">
-              <img src="assets/creative/image_11.png" alt="Social Media and Flyers" class="w-12 h-12 shrink-0 rounded-full object-cover">
+              <img src="assets/creative/projects/tag-pulse-ig-posts.jpg" alt="Social Media and Flyers" class="w-12 h-12 shrink-0 rounded-full object-cover">
               <div class="flex flex-col">
                 <span class="font-headline text-headline-sm text-light-on-surface">Social Media &amp; Flyers</span>
                 <span class="font-body text-body-md text-light-on-surface-variant">High-converting digital ads</span>
@@ -382,7 +416,7 @@ globalThis.tailwind.config = {
 
           <button type="button" data-open-inquiry data-service="Packaging & Print" class="text-left group flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-light-primary transition-colors duration-state-change">
             <div class="flex items-center gap-gutter-md">
-              <img src="assets/creative/image_12.png" alt="Packaging and Print" class="w-12 h-12 shrink-0 rounded-full object-cover">
+              <img src="assets/creative/projects/roo-dhari-cards.jpg" alt="Packaging and Print" class="w-12 h-12 shrink-0 rounded-full object-cover">
               <div class="flex flex-col">
                 <span class="font-headline text-headline-sm text-light-on-surface">Packaging &amp; Print</span>
                 <span class="font-body text-body-md text-light-on-surface-variant">Tags, bags &amp; business cards</span>
@@ -395,10 +429,10 @@ globalThis.tailwind.config = {
 
           <button type="button" data-open-inquiry data-service="Concept & Visual Direction" class="text-left group flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-light-primary transition-colors duration-state-change">
             <div class="flex items-center gap-gutter-md">
-              <img src="assets/creative/image_5.png" alt="Concept and Visual Direction" class="w-12 h-12 shrink-0 rounded-full object-cover">
+              <img src="assets/creative/projects/wareswander-mobile-ui.jpg" alt="UI and Visual Direction" class="w-12 h-12 shrink-0 rounded-full object-cover">
               <div class="flex flex-col">
-                <span class="font-headline text-headline-sm text-light-on-surface">Concept &amp; Visual Direction</span>
-                <span class="font-body text-body-md text-light-on-surface-variant">Moodboards &amp; typography</span>
+                <span class="font-headline text-headline-sm text-light-on-surface">UI &amp; Visual Direction</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Web, mobile &amp; moodboards</span>
               </div>
             </div>
             <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface text-light-on-surface group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-state-change" aria-hidden="true">
@@ -429,111 +463,41 @@ globalThis.tailwind.config = {
               </span>
             </button>
             <a href="photography.html" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-full border border-dark-outline text-dark-on-surface font-label text-label-lg hover:border-accent hover:text-accent transition-colors duration-state-change">
-              <span>Visit Photography Studio</span>
+              <span>Visit Photography</span>
               <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
             </a>
           </div>
         </div>
 
-        <!-- Right Side: Moody Dark-Mode Brand Presentation with Lime-Green Highlights -->
+        <!-- Right Side: Real Dark Monochrome Hari Art Brand Presentation -->
         <div class="lg:col-span-5 h-72 md:h-96 relative">
-          <img src="assets/creative/image_13.png" alt="Moody dark-mode brand stationery, camera tools, and lime-green translucent light accents" class="w-full h-full object-cover">
+          <img src="assets/creative/projects/hari-art-flatlay.jpg" alt="Hari Art Photography monochrome HN monogram flat-lay with cameras" class="w-full h-full object-cover">
           <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-dark-surface-container to-transparent" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
-    <!-- 6. SECTION 5: RECENT RELEASES GRID -->
+    <!-- 6. SECTION 5: COMPLETE DELIVERABLES GALLERY WITH FILTERS -->
     <section id="recent-releases" class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section">
       <!-- Header Row -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
         <div class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">LATEST DELIVERABLES</span>
-          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Hot right now</h2>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">DIGITAL &amp; BRAND ARCHIVE</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Selected deliverables</h2>
         </div>
-        <a href="#featured-work" class="font-label text-label-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors">See featured work →</a>
+
+        <!-- Category Filter Pills -->
+        <div id="deliverable-filters" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-cat="all" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-light-primary text-light-on-primary transition-colors">All Work</button>
+          <button type="button" data-cat="Social Media" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-light-primary transition-colors">Social Media &amp; Flyers</button>
+          <button type="button" data-cat="Brand Identity" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-light-primary transition-colors">Brand Identity</button>
+          <button type="button" data-cat="Packaging" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-light-primary transition-colors">Packaging &amp; Print</button>
+          <button type="button" data-cat="Digital UI" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-light-primary transition-colors">Web &amp; App UI</button>
+        </div>
       </div>
 
-      <!-- 4-Column Card Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-
-        <!-- Card 1: Tag Pulse Campaign • Social Media & Flyers -->
-        <article class="group flex flex-col gap-gutter-md">
-          <div class="relative aspect-square rounded-lg overflow-hidden bg-light-surface-container border border-light-outline">
-            <button type="button" data-project-id="tag-pulse" class="block w-full h-full focus-visible:outline-none">
-              <img src="assets/creative/image_11.png" alt="Tag Pulse Campaign smartphone and wristband promo mockups" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
-            </button>
-            <button type="button" data-save-id="tag-pulse" aria-label="Save Tag Pulse Campaign" aria-pressed="false" class="save-btn absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-light-surface-container/85 text-light-on-surface flex items-center justify-center hover:bg-light-surface-container transition-colors">
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
-            </button>
-          </div>
-          <div class="flex items-center gap-gutter-sm px-gutter-xs">
-            <img src="assets/creative/image_6.png" alt="Tag Pulse icon" class="w-8 h-8 shrink-0 rounded-full object-cover">
-            <div class="flex flex-col">
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Tag Pulse Campaign</h3>
-              <span class="font-body text-body-md text-light-on-surface-variant">Social Media &amp; Flyers</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 2: Hari Art Photography • Monogram & Web UI -->
-        <article class="group flex flex-col gap-gutter-md">
-          <div class="relative aspect-square rounded-lg overflow-hidden bg-light-surface-container border border-light-outline">
-            <button type="button" data-project-id="hari-art-photo" class="block w-full h-full focus-visible:outline-none">
-              <img src="assets/creative/image_14.png" alt="Hari Art Photography desktop portfolio and dark signage" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
-            </button>
-            <button type="button" data-save-id="hari-art-photo" aria-label="Save Hari Art Photography" aria-pressed="false" class="save-btn absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-light-surface-container/85 text-light-on-surface flex items-center justify-center hover:bg-light-surface-container transition-colors">
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
-            </button>
-          </div>
-          <div class="flex items-center gap-gutter-sm px-gutter-xs">
-            <img src="assets/creative/image_3.png" alt="Hari Art Photography icon" class="w-8 h-8 shrink-0 rounded-full object-cover">
-            <div class="flex flex-col">
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Hari Art Photography</h3>
-              <span class="font-body text-body-md text-light-on-surface-variant">Monogram &amp; Web UI</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 3: Roo Dhari Batik • Print & Packaging -->
-        <article class="group flex flex-col gap-gutter-md">
-          <div class="relative aspect-square rounded-lg overflow-hidden bg-light-surface-container border border-light-outline">
-            <button type="button" data-project-id="roo-dhari-print" class="block w-full h-full focus-visible:outline-none">
-              <img src="assets/creative/image_12.png" alt="Roo Dhari Batik vibrant patterned cards and gift bag" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
-            </button>
-            <button type="button" data-save-id="roo-dhari-print" aria-label="Save Roo Dhari Batik" aria-pressed="false" class="save-btn absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-light-surface-container/85 text-light-on-surface flex items-center justify-center hover:bg-light-surface-container transition-colors">
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
-            </button>
-          </div>
-          <div class="flex items-center gap-gutter-sm px-gutter-xs">
-            <img src="assets/creative/image_4.png" alt="Roo Dhari Batik icon" class="w-8 h-8 shrink-0 rounded-full object-cover">
-            <div class="flex flex-col">
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Roo Dhari Batik</h3>
-              <span class="font-body text-body-md text-light-on-surface-variant">Print &amp; Packaging</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 4: Little Looms • Pattern & Hang Tags -->
-        <article class="group flex flex-col gap-gutter-md">
-          <div class="relative aspect-square rounded-lg overflow-hidden bg-light-surface-container border border-light-outline">
-            <button type="button" data-project-id="little-looms-tags" class="block w-full h-full focus-visible:outline-none">
-              <img src="assets/creative/image_15.png" alt="Little Looms pastel repeating typography and garment tag" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
-            </button>
-            <button type="button" data-save-id="little-looms-tags" aria-label="Save Little Looms" aria-pressed="false" class="save-btn absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-light-surface-container/85 text-light-on-surface flex items-center justify-center hover:bg-light-surface-container transition-colors">
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
-            </button>
-          </div>
-          <div class="flex items-center gap-gutter-sm px-gutter-xs">
-            <img src="assets/creative/image_1.png" alt="Little Looms icon" class="w-8 h-8 shrink-0 rounded-full object-cover">
-            <div class="flex flex-col">
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Little Looms</h3>
-              <span class="font-body text-body-md text-light-on-surface-variant">Pattern &amp; Hang Tags</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
+      <!-- 4-Column Dynamic Deliverables Grid -->
+      <div id="deliverables-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg"></div>
     </section>
 
   </main>
@@ -559,6 +523,9 @@ globalThis.tailwind.config = {
         <div class="flex flex-wrap items-center gap-gutter-md">
           <span class="font-label text-label-lg text-dark-on-surface-variant">Connect</span>
           <div class="flex items-center gap-gutter-sm">
+            <a href="https://www.facebook.com/hari.artcreator" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent transition-colors">
+              <span class="font-label text-label-sm">FB</span>
+            </a>
             <a href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent transition-colors">
               <span class="font-label text-label-sm">WA</span>
             </a>
@@ -567,9 +534,6 @@ globalThis.tailwind.config = {
             </a>
             <a href="photography.html" aria-label="Photography Portfolio" class="px-4 h-10 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent transition-colors">
               <span class="font-label text-label-sm">PHOTO</span>
-            </a>
-            <a href="index.html" aria-label="Split-Screen Hub" class="px-4 h-10 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent transition-colors">
-              <span class="font-label text-label-sm">HUB</span>
             </a>
           </div>
         </div>
@@ -587,7 +551,7 @@ globalThis.tailwind.config = {
 
       </div>
       <div class="border-t border-dark-outline pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-dark-on-surface-variant">
-        <span>© 2026 HARI ART — Harith Nirmal. All rights reserved.</span>
+        <span>© 2026 HARI ART Creator — Harith Nirmal. All rights reserved.</span>
         <div class="flex items-center gap-4">
           <a href="index.html" class="hover:text-dark-on-surface transition-colors">← Back to Hub</a>
           <a href="photography.html" class="hover:text-accent transition-colors">Photography Portfolio →</a>
@@ -596,21 +560,37 @@ globalThis.tailwind.config = {
     </div>
   </footer>
 
-  <!-- PROJECT CASE STUDY MODAL -->
-  <div id="project-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="relative w-full max-w-3xl bg-light-surface-container rounded-xl overflow-hidden shadow-2xl border border-light-outline grid grid-cols-1 md:grid-cols-2">
-      <button id="close-project-modal" type="button" aria-label="Close project preview" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-light-surface-container/90 border border-light-outline flex items-center justify-center text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors">
+  <!-- MULTI-SLIDE PROJECT CASE STUDY MODAL -->
+  <div id="project-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-4xl max-h-[92vh] bg-light-surface-container rounded-xl overflow-hidden shadow-2xl border border-light-outline grid grid-cols-1 md:grid-cols-12">
+      <button id="close-project-modal" type="button" aria-label="Close project preview" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-light-surface-container/95 border border-light-outline flex items-center justify-center text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors">
         <span class="material-symbols-outlined text-body-lg">close</span>
       </button>
-      <div class="aspect-square md:aspect-auto bg-dark-surface-container">
-        <img id="modal-project-img" src="" alt="" class="w-full h-full object-cover">
+
+      <!-- Left: Interactive Slide Viewer -->
+      <div class="md:col-span-7 bg-dark-surface-container relative flex flex-col justify-between">
+        <div class="relative aspect-square md:aspect-auto md:h-[440px] w-full flex items-center justify-center bg-dark-surface overflow-hidden">
+          <img id="modal-project-img" src="" alt="" class="w-full h-full object-contain">
+          <button id="modal-slide-prev" type="button" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-surface/75 text-dark-on-surface border border-dark-outline flex items-center justify-center hover:bg-dark-primary hover:text-dark-on-primary transition-colors">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button id="modal-slide-next" type="button" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-surface/75 text-dark-on-surface border border-dark-outline flex items-center justify-center hover:bg-dark-primary hover:text-dark-on-primary transition-colors">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+          <span id="modal-slide-counter" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-dark-surface/80 text-xs font-semibold text-dark-on-surface tabular-nums">1 / 1</span>
+        </div>
+        <!-- Thumbnail Strip -->
+        <div id="modal-thumbs" class="flex items-center gap-2 p-3 bg-dark-surface-container border-t border-dark-outline overflow-x-auto"></div>
       </div>
-      <div class="p-gutter-xl flex flex-col justify-between gap-gutter-md">
+
+      <!-- Right: Project Details -->
+      <div class="md:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-md overflow-y-auto">
         <div class="flex flex-col gap-3">
           <span id="modal-project-cat" class="font-label text-label-sm uppercase text-light-on-surface-variant"></span>
           <h3 id="modal-project-title" class="font-headline text-headline-md text-light-on-surface"></h3>
+          <span id="modal-slide-caption" class="text-xs font-semibold text-light-on-surface bg-light-surface border border-light-outline px-3 py-1 rounded-full w-fit"></span>
           <p id="modal-project-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
-          <div id="modal-project-tags" class="flex flex-wrap gap-2 mt-2"></div>
+          <div id="modal-project-tags" class="flex flex-wrap gap-2 mt-1"></div>
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-light-outline">
           <button id="modal-project-cta" type="button" class="inline-flex items-center gap-2 pl-5 pr-2 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
@@ -656,7 +636,7 @@ globalThis.tailwind.config = {
           <option value="Brand Identity & Logos">Brand Identity &amp; Logos</option>
           <option value="Social Media & Flyers">Social Media &amp; Flyers</option>
           <option value="Packaging & Print">Packaging &amp; Print</option>
-          <option value="Concept & Visual Direction">Concept &amp; Visual Direction</option>
+          <option value="UI & Visual Direction">UI &amp; Visual Direction</option>
           <option value="Complete Brand + Photography Package">Complete Brand + Photography Package</option>
         </select>
         <textarea id="inq-brief" rows="3" required placeholder="Briefly describe your goals, timeline, or deliverables..." class="w-full rounded-sm border border-light-outline bg-light-surface px-4 py-3 text-body-md focus:border-light-primary focus:ring-0"></textarea>
@@ -676,59 +656,133 @@ globalThis.tailwind.config = {
 
   <script>
     (function () {
+      // Complete Real Brand & Digital Design Case Studies (All 23 Real Assets)
       const PROJECTS = {
         'roo-dhari': {
-          title: 'Roo Dhari Batik',
+          title: 'Roo Dhari Batik (රූ දාරි බතික්)',
           category: 'Brand Identity & Packaging',
-          image: 'assets/creative/image_7.png',
-          description: 'A heritage-meets-modern visual identity celebrating Sri Lankan batik craftsmanship through a bespoke emblem, luxury retail shopping bags, and textured stationery.',
-          tags: ['Logo Design', 'Packaging', 'Color System', 'Print Collateral']
+          description: 'Channeling the vibrant spirit of Sri Lankan batik art. An intricate dance of abstract batik patterns infused with the elegance of a stylized bird, paired with custom Sinhala typography, luxury hangtags, business cards, and bespoke textile patterns.',
+          tags: ['Logo Design', 'Sinhala Typography', 'Packaging', 'Batik Patterns', 'Business Cards'],
+          slides: [
+            { src: 'assets/creative/projects/roo-dhari-hangtags.jpg', caption: 'Luxury Hangtags & Batik Fabric' },
+            { src: 'assets/creative/projects/roo-dhari-logo.jpg', caption: 'Primary Batik Bird Emblem & Wordmark' },
+            { src: 'assets/creative/projects/roo-dhari-cards.jpg', caption: 'Two-Sided Business Card Suite' },
+            { src: 'assets/creative/projects/roo-dhari-patterns.jpg', caption: 'Bespoke Batik Patterns & Mandala Palette' },
+            { src: 'assets/creative/projects/roo-dhari-concept.jpg', caption: 'Brand Concept & Story' }
+          ]
         },
         'wareswander': {
-          title: 'Wareswander',
-          category: 'Logo & Visual System',
-          image: 'assets/creative/image_8.png',
-          description: 'An atmospheric, adventure-driven visual identity featuring an ornate monumental W monogram, matte dark business cards, and cohesive brand typography.',
-          tags: ['Monogram', 'Brand Guidelines', 'Stationery', 'Art Direction']
+          title: 'WaresWander',
+          category: 'Logo, Visual System & Mobile UI',
+          description: 'Crafted around a monumental ornate "W" in Microsoft Himalaya embodying discovery and exploration. Designed as a versatile, scalable identity extending seamlessly across dark/cream stationery, custom iconography, mobile app screens, and social posts.',
+          tags: ['Monogram Logo', 'Mobile App UI', 'Stationery', 'Icon Set', 'Social Templates'],
+          slides: [
+            { src: 'assets/creative/projects/wareswander-logo.jpg', caption: 'Monumental W Monogram & Atmosphere' },
+            { src: 'assets/creative/projects/wareswander-cards.jpg', caption: 'Business Cards & Custom Iconography' },
+            { src: 'assets/creative/projects/wareswander-mobile-ui.jpg', caption: 'E-Commerce Mobile App UI Screens' },
+            { src: 'assets/creative/projects/wareswander-social.jpg', caption: 'Editorial Social Media Grid System' },
+            { src: 'assets/creative/projects/wareswander-concept.jpg', caption: 'Brand Concept Sheet' }
+          ]
         },
         'little-looms': {
           title: 'Little Looms',
           category: 'Kids Apparel Branding',
-          image: 'assets/creative/image_9.png',
-          description: 'Warm, approachable branding for a children\'s clothing line—pairing soft pastel tones with tactile woven labels, hang tags, and playful garment mockups.',
-          tags: ['Apparel Identity', 'Hang Tags', 'Pattern Design', 'Packaging']
+          description: 'A simple yet charming identity designed to resonate with little ones—balancing approachability and playful warmth where quality threads meet imaginative design across logo marks, pastel color palettes, woven hangtags, business cards, and embroidered apparel.',
+          tags: ['Apparel Identity', 'Color System', 'Garment Hangtags', 'Pattern Design', 'Print Collateral'],
+          slides: [
+            { src: 'assets/creative/projects/little-looms-hangtag.jpg', caption: 'Kraft Garment Hangtag & Color Palette' },
+            { src: 'assets/creative/projects/little-looms-logo.jpg', caption: 'Primary Playful Hanger Logo' },
+            { src: 'assets/creative/projects/little-looms-stationery.jpg', caption: 'Business Cards, Pattern Tags & Apparel' },
+            { src: 'assets/creative/projects/little-looms-apparel.jpg', caption: 'Embroidered Rainbow Kids Sweatshirts' },
+            { src: 'assets/creative/projects/little-looms-concept.jpg', caption: 'Brand Concept & Spirit' }
+          ]
         },
         'tag-pulse': {
-          title: 'Tag Pulse Campaign',
+          title: 'Tag Pulse — ICBT & Sri Lanka Campaign',
           category: 'Social Media & Flyers',
-          image: 'assets/creative/image_11.png',
-          description: 'High-energy event and social media campaign visuals engineered for thumb-stopping digital reach across mobile feeds, wristbands, and promotional flyers.',
-          tags: ['Social Media', 'Campaign Art', 'Digital Ads', 'Event Merch']
+          description: 'High-impact digital marketing and social media campaign for Tag Pulse Bands & Keytags, featuring Instagram carousel creatives, Facebook promo grids, smartphone campaign mockups, and heritage-inspired Sri Lanka print flyers.',
+          tags: ['Social Media Ads', 'Instagram Carousel', 'Facebook Promo', 'Print Flyer', 'Merch Marketing'],
+          slides: [
+            { src: 'assets/creative/projects/tag-pulse-ig-posts.jpg', caption: 'Instagram & Smartphone Campaign Mockups' },
+            { src: 'assets/creative/projects/tag-pulse-fb-campaign.jpg', caption: 'Facebook Launch & Grab Yours Promo Grid' },
+            { src: 'assets/creative/projects/tag-pulse-carousel.jpg', caption: 'ICBT Kandy Campus 3-Slide Carousel' },
+            { src: 'assets/creative/projects/tag-pulse-flyer.jpg', caption: 'Sri Lanka Key Tags & Wristband Poster' }
+          ]
         },
         'hari-art-photo': {
           title: 'Hari Art Photography',
-          category: 'Monogram & Web UI',
-          image: 'assets/creative/image_14.png',
-          description: 'A sleek monochrome brand identity and responsive photography portfolio designed to put live concert, event, and editorial photography front and center.',
-          tags: ['Monogram', 'Web Design', 'Brand Identity'],
+          category: 'Brand Identity & Web UI',
+          description: 'Beyond the Ordinary, Capturing Extraordinary Perspectives. A bold monochrome HN geometric monogram identity built to scale across illuminated studio signage, matte-black embossed cards, camera flat-lays, and a responsive web portfolio.',
+          tags: ['Monogram Design', 'Web UI Design', 'Studio Signage', 'Matte Business Cards'],
           link: 'photography.html',
-          linkText: 'Open Photography Portfolio →'
-        },
-        'roo-dhari-print': {
-          title: 'Roo Dhari Batik — Print Suite',
-          category: 'Print & Packaging',
-          image: 'assets/creative/image_12.png',
-          description: 'Coordinated print deliverables including thank-you cards, patterned tissue wraps, and custom gift bags tailored for boutique retail presentation.',
-          tags: ['Print Design', 'Boutique Packaging', 'Illustration']
-        },
-        'little-looms-tags': {
-          title: 'Little Looms — Pattern & Tags',
-          category: 'Pattern & Hang Tags',
-          image: 'assets/creative/image_15.png',
-          description: 'Custom repeating brand typography patterns and die-cut garment tags crafted for tactile unboxing and memorable brand recall.',
-          tags: ['Typography Pattern', 'Garment Tags', 'Print Production']
+          linkText: 'Open Photography Portfolio →',
+          slides: [
+            { src: 'assets/creative/projects/hari-art-flatlay.jpg', caption: 'Monochrome HN Monogram & Camera Flat-Lay' },
+            { src: 'assets/creative/projects/hari-art-signage.jpg', caption: 'Studio Wall Signage & Matte Business Cards' },
+            { src: 'assets/creative/projects/hari-art-web-ui.jpg', caption: 'Desktop Portfolio Website UI' },
+            { src: 'assets/creative/projects/hari-art-concept.jpg', caption: 'Brand Concept & Philosophy' }
+          ]
         }
       };
+
+      // Hero Moving 3-Column Bento Configuration
+      const HERO_COLUMNS = [
+        [
+          { projectId: 'little-looms', slideIndex: 0, src: 'assets/creative/projects/little-looms-hangtag.jpg', alt: 'Little Looms hangtag and color palette' },
+          { projectId: 'wareswander', slideIndex: 1, src: 'assets/creative/projects/wareswander-cards.jpg', alt: 'WaresWander business cards' },
+          { projectId: 'tag-pulse', slideIndex: 1, src: 'assets/creative/projects/tag-pulse-fb-campaign.jpg', alt: 'Tag Pulse Facebook promo campaign' },
+          { projectId: 'roo-dhari', slideIndex: 3, src: 'assets/creative/projects/roo-dhari-patterns.jpg', alt: 'Roo Dhari Batik patterns' }
+        ],
+        [
+          { projectId: 'hari-art-photo', slideIndex: 0, src: 'assets/creative/projects/hari-art-flatlay.jpg', alt: 'Hari Art Photography monogram flat-lay' },
+          { projectId: 'roo-dhari', slideIndex: 1, src: 'assets/creative/projects/roo-dhari-logo.jpg', alt: 'Roo Dhari Batik emblem' },
+          { projectId: 'wareswander', slideIndex: 0, src: 'assets/creative/projects/wareswander-logo.jpg', alt: 'WaresWander monumental W logo' },
+          { projectId: 'little-looms', slideIndex: 1, src: 'assets/creative/projects/little-looms-logo.jpg', alt: 'Little Looms pastel logo' }
+        ],
+        [
+          { projectId: 'tag-pulse', slideIndex: 0, src: 'assets/creative/projects/tag-pulse-ig-posts.jpg', alt: 'Tag Pulse social media campaign' },
+          { projectId: 'roo-dhari', slideIndex: 2, src: 'assets/creative/projects/roo-dhari-cards.jpg', alt: 'Roo Dhari Batik business cards' },
+          { projectId: 'hari-art-photo', slideIndex: 2, src: 'assets/creative/projects/hari-art-web-ui.jpg', alt: 'Hari Art Photography website UI' },
+          { projectId: 'wareswander', slideIndex: 2, src: 'assets/creative/projects/wareswander-mobile-ui.jpg', alt: 'WaresWander mobile app UI' }
+        ]
+      ];
+
+      function renderHeroColumn(elId, items) {
+        const container = document.getElementById(elId);
+        if (!container) return;
+        // Duplicate items cleanly for seamless infinite vertical scroll
+        const doubled = [...items, ...items];
+        container.innerHTML = doubled.map(item =>
+          '<button type="button" data-hero-project="' + item.projectId + '" data-hero-slide="' + item.slideIndex + '" class="group block w-full mb-gutter-md aspect-[4/5] rounded-md overflow-hidden bg-light-surface-container border border-light-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">' +
+            '<img src="' + item.src + '" alt="' + item.alt + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">' +
+          '</button>'
+        ).join('');
+        container.querySelectorAll('[data-hero-project]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openProjectModal(btn.getAttribute('data-hero-project'), parseInt(btn.getAttribute('data-hero-slide'), 10) || 0);
+          });
+        });
+      }
+
+      renderHeroColumn('hero-col-1', HERO_COLUMNS[0]);
+      renderHeroColumn('hero-col-2', HERO_COLUMNS[1]);
+      renderHeroColumn('hero-col-3', HERO_COLUMNS[2]);
+
+      // Deliverables Archive Grid (12 Real Cards across All 5 Suites)
+      const DELIVERABLES = [
+        { id: 'tp-ig', projectId: 'tag-pulse', slideIndex: 0, title: 'Tag Pulse — ICBT Campaign', subtitle: 'Social Media & Mockups', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-ig-posts.jpg', icon: 'assets/creative/projects/tag-pulse-flyer.jpg' },
+        { id: 'tp-fb', projectId: 'tag-pulse', slideIndex: 1, title: 'Tag Pulse — Grab Yours Promo', subtitle: 'Facebook Feed Ads', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-fb-campaign.jpg', icon: 'assets/creative/projects/tag-pulse-ig-posts.jpg' },
+        { id: 'tp-car', projectId: 'tag-pulse', slideIndex: 2, title: 'Tag Pulse — Campus Carousel', subtitle: 'Instagram Campaign', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-carousel.jpg', icon: 'assets/creative/projects/tag-pulse-flyer.jpg' },
+        { id: 'tp-flyer', projectId: 'tag-pulse', slideIndex: 3, title: 'Tag Pulse — Sri Lanka Poster', subtitle: 'Print & Digital Flyer', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-flyer.jpg', icon: 'assets/creative/projects/tag-pulse-ig-posts.jpg' },
+        { id: 'ha-web', projectId: 'hari-art-photo', slideIndex: 2, title: 'Hari Art Photography UI', subtitle: 'Desktop Web Design', filter: 'Digital UI', image: 'assets/creative/projects/hari-art-web-ui.jpg', icon: 'assets/creative/projects/hari-art-flatlay.jpg' },
+        { id: 'ww-app', projectId: 'wareswander', slideIndex: 2, title: 'WaresWander Mobile App', subtitle: 'E-Commerce App UI', filter: 'Digital UI', image: 'assets/creative/projects/wareswander-mobile-ui.jpg', icon: 'assets/creative/projects/wareswander-logo.jpg' },
+        { id: 'rd-cards', projectId: 'roo-dhari', slideIndex: 2, title: 'Roo Dhari Batik Cards', subtitle: 'Business Card Design', filter: 'Packaging', image: 'assets/creative/projects/roo-dhari-cards.jpg', icon: 'assets/creative/projects/roo-dhari-logo.jpg' },
+        { id: 'rd-pat', projectId: 'roo-dhari', slideIndex: 3, title: 'Roo Dhari Batik Patterns', subtitle: 'Textile & Mandala System', filter: 'Brand Identity', image: 'assets/creative/projects/roo-dhari-patterns.jpg', icon: 'assets/creative/projects/roo-dhari-logo.jpg' },
+        { id: 'll-stat', projectId: 'little-looms', slideIndex: 2, title: 'Little Looms Print Suite', subtitle: 'Cards, Tags & Patterns', filter: 'Packaging', image: 'assets/creative/projects/little-looms-stationery.jpg', icon: 'assets/creative/projects/little-looms-logo.jpg' },
+        { id: 'll-app', projectId: 'little-looms', slideIndex: 3, title: 'Little Looms Apparel', subtitle: 'Embroidered Emblem', filter: 'Packaging', image: 'assets/creative/projects/little-looms-apparel.jpg', icon: 'assets/creative/projects/little-looms-logo.jpg' },
+        { id: 'ww-soc', projectId: 'wareswander', slideIndex: 3, title: 'WaresWander Social Grid', subtitle: 'Editorial Post Templates', filter: 'Social Media', image: 'assets/creative/projects/wareswander-social.jpg', icon: 'assets/creative/projects/wareswander-logo.jpg' },
+        { id: 'ha-sign', projectId: 'hari-art-photo', slideIndex: 1, title: 'Hari Art Studio Signage', subtitle: 'Signage & Embossed Cards', filter: 'Brand Identity', image: 'assets/creative/projects/hari-art-signage.jpg', icon: 'assets/creative/projects/hari-art-flatlay.jpg' }
+      ];
 
       // Persist saved hearts in localStorage
       const savedKey = 'hariart_saved_projects';
@@ -744,18 +798,63 @@ globalThis.tailwind.config = {
         }
       }
 
-      document.querySelectorAll('.save-btn').forEach(function (btn) {
-        const id = btn.getAttribute('data-save-id');
-        if (id && savedIds.includes(id)) applyHeartState(btn, true);
-        btn.addEventListener('click', function () {
-          const active = btn.getAttribute('aria-pressed') === 'true';
-          const next = !active;
-          applyHeartState(btn, next);
-          if (id) {
-            if (next && !savedIds.includes(id)) savedIds.push(id);
-            if (!next) savedIds = savedIds.filter(x => x !== id);
-            try { localStorage.setItem(savedKey, JSON.stringify(savedIds)); } catch (_) {}
-          }
+      const deliverablesGrid = document.getElementById('deliverables-grid');
+      function renderDeliverables(category) {
+        if (!deliverablesGrid) return;
+        const list = category === 'all' ? DELIVERABLES : DELIVERABLES.filter(d => d.filter === category);
+        deliverablesGrid.innerHTML = list.map(item =>
+          '<article class="group flex flex-col gap-gutter-md">' +
+            '<div class="relative aspect-square rounded-lg overflow-hidden bg-light-surface-container border border-light-outline">' +
+              '<button type="button" data-deliv-project="' + item.projectId + '" data-deliv-slide="' + item.slideIndex + '" class="block w-full h-full focus-visible:outline-none">' +
+                '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">' +
+              '</button>' +
+              '<button type="button" data-save-id="' + item.id + '" aria-label="Save ' + item.title + '" aria-pressed="false" class="save-btn absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-light-surface-container/85 text-light-on-surface flex items-center justify-center hover:bg-light-surface-container transition-colors">' +
+                '<span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-sm px-gutter-xs">' +
+              '<img src="' + item.icon + '" alt="" class="w-8 h-8 shrink-0 rounded-full object-cover border border-light-outline">' +
+              '<div class="flex flex-col min-w-0">' +
+                '<h3 class="font-headline text-headline-sm text-light-on-surface truncate">' + item.title + '</h3>' +
+                '<span class="font-body text-body-md text-light-on-surface-variant truncate">' + item.subtitle + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        ).join('');
+
+        deliverablesGrid.querySelectorAll('[data-deliv-project]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openProjectModal(btn.getAttribute('data-deliv-project'), parseInt(btn.getAttribute('data-deliv-slide'), 10) || 0);
+          });
+        });
+
+        deliverablesGrid.querySelectorAll('.save-btn').forEach(btn => {
+          const id = btn.getAttribute('data-save-id');
+          if (id && savedIds.includes(id)) applyHeartState(btn, true);
+          btn.addEventListener('click', () => {
+            const next = btn.getAttribute('aria-pressed') !== 'true';
+            applyHeartState(btn, next);
+            if (id) {
+              if (next && !savedIds.includes(id)) savedIds.push(id);
+              if (!next) savedIds = savedIds.filter(x => x !== id);
+              try { localStorage.setItem(savedKey, JSON.stringify(savedIds)); } catch (_) {}
+            }
+          });
+        });
+      }
+
+      renderDeliverables('all');
+
+      // Filter pills
+      document.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.cat-pill').forEach(p => {
+            p.classList.remove('bg-light-primary', 'text-light-on-primary');
+            p.classList.add('bg-light-surface-container', 'border', 'border-light-outline', 'text-light-on-surface');
+          });
+          pill.classList.add('bg-light-primary', 'text-light-on-primary');
+          pill.classList.remove('bg-light-surface-container', 'border', 'border-light-outline', 'text-light-on-surface');
+          renderDeliverables(pill.getAttribute('data-cat'));
         });
       });
 
@@ -763,35 +862,67 @@ globalThis.tailwind.config = {
       const mobileBtn = document.getElementById('creative-mobile-btn');
       const mobileMenu = document.getElementById('creative-mobile-menu');
       if (mobileBtn && mobileMenu) {
-        mobileBtn.addEventListener('click', function () {
-          mobileMenu.hidden = !mobileMenu.hidden;
-        });
-        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        mobileBtn.addEventListener('click', function () { mobileMenu.hidden = !mobileMenu.hidden; });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
           link.addEventListener('click', function () { mobileMenu.hidden = true; });
         });
       }
 
-      // Project Preview Modal
+      // Multi-Slide Project Case Study Modal
       const projectModal = document.getElementById('project-modal');
       const modalImg = document.getElementById('modal-project-img');
       const modalCat = document.getElementById('modal-project-cat');
       const modalTitle = document.getElementById('modal-project-title');
+      const modalSlideCaption = document.getElementById('modal-slide-caption');
+      const modalSlideCounter = document.getElementById('modal-slide-counter');
+      const modalThumbs = document.getElementById('modal-thumbs');
       const modalDesc = document.getElementById('modal-project-desc');
       const modalTags = document.getElementById('modal-project-tags');
       const modalCta = document.getElementById('modal-project-cta');
       const modalLink = document.getElementById('modal-project-link');
 
-      function openProjectModal(id) {
+      let currentProject = null;
+      let currentSlide = 0;
+
+      function renderActiveSlide() {
+        if (!currentProject) return;
+        const slide = currentProject.slides[currentSlide];
+        modalImg.src = slide.src;
+        modalImg.alt = currentProject.title + ' — ' + slide.caption;
+        modalSlideCaption.textContent = slide.caption;
+        modalSlideCounter.textContent = (currentSlide + 1) + ' / ' + currentProject.slides.length;
+        modalThumbs.querySelectorAll('button').forEach((b, i) => {
+          b.classList.toggle('ring-2', i === currentSlide);
+          b.classList.toggle('ring-accent', i === currentSlide);
+          b.classList.toggle('opacity-100', i === currentSlide);
+          b.classList.toggle('opacity-55', i !== currentSlide);
+        });
+      }
+
+      function openProjectModal(id, startSlide) {
         const p = PROJECTS[id];
         if (!p || !projectModal) return;
-        modalImg.src = p.image;
-        modalImg.alt = p.title;
+        currentProject = p;
+        currentSlide = Math.max(0, Math.min(startSlide || 0, p.slides.length - 1));
         modalCat.textContent = p.category;
         modalTitle.textContent = p.title;
         modalDesc.textContent = p.description;
         modalTags.innerHTML = p.tags.map(t =>
           '<span class="px-3 py-1 rounded-full bg-light-surface border border-light-outline text-xs font-semibold text-light-on-surface">' + t + '</span>'
         ).join('');
+        modalThumbs.innerHTML = p.slides.map((s, idx) =>
+          '<button type="button" data-thumb-idx="' + idx + '" class="w-14 h-14 shrink-0 rounded-sm overflow-hidden transition-all opacity-55 hover:opacity-100">' +
+            '<img src="' + s.src + '" alt="' + s.caption + '" class="w-full h-full object-cover">' +
+          '</button>'
+        ).join('');
+        modalThumbs.querySelectorAll('[data-thumb-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentSlide = parseInt(btn.getAttribute('data-thumb-idx'), 10);
+            renderActiveSlide();
+          });
+        });
+        renderActiveSlide();
+
         if (p.link) {
           modalLink.href = p.link;
           modalLink.textContent = p.linkText || 'View live →';
@@ -807,22 +938,27 @@ globalThis.tailwind.config = {
         document.body.style.overflow = 'hidden';
       }
 
-      document.querySelectorAll('[data-project-id]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          openProjectModal(el.getAttribute('data-project-id'));
-        });
+      document.getElementById('modal-slide-prev')?.addEventListener('click', () => {
+        if (!currentProject) return;
+        currentSlide = (currentSlide - 1 + currentProject.slides.length) % currentProject.slides.length;
+        renderActiveSlide();
+      });
+      document.getElementById('modal-slide-next')?.addEventListener('click', () => {
+        if (!currentProject) return;
+        currentSlide = (currentSlide + 1) % currentProject.slides.length;
+        renderActiveSlide();
       });
 
-      document.getElementById('close-project-modal')?.addEventListener('click', function () {
-        projectModal.hidden = true;
+      document.querySelectorAll('[data-project-id]').forEach(el => {
+        el.addEventListener('click', () => openProjectModal(el.getAttribute('data-project-id'), 0));
+      });
+
+      function closeProjectModal() {
+        if (projectModal) projectModal.hidden = true;
         document.body.style.overflow = '';
-      });
-      projectModal?.addEventListener('click', function (e) {
-        if (e.target === projectModal) {
-          projectModal.hidden = true;
-          document.body.style.overflow = '';
-        }
-      });
+      }
+      document.getElementById('close-project-modal')?.addEventListener('click', closeProjectModal);
+      projectModal?.addEventListener('click', e => { if (e.target === projectModal) closeProjectModal(); });
 
       // Inquiry Modal
       const inquiryModal = document.getElementById('inquiry-modal');
@@ -845,18 +981,17 @@ globalThis.tailwind.config = {
         document.body.style.overflow = 'hidden';
       }
 
-      document.querySelectorAll('[data-open-inquiry]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-open-inquiry]').forEach(btn => {
+        btn.addEventListener('click', () => {
           if (mobileMenu) mobileMenu.hidden = true;
           openInquiryModal(btn.getAttribute('data-service') || '');
         });
       });
-
-      document.getElementById('close-inquiry-modal')?.addEventListener('click', function () {
+      document.getElementById('close-inquiry-modal')?.addEventListener('click', () => {
         inquiryModal.hidden = true;
         document.body.style.overflow = '';
       });
-      inquiryModal?.addEventListener('click', function (e) {
+      inquiryModal?.addEventListener('click', e => {
         if (e.target === inquiryModal) {
           inquiryModal.hidden = true;
           document.body.style.overflow = '';
@@ -864,7 +999,7 @@ globalThis.tailwind.config = {
       });
 
       if (inqForm) {
-        inqForm.addEventListener('submit', function (e) {
+        inqForm.addEventListener('submit', e => {
           e.preventDefault();
           const name = document.getElementById('inq-name').value.trim();
           const email = document.getElementById('inq-email').value.trim();
@@ -897,39 +1032,38 @@ globalThis.tailwind.config = {
         }
         searchResults.innerHTML = entries.map(([id, p]) =>
           '<button type="button" data-search-pick="' + id + '" class="w-full flex items-center gap-4 p-3 rounded-sm hover:bg-light-surface text-left transition-colors">' +
-            '<img src="' + p.image + '" alt="" class="w-12 h-12 rounded-sm object-cover shrink-0">' +
+            '<img src="' + p.slides[0].src + '" alt="" class="w-12 h-12 rounded-sm object-cover shrink-0">' +
             '<div class="flex flex-col min-w-0">' +
               '<span class="font-headline text-sm font-bold text-light-on-surface truncate">' + p.title + '</span>' +
-              '<span class="text-xs text-light-on-surface-variant truncate">' + p.category + '</span>' +
+              '<span class="text-xs text-light-on-surface-variant truncate">' + p.category + ' · ' + p.slides.length + ' slides</span>' +
             '</div>' +
           '</button>'
         ).join('');
-        searchResults.querySelectorAll('[data-search-pick]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
+        searchResults.querySelectorAll('[data-search-pick]').forEach(btn => {
+          btn.addEventListener('click', () => {
             searchModal.hidden = true;
-            openProjectModal(btn.getAttribute('data-search-pick'));
+            openProjectModal(btn.getAttribute('data-search-pick'), 0);
           });
         });
       }
 
-      document.getElementById('open-search-btn')?.addEventListener('click', function () {
+      document.getElementById('open-search-btn')?.addEventListener('click', () => {
         searchModal.hidden = false;
         searchInput.value = '';
         renderSearch('');
         setTimeout(() => searchInput.focus(), 50);
       });
-      searchInput?.addEventListener('input', function () { renderSearch(searchInput.value); });
-      document.getElementById('close-search-modal')?.addEventListener('click', function () { searchModal.hidden = true; });
-      searchModal?.addEventListener('click', function (e) { if (e.target === searchModal) searchModal.hidden = true; });
+      searchInput?.addEventListener('input', () => renderSearch(searchInput.value));
+      document.getElementById('close-search-modal')?.addEventListener('click', () => { searchModal.hidden = true; });
+      searchModal?.addEventListener('click', e => { if (e.target === searchModal) searchModal.hidden = true; });
 
       // Footer quick email form
       const footerForm = document.getElementById('contact-form');
       if (footerForm) {
-        footerForm.addEventListener('submit', function (e) {
+        footerForm.addEventListener('submit', e => {
           e.preventDefault();
           const input = footerForm.querySelector('input');
           if (input && input.value.trim()) {
-            const userEmail = input.value.trim();
             input.value = '';
             input.placeholder = 'Thanks! We\'ll reply soon.';
             setTimeout(() => { input.placeholder = 'Your email'; }, 4000);
@@ -937,13 +1071,21 @@ globalThis.tailwind.config = {
         });
       }
 
-      // Close modals on Escape
-      document.addEventListener('keydown', function (e) {
+      // Keyboard navigation for modals
+      document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
-          if (projectModal) projectModal.hidden = true;
+          closeProjectModal();
           if (inquiryModal) inquiryModal.hidden = true;
           if (searchModal) searchModal.hidden = true;
           document.body.style.overflow = '';
+        } else if (projectModal && !projectModal.hidden && currentProject) {
+          if (e.key === 'ArrowLeft') {
+            currentSlide = (currentSlide - 1 + currentProject.slides.length) % currentProject.slides.length;
+            renderActiveSlide();
+          } else if (e.key === 'ArrowRight') {
+            currentSlide = (currentSlide + 1) % currentProject.slides.length;
+            renderActiveSlide();
+          }
         }
       });
     })();
