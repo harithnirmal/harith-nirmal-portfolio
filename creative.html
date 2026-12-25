@@ -100,24 +100,19 @@ globalThis.tailwind.config = {
       display: flex;
       flex-direction: column;
       will-change: transform;
-      animation: heroReelUp 28s linear infinite;
+      animation: heroReelUp 28s linear -4s infinite;
     }
     .hero-track-down {
       display: flex;
       flex-direction: column;
       will-change: transform;
-      animation: heroReelDown 34s linear infinite;
+      animation: heroReelDown 34s linear -11s infinite;
     }
     .hero-track-up-alt {
       display: flex;
       flex-direction: column;
       will-change: transform;
-      animation: heroReelUp 31s linear infinite;
-    }
-    .hero-reel-container:hover .hero-track-up,
-    .hero-reel-container:hover .hero-track-down,
-    .hero-reel-container:hover .hero-track-up-alt {
-      animation-play-state: paused;
+      animation: heroReelUp 31s linear -17s infinite;
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-track-up,
@@ -206,30 +201,30 @@ globalThis.tailwind.config = {
         </div>
 
         <!-- Right Column (55% ~ 7 cols: Continuously Moving 3-Column Vertical Bento Reel) -->
-        <div class="hero-reel-container lg:col-span-7 relative h-[360px] sm:h-[460px] md:h-[580px] overflow-hidden rounded-xl">
-          <!-- 3-Column Moving Grid with outer columns slightly cropped at edges -->
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-gutter-md -mx-4 sm:-mx-8 md:-mx-12 h-full overflow-hidden">
+        <div class="hero-reel-container lg:col-span-7 relative h-[380px] sm:h-[480px] md:h-[580px] overflow-hidden">
+          <!-- Seamless 3-Column Moving Grid showing full rounded-rectangle cards on both sides -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-gutter-md px-1 h-full">
 
             <!-- Left Column (Scrolls UP seamlessly) -->
-            <div class="overflow-hidden h-full">
+            <div class="h-full min-w-0">
               <div id="hero-col-1" class="hero-track-up"></div>
             </div>
 
             <!-- Center Focal Column (Scrolls DOWN seamlessly) -->
-            <div class="overflow-hidden h-full">
+            <div class="h-full min-w-0">
               <div id="hero-col-2" class="hero-track-down"></div>
             </div>
 
             <!-- Right Column (Scrolls UP seamlessly) -->
-            <div class="overflow-hidden h-full">
+            <div class="h-full min-w-0">
               <div id="hero-col-3" class="hero-track-up-alt"></div>
             </div>
 
           </div>
 
           <!-- Top & Bottom Gradient Fades blending seamlessly into #FAF9F6 -->
-          <div class="pointer-events-none absolute inset-x-0 top-0 h-14 sm:h-20 bg-gradient-to-b from-light-surface to-transparent z-10" aria-hidden="true"></div>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-light-surface to-transparent z-10" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-16 sm:h-24 bg-gradient-to-b from-light-surface via-light-surface/70 to-transparent z-10" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-light-surface via-light-surface/70 to-transparent z-10" aria-hidden="true"></div>
 
           <!-- Floating Social Proof Badge (Upper-Right) -->
           <div class="absolute top-3 right-3 sm:top-gutter-lg sm:right-gutter-md md:right-gutter-lg z-20 bg-light-surface-container/95 backdrop-blur-md border border-light-outline rounded-full px-3 py-1.5 sm:px-gutter-md sm:py-gutter-sm flex items-center gap-2.5 sm:gap-gutter-md shadow-sm">
@@ -736,8 +731,8 @@ globalThis.tailwind.config = {
         if (!container) return;
         const doubled = [...items, ...items];
         container.innerHTML = doubled.map(item =>
-          '<button type="button" data-hero-project="' + item.projectId + '" data-hero-slide="' + item.slideIndex + '" class="group block w-full mb-2.5 sm:mb-gutter-md aspect-[4/5] rounded-md overflow-hidden bg-light-surface-container border border-light-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">' +
-            '<img src="' + item.src + '" alt="' + item.alt + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">' +
+          '<button type="button" data-hero-project="' + item.projectId + '" data-hero-slide="' + item.slideIndex + '" class="group block w-full mb-2.5 sm:mb-gutter-md aspect-[4/5] rounded-md sm:rounded-lg overflow-hidden bg-light-surface-container border border-light-outline shadow-[0_2px_10px_rgba(20,20,20,0.04)] hover:border-accent/60 hover:shadow-[0_10px_24px_rgba(20,20,20,0.10)] transition-[border-color,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">' +
+            '<img src="' + item.src + '" alt="' + item.alt + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">' +
           '</button>'
         ).join('');
         container.querySelectorAll('[data-hero-project]').forEach(btn => {
@@ -750,6 +745,65 @@ globalThis.tailwind.config = {
       renderHeroColumn('hero-col-1', HERO_COLUMNS[0]);
       renderHeroColumn('hero-col-2', HERO_COLUMNS[1]);
       renderHeroColumn('hero-col-3', HERO_COLUMNS[2]);
+
+      // Smoothly slow hero reel motion on hover/focus instead of stopping completely
+      const heroReelContainer = document.querySelector('.hero-reel-container');
+      const heroTracks = [
+        document.getElementById('hero-col-1'),
+        document.getElementById('hero-col-2'),
+        document.getElementById('hero-col-3')
+      ].filter(Boolean);
+
+      if (heroReelContainer && heroTracks.length) {
+        const NORMAL_RATE = 1;
+        const HOVER_RATE = 0.22;
+        let currentRate = NORMAL_RATE;
+        let targetRate = NORMAL_RATE;
+        let rateRafId = null;
+
+        function applyPlaybackRate(rate) {
+          heroTracks.forEach(track => {
+            if (typeof track.getAnimations === 'function') {
+              track.getAnimations().forEach(anim => {
+                anim.playbackRate = rate;
+              });
+            }
+          });
+        }
+
+        function stepPlaybackRate() {
+          const diff = targetRate - currentRate;
+          if (Math.abs(diff) < 0.005) {
+            currentRate = targetRate;
+            applyPlaybackRate(currentRate);
+            rateRafId = null;
+            return;
+          }
+          currentRate += diff * 0.14;
+          applyPlaybackRate(currentRate);
+          rateRafId = requestAnimationFrame(stepPlaybackRate);
+        }
+
+        function setTargetRate(nextRate) {
+          targetRate = nextRate;
+          if (!rateRafId) {
+            rateRafId = requestAnimationFrame(stepPlaybackRate);
+          }
+        }
+
+        heroReelContainer.addEventListener('pointerenter', e => {
+          if (e.pointerType !== 'touch') setTargetRate(HOVER_RATE);
+        });
+        heroReelContainer.addEventListener('pointerleave', e => {
+          if (e.pointerType !== 'touch') setTargetRate(NORMAL_RATE);
+        });
+        heroReelContainer.addEventListener('focusin', () => setTargetRate(HOVER_RATE));
+        heroReelContainer.addEventListener('focusout', e => {
+          if (!heroReelContainer.contains(e.relatedTarget)) {
+            setTargetRate(NORMAL_RATE);
+          }
+        });
+      }
 
       // Deliverables Archive Grid (12 Real Cards across All 5 Suites)
       const DELIVERABLES = [
