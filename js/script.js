@@ -135,14 +135,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const card = document.createElement('button');
         card.type = 'button';
         card.className = isMarquee
-            ? 'text-left group relative w-[280px] md:w-[400px] shrink-0 aspect-[3/4] overflow-hidden bg-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black'
+            ? 'text-left group relative w-[220px] sm:w-[280px] md:w-[400px] shrink-0 aspect-[3/4] overflow-hidden bg-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black'
             : 'text-left group relative w-full aspect-[3/4] overflow-hidden bg-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black';
         card.innerHTML = `
             <img src="${photo.src}" alt="${photo.subtitle} — ${photo.category}" loading="lazy"
                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-black/80 via-black/20 to-transparent">
-                <span class="text-white text-xs font-bold tracking-widest uppercase mb-1">${photo.subtitle}</span>
-                <h3 class="text-white text-2xl font-bold uppercase leading-none">${photo.category}</h3>
+            <div class="absolute inset-0 flex flex-col justify-end p-4 sm:p-6 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-black/80 via-black/15 to-transparent">
+                <span class="text-white text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-0.5 sm:mb-1">${photo.subtitle}</span>
+                <h3 class="text-white text-base sm:text-2xl font-bold uppercase leading-none">${photo.category}</h3>
             </div>
         `;
         card.addEventListener('click', () => openLightbox(idx));
@@ -228,6 +228,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target === lightbox) closeLightbox();
     });
 
+    // Touch swipe navigation inside Lightbox for mobile
+    let lbTouchStartX = 0;
+    lightbox?.addEventListener('touchstart', (e) => {
+        lbTouchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightbox?.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - lbTouchStartX;
+        if (Math.abs(dx) > 40) {
+            lightboxIndex = (lightboxIndex + (dx < 0 ? 1 : -1) + activePhotos.length) % activePhotos.length;
+            updateLightbox();
+        }
+    }, { passive: true });
+
     document.addEventListener('keydown', (e) => {
         if (!lightbox || lightbox.hidden) return;
         if (e.key === 'Escape') closeLightbox();
@@ -269,7 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nService: ${service}`);
             const waText = encodeURIComponent(`Hi Harith! I'm ${name} (${email}). I'd like to inquire about ${service}.`);
 
-            formStatus.innerHTML = `Application prepared for <strong>${name}</strong> (${service}). <a class="underline font-bold" href="mailto:hariartphotography@gmail.com?subject=${mailSubject}&body=${mailBody}">Send via Email</a> or <a class="underline font-bold" target="_blank" rel="noopener noreferrer" href="https://wa.me/94750750252?text=${waText}">Message on WhatsApp</a>.`;
+            formStatus.innerHTML = `Application prepared for <strong>${name}</strong> (${service}). <a class="underline font-bold" href="mailto:nirmalsandundeniya@gmail.com?subject=${mailSubject}&body=${mailBody}">Send via Email</a> or <a class="underline font-bold" target="_blank" rel="noopener noreferrer" href="https://wa.me/94750750252?text=${waText}">Message on WhatsApp</a>.`;
             formStatus.hidden = false;
             contactForm.reset();
         });

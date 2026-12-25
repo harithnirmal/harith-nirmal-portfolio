@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>HARI ART — Creator</title>
   <meta name="description" content="HARI ART Creator by Harith Nirmal — Brand identity, logo design, packaging, print, UI, and strategic social media visuals.">
   <link rel="icon" type="image/png" href="assets/photography/logo/logo.png">
@@ -58,11 +58,11 @@ globalThis.tailwind.config = {
         'display-hero': ['64px', { lineHeight: '68px', letterSpacing: '-1.9px', fontWeight: '800' }],
         'display-hero-mobile': ['36px', { lineHeight: '40px', letterSpacing: '-0.9px', fontWeight: '800' }],
         'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1.2px', fontWeight: '700' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.8px', fontWeight: '700' }],
         'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '700' }],
-        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
         'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
         'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
       },
@@ -84,8 +84,10 @@ globalThis.tailwind.config = {
       box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
     }
     [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Animated 3-Column Hero Bento Reel */
+    /* Animated 3-Column Hero Bento Reel (works smoothly on both desktop & mobile) */
     @keyframes heroReelUp {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(0, -50%, 0); }
@@ -126,54 +128,68 @@ globalThis.tailwind.config = {
     }
   </style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent min-h-screen flex flex-col">
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- 1. TOP NAVIGATION BAR -->
   <header class="sticky top-0 w-full z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline/60">
-    <div class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-gutter-md md:px-page-margin h-16 md:h-20 flex items-center justify-between gap-2 md:gap-gutter-md">
       <!-- Left: Brand Badge -->
-      <div class="flex items-center gap-3">
-        <a href="#top" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:opacity-80 transition-opacity duration-state-change">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-label-sm tracking-tight">HART</span>
-          <span class="font-headline text-headline-sm tracking-tight">HARI ART</span>
-        </a>
-      </div>
+      <a href="#top" class="inline-flex items-center gap-2 sm:gap-gutter-sm text-light-on-surface hover:opacity-80 transition-opacity duration-state-change shrink-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-[11px] md:text-label-sm tracking-tight">HART</span>
+        <span class="font-headline text-[15px] md:text-headline-sm tracking-tight">HARI ART</span>
+      </a>
 
       <!-- Center: Four Clean Text Links -->
       <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-xl">
-        <a href="#featured-work" class="font-label text-label-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change">Work</a>
-        <a href="#creative-disciplines" class="font-label text-label-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change">Branding</a>
-        <a href="#recent-releases" class="font-label text-label-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change">Social Media</a>
-        <a href="#cta-banner" class="font-label text-label-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change">About</a>
+        <a href="#featured-work" class="font-label text-label-lg text-light-on-surface hover:text-accent transition-colors duration-state-change">Work</a>
+        <a href="#creative-disciplines" class="font-label text-label-lg text-light-on-surface hover:text-accent transition-colors duration-state-change">Branding</a>
+        <a href="#recent-releases" class="font-label text-label-lg text-light-on-surface hover:text-accent transition-colors duration-state-change">Social Media</a>
+        <a href="#cta-banner" class="font-label text-label-lg text-light-on-surface hover:text-accent transition-colors duration-state-change">About</a>
       </nav>
 
-      <!-- Right: Search Button + Mobile Menu + Solid Black Pill CTA -->
-      <div class="flex items-center gap-gutter-sm">
-        <button id="open-search-btn" type="button" aria-label="Search portfolio" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-outline text-light-on-surface hover:bg-light-on-surface hover:text-light-on-primary transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
+      <!-- Right: Definitive Icon Links (Hub + Capture) + Search + CTA + Mobile Menu -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Definitive Icon-Only Switcher: Hub & Capture -->
+        <div class="flex items-center gap-1 p-1 rounded-full bg-light-outline/80 border border-light-outline">
+          <a href="index.html" title="Hub" aria-label="Go to Hub" class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="8" height="16" rx="2"/>
+              <rect x="13" y="4" width="8" height="16" rx="2"/>
+            </svg>
+          </a>
+          <a href="photography.html" title="Capture — Photography" aria-label="Go to Capture Photography" class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full text-light-on-surface hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </a>
+        </div>
+
+        <button id="open-search-btn" type="button" aria-label="Search portfolio" class="inline-flex items-center justify-center w-10 h-10 md:w-11 md:h-11 rounded-full bg-light-outline text-light-on-surface hover:bg-light-on-surface hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] md:text-headline-sm" aria-hidden="true">search</span>
         </button>
 
-        <button type="button" data-open-inquiry class="hidden sm:inline-flex items-center gap-gutter-sm pl-gutter-lg pr-gutter-xs py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+        <button type="button" data-open-inquiry class="hidden sm:inline-flex items-center gap-gutter-sm pl-5 pr-gutter-xs py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
           <span>Start a Project</span>
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container text-light-primary" aria-hidden="true">
             <span class="material-symbols-outlined text-body-md">arrow_forward</span>
           </span>
         </button>
 
-        <button id="creative-mobile-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        <button id="creative-mobile-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
         </button>
       </div>
     </div>
 
     <!-- Mobile Navigation Dropdown -->
-    <div id="creative-mobile-menu" hidden class="lg:hidden border-t border-light-outline bg-light-surface px-gutter-md py-gutter-lg">
-      <nav class="flex flex-col gap-3">
-        <a href="#featured-work" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline/60">Work</a>
-        <a href="#creative-disciplines" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline/60">Branding</a>
-        <a href="#recent-releases" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline/60">Social Media</a>
-        <a href="#cta-banner" class="mobile-nav-link font-label text-label-lg py-2 border-b border-light-outline/60">About</a>
-        <button type="button" data-open-inquiry class="mt-2 inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+    <div id="creative-mobile-menu" hidden class="lg:hidden border-t border-light-outline bg-light-surface px-4 py-5 shadow-lg">
+      <nav class="flex flex-col gap-2">
+        <a href="#featured-work" class="mobile-nav-link font-label text-label-lg py-2.5 border-b border-light-outline/60">Work</a>
+        <a href="#creative-disciplines" class="mobile-nav-link font-label text-label-lg py-2.5 border-b border-light-outline/60">Branding</a>
+        <a href="#recent-releases" class="mobile-nav-link font-label text-label-lg py-2.5 border-b border-light-outline/60">Social Media</a>
+        <a href="#cta-banner" class="mobile-nav-link font-label text-label-lg py-2.5 border-b border-light-outline/60">About</a>
+        <button type="button" data-open-inquiry class="mt-3 inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg active:bg-accent">
           <span>Start a Project</span>
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
         </button>
@@ -184,11 +200,11 @@ globalThis.tailwind.config = {
   <main class="flex-1">
 
     <!-- 2. HERO SECTION (Split Layout: 45% Left / 55% Right Animated 3-Column Vertical Reel) -->
-    <section id="top" class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin pt-gutter-lg pb-section">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+    <section id="top" class="max-w-[1360px] mx-auto px-4 sm:px-gutter-md md:px-page-margin pt-6 md:pt-gutter-lg pb-12 md:pb-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-gutter-xl items-center">
 
         <!-- Left Column (45% ~ 5 cols) -->
-        <div class="lg:col-span-5 flex flex-col items-start gap-gutter-lg">
+        <div class="lg:col-span-5 flex flex-col items-start gap-5 md:gap-gutter-lg">
           <h1 class="font-display text-display-hero-mobile md:text-display-hero text-light-on-surface text-balance">
             Crafted Brand &amp; Digital Visuals
           </h1>
@@ -206,9 +222,9 @@ globalThis.tailwind.config = {
         </div>
 
         <!-- Right Column (55% ~ 7 cols: Continuously Moving 3-Column Vertical Bento Reel) -->
-        <div class="hero-reel-container lg:col-span-7 relative h-[480px] md:h-[580px] overflow-hidden rounded-xl">
+        <div class="hero-reel-container lg:col-span-7 relative h-[360px] sm:h-[460px] md:h-[580px] overflow-hidden rounded-xl">
           <!-- 3-Column Moving Grid with outer columns slightly cropped at edges -->
-          <div class="grid grid-cols-3 gap-gutter-md -mx-8 md:-mx-12 h-full overflow-hidden">
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-gutter-md -mx-4 sm:-mx-8 md:-mx-12 h-full overflow-hidden">
 
             <!-- Left Column (Scrolls UP seamlessly) -->
             <div class="overflow-hidden h-full">
@@ -228,19 +244,19 @@ globalThis.tailwind.config = {
           </div>
 
           <!-- Top & Bottom Gradient Fades blending seamlessly into #FAF9F6 -->
-          <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-light-surface to-transparent z-10" aria-hidden="true"></div>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-light-surface to-transparent z-10" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-14 sm:h-20 bg-gradient-to-b from-light-surface to-transparent z-10" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-light-surface to-transparent z-10" aria-hidden="true"></div>
 
           <!-- Floating Social Proof Badge (Upper-Right) -->
-          <div class="absolute top-gutter-lg right-gutter-md md:right-gutter-lg z-20 bg-light-surface-container/95 backdrop-blur-md border border-light-outline rounded-full px-gutter-md py-gutter-sm flex items-center gap-gutter-md shadow-sm">
+          <div class="absolute top-3 right-3 sm:top-gutter-lg sm:right-gutter-md md:right-gutter-lg z-20 bg-light-surface-container/95 backdrop-blur-md border border-light-outline rounded-full px-3 py-1.5 sm:px-gutter-md sm:py-gutter-sm flex items-center gap-2.5 sm:gap-gutter-md shadow-sm">
             <div class="flex items-center -space-x-2">
-              <img src="assets/creative/projects/roo-dhari-logo.jpg" alt="Roo Dhari Batik avatar" class="w-8 h-8 rounded-full object-cover border-2 border-light-surface-container">
-              <img src="assets/creative/projects/wareswander-logo.jpg" alt="WaresWander avatar" class="w-8 h-8 rounded-full object-cover border-2 border-light-surface-container">
-              <img src="assets/creative/projects/little-looms-logo.jpg" alt="Little Looms avatar" class="w-8 h-8 rounded-full object-cover border-2 border-light-surface-container">
+              <img src="assets/creative/projects/roo-dhari-logo.jpg" alt="Roo Dhari Batik avatar" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full object-cover border-2 border-light-surface-container">
+              <img src="assets/creative/projects/wareswander-logo.jpg" alt="WaresWander avatar" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full object-cover border-2 border-light-surface-container">
+              <img src="assets/creative/projects/little-looms-logo.jpg" alt="Little Looms avatar" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full object-cover border-2 border-light-surface-container">
             </div>
-            <div class="flex flex-col leading-tight pr-gutter-xs">
-              <span class="font-headline text-headline-sm text-light-on-surface tabular-nums">50+</span>
-              <span class="font-body text-label-sm text-light-on-surface-variant">brands &amp; campaigns crafted</span>
+            <div class="flex flex-col leading-tight pr-1">
+              <span class="font-headline text-sm sm:text-headline-sm text-light-on-surface tabular-nums">50+</span>
+              <span class="font-body text-[10px] sm:text-label-sm text-light-on-surface-variant">brands &amp; campaigns</span>
             </div>
           </div>
         </div>
@@ -249,37 +265,37 @@ globalThis.tailwind.config = {
     </section>
 
     <!-- 3. SECTION 2: FEATURED BRANDING (4-Column Asymmetric Grid) -->
-    <section id="featured-work" class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+    <section id="featured-work" class="max-w-[1360px] mx-auto px-4 sm:px-gutter-md md:px-page-margin py-12 md:py-section">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-gutter-lg items-stretch">
 
         <!-- Column 1: Text Intro -->
-        <div class="flex flex-col justify-between py-gutter-sm pr-gutter-md">
-          <div class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col justify-between py-gutter-sm md:pr-gutter-md">
+          <div class="flex flex-col gap-3 md:gap-gutter-md">
             <span class="font-label text-label-sm uppercase text-light-on-surface-variant">FEATURED WORK</span>
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
               Identities shaping growing brands
             </h2>
             <p class="font-body text-body-md text-light-on-surface-variant">
-              Click any brand to explore its full multi-slide visual identity, concept, and mockups.
+              Tap any brand to explore its full multi-slide visual identity, concept, and mockups.
             </p>
           </div>
 
-          <a href="#recent-releases" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors mt-gutter-lg">
+          <a href="#recent-releases" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-accent transition-colors mt-5 md:mt-gutter-lg">
             <span>See all projects →</span>
           </a>
         </div>
 
-        <!-- Column 2: Roo Dhari Batik • Brand Identity & Packaging -->
-        <button type="button" data-project-id="roo-dhari" class="text-left group relative aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <!-- Column 2: Roo Dhari Batik -->
+        <button type="button" data-project-id="roo-dhari" class="text-left group relative aspect-[4/5] sm:aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           <img src="assets/creative/projects/roo-dhari-hangtags.jpg" alt="Roo Dhari Batik hangtags and vibrant Sri Lankan batik fabric" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-transparent" aria-hidden="true"></div>
-          <span class="absolute top-gutter-md left-gutter-md px-3 py-1 rounded-full bg-dark-surface/70 backdrop-blur-sm text-[11px] font-semibold text-dark-on-surface">5 Slides</span>
-          <div class="absolute inset-x-0 bottom-0 p-gutter-lg flex items-end justify-between gap-gutter-sm">
+          <span class="absolute top-gutter-md left-gutter-md px-3 py-1 rounded-full bg-dark-surface/75 backdrop-blur-sm text-[11px] font-semibold text-dark-on-surface">5 Slides</span>
+          <div class="absolute inset-x-0 bottom-0 p-5 md:p-gutter-lg flex items-end justify-between gap-gutter-sm">
             <div class="flex items-center gap-gutter-sm min-w-0">
               <img src="assets/creative/projects/roo-dhari-logo.jpg" alt="Roo Dhari Batik emblem" class="w-9 h-9 shrink-0 rounded-full object-cover border border-dark-outline">
               <div class="flex flex-col min-w-0">
                 <span class="font-headline text-headline-sm text-dark-on-surface leading-snug">Roo Dhari Batik</span>
-                <span class="font-body text-body-md text-dark-on-surface-variant leading-snug">Brand Identity &amp; Packaging</span>
+                <span class="font-body text-sm md:text-body-md text-dark-on-surface-variant leading-snug">Brand Identity &amp; Packaging</span>
               </div>
             </div>
             <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface-container text-light-primary group-hover:bg-accent group-hover:text-on-accent transition-colors duration-state-change" aria-hidden="true">
@@ -288,17 +304,17 @@ globalThis.tailwind.config = {
           </div>
         </button>
 
-        <!-- Column 3: WaresWander • Logo & Visual System -->
-        <button type="button" data-project-id="wareswander" class="text-left group relative aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <!-- Column 3: WaresWander -->
+        <button type="button" data-project-id="wareswander" class="text-left group relative aspect-[4/5] sm:aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           <img src="assets/creative/projects/wareswander-logo.jpg" alt="WaresWander monumental ornate W monogram over misty pine forest" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-transparent" aria-hidden="true"></div>
-          <span class="absolute top-gutter-md left-gutter-md px-3 py-1 rounded-full bg-dark-surface/70 backdrop-blur-sm text-[11px] font-semibold text-dark-on-surface">5 Slides</span>
-          <div class="absolute inset-x-0 bottom-0 p-gutter-lg flex items-end justify-between gap-gutter-sm">
+          <span class="absolute top-gutter-md left-gutter-md px-3 py-1 rounded-full bg-dark-surface/75 backdrop-blur-sm text-[11px] font-semibold text-dark-on-surface">5 Slides</span>
+          <div class="absolute inset-x-0 bottom-0 p-5 md:p-gutter-lg flex items-end justify-between gap-gutter-sm">
             <div class="flex items-center gap-gutter-sm min-w-0">
               <img src="assets/creative/projects/wareswander-cards.jpg" alt="WaresWander cards" class="w-9 h-9 shrink-0 rounded-full object-cover border border-dark-outline">
               <div class="flex flex-col min-w-0">
                 <span class="font-headline text-headline-sm text-dark-on-surface leading-snug">WaresWander</span>
-                <span class="font-body text-body-md text-dark-on-surface-variant leading-snug">Logo &amp; Visual System</span>
+                <span class="font-body text-sm md:text-body-md text-dark-on-surface-variant leading-snug">Logo &amp; Visual System</span>
               </div>
             </div>
             <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface-container text-light-primary group-hover:bg-accent group-hover:text-on-accent transition-colors duration-state-change" aria-hidden="true">
@@ -307,17 +323,17 @@ globalThis.tailwind.config = {
           </div>
         </button>
 
-        <!-- Column 4: Little Looms • Kids Apparel Branding -->
-        <button type="button" data-project-id="little-looms" class="text-left group relative aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <!-- Column 4: Little Looms -->
+        <button type="button" data-project-id="little-looms" class="text-left group relative aspect-[4/5] sm:aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           <img src="assets/creative/projects/little-looms-hangtag.jpg" alt="Little Looms woven garment hangtag and pastel palette" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-transparent" aria-hidden="true"></div>
-          <span class="absolute top-gutter-md left-gutter-md px-3 py-1 rounded-full bg-dark-surface/70 backdrop-blur-sm text-[11px] font-semibold text-dark-on-surface">5 Slides</span>
-          <div class="absolute inset-x-0 bottom-0 p-gutter-lg flex items-end justify-between gap-gutter-sm">
+          <span class="absolute top-gutter-md left-gutter-md px-3 py-1 rounded-full bg-dark-surface/75 backdrop-blur-sm text-[11px] font-semibold text-dark-on-surface">5 Slides</span>
+          <div class="absolute inset-x-0 bottom-0 p-5 md:p-gutter-lg flex items-end justify-between gap-gutter-sm">
             <div class="flex items-center gap-gutter-sm min-w-0">
               <img src="assets/creative/projects/little-looms-logo.jpg" alt="Little Looms logo" class="w-9 h-9 shrink-0 rounded-full object-cover border border-dark-outline">
               <div class="flex flex-col min-w-0">
                 <span class="font-headline text-headline-sm text-dark-on-surface leading-snug">Little Looms</span>
-                <span class="font-body text-body-md text-dark-on-surface-variant leading-snug">Kids Apparel Branding</span>
+                <span class="font-body text-sm md:text-body-md text-dark-on-surface-variant leading-snug">Kids Apparel Branding</span>
               </div>
             </div>
             <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface-container text-light-primary group-hover:bg-accent group-hover:text-on-accent transition-colors duration-state-change" aria-hidden="true">
@@ -330,12 +346,12 @@ globalThis.tailwind.config = {
     </section>
 
     <!-- 4. SECTION 3: CREATIVE DISCIPLINES (3-Column Bento Layout) -->
-    <section id="creative-disciplines" class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+    <section id="creative-disciplines" class="max-w-[1360px] mx-auto px-4 sm:px-gutter-md md:px-page-margin py-12 md:py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-gutter-xl items-center">
 
         <!-- Left Column: Real Hari Art Photography Brand Signage & Business Cards -->
         <div class="lg:col-span-4">
-          <button type="button" data-project-id="hari-art-photo" class="group relative block w-full aspect-square rounded-xl overflow-hidden bg-dark-surface-container border border-light-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <button type="button" data-project-id="hari-art-photo" class="group relative block w-full aspect-square rounded-xl overflow-hidden bg-dark-surface-container border border-light-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
             <img src="assets/creative/projects/hari-art-signage.jpg" alt="Hari Art Photography matte black signage and embossed business cards" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
             <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-dark-surface/90 to-transparent text-left">
               <span class="text-[11px] font-semibold uppercase tracking-widest text-accent">Brand Case Study</span>
@@ -345,7 +361,7 @@ globalThis.tailwind.config = {
         </div>
 
         <!-- Middle Column: Copy + Outlined Pill Button -->
-        <div class="lg:col-span-4 flex flex-col items-start gap-gutter-md px-gutter-sm">
+        <div class="lg:col-span-4 flex flex-col items-start gap-gutter-md px-1 sm:px-gutter-sm">
           <span class="font-label text-label-sm uppercase text-light-on-surface-variant">WHAT WE CREATE</span>
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
             Explore creative disciplines
@@ -353,7 +369,7 @@ globalThis.tailwind.config = {
           <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
             Blending strategic visuals with marketing purpose—from logo concepts to full digital campaigns.
           </p>
-          <button type="button" data-open-inquiry class="inline-flex items-center gap-gutter-md pl-gutter-lg pr-gutter-xs py-gutter-xs rounded-full border border-light-outline bg-light-surface-container text-light-on-surface font-label text-label-lg hover:border-light-primary transition-colors duration-state-change mt-gutter-xs">
+          <button type="button" data-open-inquiry class="inline-flex items-center gap-gutter-md pl-gutter-lg pr-gutter-xs py-gutter-xs rounded-full border border-light-outline bg-light-surface-container text-light-on-surface font-label text-label-lg hover:border-accent hover:text-accent transition-colors duration-state-change mt-gutter-xs">
             <span>Request a quote</span>
             <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface text-light-on-surface" aria-hidden="true">
               <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
@@ -362,55 +378,55 @@ globalThis.tailwind.config = {
         </div>
 
         <!-- Right Column: 4-Row Interactive List -->
-        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
-          <button type="button" data-open-inquiry data-service="Brand Identity & Logos" class="text-left group flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-light-primary transition-colors duration-state-change">
-            <div class="flex items-center gap-gutter-md">
-              <img src="assets/creative/projects/hari-art-flatlay.jpg" alt="Brand Identity and Logos" class="w-12 h-12 shrink-0 rounded-full object-cover">
-              <div class="flex flex-col">
-                <span class="font-headline text-headline-sm text-light-on-surface">Brand Identity &amp; Logos</span>
-                <span class="font-body text-body-md text-light-on-surface-variant">Complete visual systems</span>
+        <div class="lg:col-span-4 flex flex-col gap-3 md:gap-gutter-md">
+          <button type="button" data-open-inquiry data-service="Brand Identity & Logos" class="text-left group flex items-center justify-between gap-3 md:gap-gutter-md p-3.5 md:p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-accent transition-colors duration-state-change">
+            <div class="flex items-center gap-3 md:gap-gutter-md min-w-0">
+              <img src="assets/creative/projects/hari-art-flatlay.jpg" alt="Brand Identity and Logos" class="w-11 h-11 md:w-12 md:h-12 shrink-0 rounded-full object-cover">
+              <div class="flex flex-col min-w-0">
+                <span class="font-headline text-base md:text-headline-sm text-light-on-surface truncate">Brand Identity &amp; Logos</span>
+                <span class="font-body text-sm md:text-body-md text-light-on-surface-variant truncate">Complete visual systems</span>
               </div>
             </div>
-            <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface text-light-on-surface group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-state-change" aria-hidden="true">
+            <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface text-light-on-surface group-hover:bg-accent group-hover:text-on-accent transition-colors duration-state-change" aria-hidden="true">
               <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
             </span>
           </button>
 
-          <button type="button" data-open-inquiry data-service="Social Media & Flyers" class="text-left group flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-light-primary transition-colors duration-state-change">
-            <div class="flex items-center gap-gutter-md">
-              <img src="assets/creative/projects/tag-pulse-ig-posts.jpg" alt="Social Media and Flyers" class="w-12 h-12 shrink-0 rounded-full object-cover">
-              <div class="flex flex-col">
-                <span class="font-headline text-headline-sm text-light-on-surface">Social Media &amp; Flyers</span>
-                <span class="font-body text-body-md text-light-on-surface-variant">High-converting digital ads</span>
+          <button type="button" data-open-inquiry data-service="Social Media & Flyers" class="text-left group flex items-center justify-between gap-3 md:gap-gutter-md p-3.5 md:p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-accent transition-colors duration-state-change">
+            <div class="flex items-center gap-3 md:gap-gutter-md min-w-0">
+              <img src="assets/creative/projects/tag-pulse-ig-posts.jpg" alt="Social Media and Flyers" class="w-11 h-11 md:w-12 md:h-12 shrink-0 rounded-full object-cover">
+              <div class="flex flex-col min-w-0">
+                <span class="font-headline text-base md:text-headline-sm text-light-on-surface truncate">Social Media &amp; Flyers</span>
+                <span class="font-body text-sm md:text-body-md text-light-on-surface-variant truncate">High-converting digital ads</span>
               </div>
             </div>
-            <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface text-light-on-surface group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-state-change" aria-hidden="true">
+            <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface text-light-on-surface group-hover:bg-accent group-hover:text-on-accent transition-colors duration-state-change" aria-hidden="true">
               <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
             </span>
           </button>
 
-          <button type="button" data-open-inquiry data-service="Packaging & Print" class="text-left group flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-light-primary transition-colors duration-state-change">
-            <div class="flex items-center gap-gutter-md">
-              <img src="assets/creative/projects/roo-dhari-cards.jpg" alt="Packaging and Print" class="w-12 h-12 shrink-0 rounded-full object-cover">
-              <div class="flex flex-col">
-                <span class="font-headline text-headline-sm text-light-on-surface">Packaging &amp; Print</span>
-                <span class="font-body text-body-md text-light-on-surface-variant">Tags, bags &amp; business cards</span>
+          <button type="button" data-open-inquiry data-service="Packaging & Print" class="text-left group flex items-center justify-between gap-3 md:gap-gutter-md p-3.5 md:p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-accent transition-colors duration-state-change">
+            <div class="flex items-center gap-3 md:gap-gutter-md min-w-0">
+              <img src="assets/creative/projects/roo-dhari-cards.jpg" alt="Packaging and Print" class="w-11 h-11 md:w-12 md:h-12 shrink-0 rounded-full object-cover">
+              <div class="flex flex-col min-w-0">
+                <span class="font-headline text-base md:text-headline-sm text-light-on-surface truncate">Packaging &amp; Print</span>
+                <span class="font-body text-sm md:text-body-md text-light-on-surface-variant truncate">Tags, bags &amp; business cards</span>
               </div>
             </div>
-            <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface text-light-on-surface group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-state-change" aria-hidden="true">
+            <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface text-light-on-surface group-hover:bg-accent group-hover:text-on-accent transition-colors duration-state-change" aria-hidden="true">
               <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
             </span>
           </button>
 
-          <button type="button" data-open-inquiry data-service="Concept & Visual Direction" class="text-left group flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-light-primary transition-colors duration-state-change">
-            <div class="flex items-center gap-gutter-md">
-              <img src="assets/creative/projects/wareswander-mobile-ui.jpg" alt="UI and Visual Direction" class="w-12 h-12 shrink-0 rounded-full object-cover">
-              <div class="flex flex-col">
-                <span class="font-headline text-headline-sm text-light-on-surface">UI &amp; Visual Direction</span>
-                <span class="font-body text-body-md text-light-on-surface-variant">Web, mobile &amp; moodboards</span>
+          <button type="button" data-open-inquiry data-service="UI & Visual Direction" class="text-left group flex items-center justify-between gap-3 md:gap-gutter-md p-3.5 md:p-gutter-md rounded-md bg-light-surface-container border border-light-outline hover:border-accent transition-colors duration-state-change">
+            <div class="flex items-center gap-3 md:gap-gutter-md min-w-0">
+              <img src="assets/creative/projects/wareswander-mobile-ui.jpg" alt="UI and Visual Direction" class="w-11 h-11 md:w-12 md:h-12 shrink-0 rounded-full object-cover">
+              <div class="flex flex-col min-w-0">
+                <span class="font-headline text-base md:text-headline-sm text-light-on-surface truncate">UI &amp; Visual Direction</span>
+                <span class="font-body text-sm md:text-body-md text-light-on-surface-variant truncate">Web, mobile &amp; moodboards</span>
               </div>
             </div>
-            <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface text-light-on-surface group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-state-change" aria-hidden="true">
+            <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface text-light-on-surface group-hover:bg-accent group-hover:text-on-accent transition-colors duration-state-change" aria-hidden="true">
               <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
             </span>
           </button>
@@ -420,101 +436,102 @@ globalThis.tailwind.config = {
     </section>
 
     <!-- 5. SECTION 4: FULL-WIDTH DARK CTA BANNER -->
-    <section id="cta-banner" class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+    <section id="cta-banner" class="max-w-[1360px] mx-auto px-4 sm:px-gutter-md md:px-page-margin py-8 md:py-gutter-xl">
       <div class="bg-dark-surface-container rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
         <!-- Left Side -->
-        <div class="lg:col-span-7 p-gutter-xl md:p-section flex flex-col items-start gap-gutter-md">
+        <div class="lg:col-span-7 p-6 sm:p-gutter-xl md:p-section flex flex-col items-start gap-gutter-md">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
             Let&#39;s grow your brand online
           </h2>
           <p class="font-body text-body-lg text-dark-on-surface-variant max-w-xl text-pretty">
             Designed to elevate your business on digital platforms with strategic visuals.
           </p>
-          <div class="flex flex-wrap items-center gap-3 mt-gutter-sm">
-            <button type="button" data-open-inquiry class="inline-flex items-center gap-gutter-md pl-gutter-lg pr-gutter-xs py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
-              <span>Book a consultation</span>
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-dark-on-primary/20 text-dark-on-primary" aria-hidden="true">
-                <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
-              </span>
-            </button>
-            <a href="photography.html" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-full border border-dark-outline text-dark-on-surface font-label text-label-lg hover:border-accent hover:text-accent transition-colors duration-state-change">
-              <span>Visit Photography</span>
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
-            </a>
-          </div>
+          <button type="button" data-open-inquiry class="mt-2 inline-flex items-center gap-gutter-md pl-gutter-lg pr-gutter-xs py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+            <span>Book a consultation</span>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-dark-on-primary/20 text-current" aria-hidden="true">
+              <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
+            </span>
+          </button>
         </div>
 
         <!-- Right Side: Real Dark Monochrome Hari Art Brand Presentation -->
-        <div class="lg:col-span-5 h-72 md:h-96 relative">
+        <div class="lg:col-span-5 h-60 sm:h-72 md:h-96 relative">
           <img src="assets/creative/projects/hari-art-flatlay.jpg" alt="Hari Art Photography monochrome HN monogram flat-lay with cameras" class="w-full h-full object-cover">
-          <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-dark-surface-container to-transparent" aria-hidden="true"></div>
+          <div class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-dark-surface-container to-transparent" aria-hidden="true"></div>
+          <div class="pointer-events-none lg:hidden absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-dark-surface-container to-transparent" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
     <!-- 6. SECTION 5: COMPLETE DELIVERABLES GALLERY WITH FILTERS -->
-    <section id="recent-releases" class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section">
+    <section id="recent-releases" class="max-w-[1360px] mx-auto px-4 sm:px-gutter-md md:px-page-margin py-12 md:py-section">
       <!-- Header Row -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-gutter-md mb-6 md:mb-gutter-xl">
         <div class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm uppercase text-light-on-surface-variant">DIGITAL &amp; BRAND ARCHIVE</span>
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Selected deliverables</h2>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div id="deliverable-filters" class="flex flex-wrap items-center gap-2">
-          <button type="button" data-cat="all" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-light-primary text-light-on-primary transition-colors">All Work</button>
-          <button type="button" data-cat="Social Media" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-light-primary transition-colors">Social Media &amp; Flyers</button>
-          <button type="button" data-cat="Brand Identity" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-light-primary transition-colors">Brand Identity</button>
-          <button type="button" data-cat="Packaging" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-light-primary transition-colors">Packaging &amp; Print</button>
-          <button type="button" data-cat="Digital UI" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-light-primary transition-colors">Web &amp; App UI</button>
+        <!-- Category Filter Pills (horizontally swipeable on mobile) -->
+        <div id="deliverable-filters" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+          <button type="button" data-cat="all" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-light-primary text-light-on-primary transition-colors">All Work</button>
+          <button type="button" data-cat="Social Media" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-accent transition-colors">Social Media &amp; Flyers</button>
+          <button type="button" data-cat="Brand Identity" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-accent transition-colors">Brand Identity</button>
+          <button type="button" data-cat="Packaging" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-accent transition-colors">Packaging &amp; Print</button>
+          <button type="button" data-cat="Digital UI" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-light-surface-container border border-light-outline text-light-on-surface hover:border-accent transition-colors">Web &amp; App UI</button>
         </div>
       </div>
 
-      <!-- 4-Column Dynamic Deliverables Grid -->
-      <div id="deliverables-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg"></div>
+      <!-- 2-Col Mobile / 4-Col Desktop Dynamic Deliverables Grid -->
+      <div id="deliverables-grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-gutter-lg"></div>
     </section>
 
   </main>
 
   <!-- 7. FOOTER (Full-width Dark Charcoal Bar #141414) -->
-  <footer id="footer-contact" class="w-full bg-dark-surface text-dark-on-surface py-gutter-xl mt-gutter-lg">
-    <div class="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
-      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
+  <footer id="footer-contact" class="w-full bg-dark-surface text-dark-on-surface py-10 md:py-gutter-xl mt-8 md:mt-gutter-lg">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-gutter-xl">
 
-        <!-- Left: Minimalist "HART" Badge + "HARI ART" Wordmark + Contact Number -->
-        <div class="flex flex-wrap items-center gap-gutter-md">
-          <a href="index.html" class="inline-flex items-center gap-gutter-sm text-dark-on-surface hover:opacity-80 transition-opacity">
+        <!-- Left: Brand + Contact -->
+        <div class="flex flex-wrap items-center gap-3 md:gap-gutter-md">
+          <a href="#top" class="inline-flex items-center gap-gutter-sm text-dark-on-surface hover:opacity-80 transition-opacity">
             <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary font-headline text-label-sm tracking-tight">HART</span>
             <span class="font-headline text-headline-sm tracking-tight">HARI ART</span>
           </a>
           <span class="text-dark-outline" aria-hidden="true">·</span>
-          <a href="tel:+94750750252" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface tabular-nums transition-colors">075 075 0252</a>
-          <span class="text-dark-outline" aria-hidden="true">·</span>
-          <a href="mailto:hariartphotography@gmail.com" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">hariartphotography@gmail.com</a>
+          <a href="tel:+94750750252" class="font-body text-sm md:text-body-md text-dark-on-surface-variant hover:text-dark-on-surface tabular-nums transition-colors">075 075 0252</a>
+          <span class="hidden sm:inline text-dark-outline" aria-hidden="true">·</span>
+          <a href="mailto:nirmalsandundeniya@gmail.com" class="font-body text-sm md:text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">nirmalsandundeniya@gmail.com</a>
         </div>
 
-        <!-- Center: Follow us + Social Icons -->
-        <div class="flex flex-wrap items-center gap-gutter-md">
-          <span class="font-label text-label-lg text-dark-on-surface-variant">Connect</span>
-          <div class="flex items-center gap-gutter-sm">
-            <a href="https://www.facebook.com/hari.artcreator" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent transition-colors">
-              <span class="font-label text-label-sm">FB</span>
-            </a>
-            <a href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent transition-colors">
-              <span class="font-label text-label-sm">WA</span>
-            </a>
-            <a href="mailto:hariartphotography@gmail.com" aria-label="Email" class="w-10 h-10 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent transition-colors">
-              <span class="font-label text-label-sm">EM</span>
-            </a>
-            <a href="photography.html" aria-label="Photography Portfolio" class="px-4 h-10 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent transition-colors">
-              <span class="font-label text-label-sm">PHOTO</span>
-            </a>
-          </div>
+        <!-- Center: Official Social Media Logo Icons (Facebook, Instagram, WhatsApp, Email) -->
+        <div class="flex items-center gap-3">
+          <a href="https://www.facebook.com/hari.artcreator" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-11 h-11 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent hover:bg-accent/10 transition-colors">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/hariart_creator?knvt=MWdzcDVsNnU1eTNuZg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-11 h-11 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent hover:bg-accent/10 transition-colors">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="w-11 h-11 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent hover:bg-accent/10 transition-colors">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.012L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.536 0 10.031-4.494 10.031-10.031C22.066 6.494 17.568 2 12.031 2zm5.854 14.234c-.246.693-1.431 1.324-1.972 1.404-.503.074-1.139.105-1.839-.117-.424-.134-.969-.314-1.667-.616-2.933-1.266-4.849-4.234-4.996-4.43-.147-.196-1.192-1.586-1.192-3.025 0-1.439.754-2.146 1.022-2.439.268-.293.584-.366.779-.366.195 0 .39.002.56.01.18.009.421-.069.659.503.246.591.835 2.039.908 2.186.073.147.122.318.024.513-.098.196-.147.318-.293.489-.147.171-.308.382-.44.513-.147.147-.3.306-.129.6.171.293.76 1.253 1.632 2.03 1.121.999 2.066 1.309 2.359 1.456.293.147.464.122.635-.073.171-.196.733-.856.929-1.149.195-.293.39-.244.659-.147.268.098 1.707.805 2 .952.293.147.488.22.561.342.073.122.073.708-.173 1.401z"/>
+            </svg>
+          </a>
+          <a href="mailto:nirmalsandundeniya@gmail.com" aria-label="Email" title="Email" class="w-11 h-11 rounded-full border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-accent hover:text-accent hover:bg-accent/10 transition-colors">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </a>
         </div>
 
         <!-- Right: Start a conversation + Rounded Dark Pill Email Input -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md w-full lg:w-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 md:gap-gutter-md w-full lg:w-auto">
           <span class="font-label text-label-lg text-dark-on-surface">Start a conversation</span>
           <form id="contact-form" class="flex items-center bg-dark-surface-container border border-dark-outline rounded-full pl-gutter-md pr-gutter-xs py-gutter-xs w-full sm:w-72">
             <input type="email" required placeholder="Your email" aria-label="Your email" class="w-full bg-transparent border-none text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:ring-0 outline-none">
@@ -525,100 +542,95 @@ globalThis.tailwind.config = {
         </div>
 
       </div>
-      <div class="border-t border-dark-outline pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-dark-on-surface-variant">
+      <div class="border-t border-dark-outline pt-4 text-xs text-dark-on-surface-variant text-center sm:text-left">
         <span>© 2026 HARI ART Creator — Harith Nirmal. All rights reserved.</span>
-        <div class="flex items-center gap-4">
-          <a href="index.html" class="hover:text-dark-on-surface transition-colors">← Back to Hub</a>
-          <a href="photography.html" class="hover:text-accent transition-colors">Photography Portfolio →</a>
-        </div>
       </div>
     </div>
   </footer>
 
-  <!-- MULTI-SLIDE PROJECT CASE STUDY MODAL -->
-  <div id="project-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="relative w-full max-w-4xl max-h-[92vh] bg-light-surface-container rounded-xl overflow-hidden shadow-2xl border border-light-outline grid grid-cols-1 md:grid-cols-12">
-      <button id="close-project-modal" type="button" aria-label="Close project preview" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-light-surface-container/95 border border-light-outline flex items-center justify-center text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors">
+  <!-- MULTI-SLIDE PROJECT CASE STUDY MODAL (Swipe-enabled for Mobile) -->
+  <div id="project-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <div class="relative w-full max-w-4xl max-h-[92dvh] bg-light-surface-container rounded-xl overflow-y-auto md:overflow-hidden shadow-2xl border border-light-outline grid grid-cols-1 md:grid-cols-12">
+      <button id="close-project-modal" type="button" aria-label="Close project preview" class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-10 h-10 rounded-full bg-light-surface-container/95 border border-light-outline flex items-center justify-center text-light-on-surface hover:bg-accent hover:text-on-accent hover:border-accent transition-colors">
         <span class="material-symbols-outlined text-body-lg">close</span>
       </button>
 
       <!-- Left: Interactive Slide Viewer -->
-      <div class="md:col-span-7 bg-dark-surface-container relative flex flex-col justify-between">
-        <div class="relative aspect-square md:aspect-auto md:h-[440px] w-full flex items-center justify-center bg-dark-surface overflow-hidden">
+      <div id="modal-slide-stage" class="md:col-span-7 bg-dark-surface-container relative flex flex-col justify-between">
+        <div class="relative h-[260px] sm:h-[360px] md:h-[440px] w-full flex items-center justify-center bg-dark-surface overflow-hidden">
           <img id="modal-project-img" src="" alt="" class="w-full h-full object-contain">
-          <button id="modal-slide-prev" type="button" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-surface/75 text-dark-on-surface border border-dark-outline flex items-center justify-center hover:bg-dark-primary hover:text-dark-on-primary transition-colors">
+          <button id="modal-slide-prev" type="button" aria-label="Previous slide" class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-surface/75 text-dark-on-surface border border-dark-outline flex items-center justify-center hover:bg-accent hover:text-on-accent hover:border-accent transition-colors">
             <span class="material-symbols-outlined">chevron_left</span>
           </button>
-          <button id="modal-slide-next" type="button" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-surface/75 text-dark-on-surface border border-dark-outline flex items-center justify-center hover:bg-dark-primary hover:text-dark-on-primary transition-colors">
+          <button id="modal-slide-next" type="button" aria-label="Next slide" class="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-surface/75 text-dark-on-surface border border-dark-outline flex items-center justify-center hover:bg-accent hover:text-on-accent hover:border-accent transition-colors">
             <span class="material-symbols-outlined">chevron_right</span>
           </button>
           <span id="modal-slide-counter" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-dark-surface/80 text-xs font-semibold text-dark-on-surface tabular-nums">1 / 1</span>
         </div>
         <!-- Thumbnail Strip -->
-        <div id="modal-thumbs" class="flex items-center gap-2 p-3 bg-dark-surface-container border-t border-dark-outline overflow-x-auto"></div>
+        <div id="modal-thumbs" class="flex items-center gap-2 p-2.5 sm:p-3 bg-dark-surface-container border-t border-dark-outline overflow-x-auto no-scrollbar"></div>
       </div>
 
       <!-- Right: Project Details -->
-      <div class="md:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-md overflow-y-auto">
+      <div class="md:col-span-5 p-5 sm:p-gutter-xl flex flex-col justify-between gap-gutter-md md:overflow-y-auto">
         <div class="flex flex-col gap-3">
           <span id="modal-project-cat" class="font-label text-label-sm uppercase text-light-on-surface-variant"></span>
           <h3 id="modal-project-title" class="font-headline text-headline-md text-light-on-surface"></h3>
           <span id="modal-slide-caption" class="text-xs font-semibold text-light-on-surface bg-light-surface border border-light-outline px-3 py-1 rounded-full w-fit"></span>
-          <p id="modal-project-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
-          <div id="modal-project-tags" class="flex flex-wrap gap-2 mt-1"></div>
+          <p id="modal-project-desc" class="font-body text-sm sm:text-body-md text-light-on-surface-variant"></p>
+          <div id="modal-project-tags" class="flex flex-wrap gap-1.5 sm:gap-2 mt-1"></div>
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-light-outline">
-          <button id="modal-project-cta" type="button" class="inline-flex items-center gap-2 pl-5 pr-2 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+          <button id="modal-project-cta" type="button" class="inline-flex items-center gap-2 pl-5 pr-2 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-accent hover:text-on-accent transition-colors">
             <span>Start similar project</span>
             <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container text-light-primary">
               <span class="material-symbols-outlined text-body-md">arrow_forward</span>
             </span>
           </button>
-          <a id="modal-project-link" href="#" hidden class="font-label text-label-lg text-light-on-surface underline underline-offset-4 hover:text-light-on-surface-variant">Visit live site →</a>
         </div>
       </div>
     </div>
   </div>
 
   <!-- SEARCH MODAL -->
-  <div id="search-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/75 backdrop-blur-md flex items-start justify-center pt-20 p-4">
+  <div id="search-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/75 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-20 p-3 sm:p-4">
     <div class="w-full max-w-xl bg-light-surface-container rounded-xl border border-light-outline shadow-2xl overflow-hidden">
-      <div class="flex items-center gap-3 px-5 py-4 border-b border-light-outline">
+      <div class="flex items-center gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-light-outline">
         <span class="material-symbols-outlined text-light-on-surface-variant">search</span>
         <input id="search-input" type="text" placeholder="Search brands, deliverables, or services..." class="w-full bg-transparent border-none text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 outline-none text-body-md">
         <button id="close-search-modal" type="button" aria-label="Close search" class="w-8 h-8 rounded-full hover:bg-light-outline flex items-center justify-center">
           <span class="material-symbols-outlined text-body-md">close</span>
         </button>
       </div>
-      <div id="search-results" class="max-h-80 overflow-y-auto divide-y divide-light-outline/70 p-2"></div>
+      <div id="search-results" class="max-h-[60dvh] overflow-y-auto divide-y divide-light-outline/70 p-2"></div>
     </div>
   </div>
 
   <!-- START A PROJECT INQUIRY MODAL -->
-  <div id="inquiry-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="relative w-full max-w-lg bg-light-surface-container rounded-xl border border-light-outline shadow-2xl p-gutter-xl">
+  <div id="inquiry-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <div class="relative w-full max-w-lg max-h-[92dvh] overflow-y-auto bg-light-surface-container rounded-xl border border-light-outline shadow-2xl p-6 sm:p-gutter-xl">
       <button id="close-inquiry-modal" type="button" aria-label="Close inquiry form" class="absolute top-4 right-4 w-9 h-9 rounded-full hover:bg-light-outline flex items-center justify-center">
         <span class="material-symbols-outlined text-body-lg">close</span>
       </button>
       <span class="font-label text-label-sm uppercase text-light-on-surface-variant">START A PROJECT</span>
       <h3 class="font-headline text-headline-md text-light-on-surface mt-1">Tell us about your brand</h3>
-      <p class="font-body text-body-md text-light-on-surface-variant mt-1">We typically respond within 24 hours via email or WhatsApp.</p>
+      <p class="font-body text-sm sm:text-body-md text-light-on-surface-variant mt-1">We typically respond within 24 hours via email or WhatsApp.</p>
 
-      <form id="inquiry-form" class="mt-5 flex flex-col gap-4">
-        <input id="inq-name" type="text" required placeholder="Your name" class="w-full rounded-sm border border-light-outline bg-light-surface px-4 py-3 text-body-md focus:border-light-primary focus:ring-0">
-        <input id="inq-email" type="email" required placeholder="Email address" class="w-full rounded-sm border border-light-outline bg-light-surface px-4 py-3 text-body-md focus:border-light-primary focus:ring-0">
-        <select id="inq-service" class="w-full rounded-sm border border-light-outline bg-light-surface px-4 py-3 text-body-md focus:border-light-primary focus:ring-0">
+      <form id="inquiry-form" class="mt-5 flex flex-col gap-3.5 sm:gap-4">
+        <input id="inq-name" type="text" required placeholder="Your name" class="w-full rounded-sm border border-light-outline bg-light-surface px-4 py-3 text-body-md focus:border-accent focus:ring-0">
+        <input id="inq-email" type="email" required placeholder="Email address" class="w-full rounded-sm border border-light-outline bg-light-surface px-4 py-3 text-body-md focus:border-accent focus:ring-0">
+        <select id="inq-service" class="w-full rounded-sm border border-light-outline bg-light-surface px-4 py-3 text-body-md focus:border-accent focus:ring-0">
           <option value="Brand Identity & Logos">Brand Identity &amp; Logos</option>
           <option value="Social Media & Flyers">Social Media &amp; Flyers</option>
           <option value="Packaging & Print">Packaging &amp; Print</option>
           <option value="UI & Visual Direction">UI &amp; Visual Direction</option>
           <option value="Complete Brand + Photography Package">Complete Brand + Photography Package</option>
         </select>
-        <textarea id="inq-brief" rows="3" required placeholder="Briefly describe your goals, timeline, or deliverables..." class="w-full rounded-sm border border-light-outline bg-light-surface px-4 py-3 text-body-md focus:border-light-primary focus:ring-0"></textarea>
+        <textarea id="inq-brief" rows="3" required placeholder="Briefly describe your goals, timeline, or deliverables..." class="w-full rounded-sm border border-light-outline bg-light-surface px-4 py-3 text-body-md focus:border-accent focus:ring-0"></textarea>
         <div id="inq-status" hidden class="p-3 rounded-sm bg-accent/15 border border-accent/30 text-light-on-surface text-sm font-medium"></div>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <a href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-light-on-surface-variant hover:text-light-on-surface">Or chat on WhatsApp (075 075 0252) →</a>
-          <button type="submit" class="inline-flex items-center gap-2 pl-5 pr-2 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+          <a href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-light-on-surface-variant hover:text-accent">Or chat on WhatsApp →</a>
+          <button type="submit" class="inline-flex items-center gap-2 pl-5 pr-2 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-accent hover:text-on-accent transition-colors">
             <span>Send Inquiry</span>
             <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container text-light-primary">
               <span class="material-symbols-outlined text-body-md">arrow_forward</span>
@@ -631,7 +643,7 @@ globalThis.tailwind.config = {
 
   <script>
     (function () {
-      // Complete Real Brand & Digital Design Case Studies (All 23 Real Assets)
+      // Complete Brand & Digital Design Case Studies (replace or add assets in assets/creative/projects/)
       const PROJECTS = {
         'roo-dhari': {
           title: 'Roo Dhari Batik (රූ දාරි බතික්)',
@@ -689,8 +701,6 @@ globalThis.tailwind.config = {
           category: 'Brand Identity & Web UI',
           description: 'Beyond the Ordinary, Capturing Extraordinary Perspectives. A bold monochrome HN geometric monogram identity built to scale across illuminated studio signage, matte-black embossed cards, camera flat-lays, and a responsive web portfolio.',
           tags: ['Monogram Design', 'Web UI Design', 'Studio Signage', 'Matte Business Cards'],
-          link: 'photography.html',
-          linkText: 'Open Photography Portfolio →',
           slides: [
             { src: 'assets/creative/projects/hari-art-flatlay.jpg', caption: 'Monochrome HN Monogram & Camera Flat-Lay' },
             { src: 'assets/creative/projects/hari-art-signage.jpg', caption: 'Studio Wall Signage & Matte Business Cards' },
@@ -725,10 +735,9 @@ globalThis.tailwind.config = {
       function renderHeroColumn(elId, items) {
         const container = document.getElementById(elId);
         if (!container) return;
-        // Duplicate items cleanly for seamless infinite vertical scroll
         const doubled = [...items, ...items];
         container.innerHTML = doubled.map(item =>
-          '<button type="button" data-hero-project="' + item.projectId + '" data-hero-slide="' + item.slideIndex + '" class="group block w-full mb-gutter-md aspect-[4/5] rounded-md overflow-hidden bg-light-surface-container border border-light-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">' +
+          '<button type="button" data-hero-project="' + item.projectId + '" data-hero-slide="' + item.slideIndex + '" class="group block w-full mb-2.5 sm:mb-gutter-md aspect-[4/5] rounded-md overflow-hidden bg-light-surface-container border border-light-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">' +
             '<img src="' + item.src + '" alt="' + item.alt + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">' +
           '</button>'
         ).join('');
@@ -746,17 +755,17 @@ globalThis.tailwind.config = {
       // Deliverables Archive Grid (12 Real Cards across All 5 Suites)
       const DELIVERABLES = [
         { id: 'tp-ig', projectId: 'tag-pulse', slideIndex: 0, title: 'Tag Pulse — ICBT Campaign', subtitle: 'Social Media & Mockups', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-ig-posts.jpg', icon: 'assets/creative/projects/tag-pulse-flyer.jpg' },
-        { id: 'tp-fb', projectId: 'tag-pulse', slideIndex: 1, title: 'Tag Pulse — Grab Yours Promo', subtitle: 'Facebook Feed Ads', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-fb-campaign.jpg', icon: 'assets/creative/projects/tag-pulse-ig-posts.jpg' },
-        { id: 'tp-car', projectId: 'tag-pulse', slideIndex: 2, title: 'Tag Pulse — Campus Carousel', subtitle: 'Instagram Campaign', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-carousel.jpg', icon: 'assets/creative/projects/tag-pulse-flyer.jpg' },
-        { id: 'tp-flyer', projectId: 'tag-pulse', slideIndex: 3, title: 'Tag Pulse — Sri Lanka Poster', subtitle: 'Print & Digital Flyer', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-flyer.jpg', icon: 'assets/creative/projects/tag-pulse-ig-posts.jpg' },
-        { id: 'ha-web', projectId: 'hari-art-photo', slideIndex: 2, title: 'Hari Art Photography UI', subtitle: 'Desktop Web Design', filter: 'Digital UI', image: 'assets/creative/projects/hari-art-web-ui.jpg', icon: 'assets/creative/projects/hari-art-flatlay.jpg' },
-        { id: 'ww-app', projectId: 'wareswander', slideIndex: 2, title: 'WaresWander Mobile App', subtitle: 'E-Commerce App UI', filter: 'Digital UI', image: 'assets/creative/projects/wareswander-mobile-ui.jpg', icon: 'assets/creative/projects/wareswander-logo.jpg' },
-        { id: 'rd-cards', projectId: 'roo-dhari', slideIndex: 2, title: 'Roo Dhari Batik Cards', subtitle: 'Business Card Design', filter: 'Packaging', image: 'assets/creative/projects/roo-dhari-cards.jpg', icon: 'assets/creative/projects/roo-dhari-logo.jpg' },
-        { id: 'rd-pat', projectId: 'roo-dhari', slideIndex: 3, title: 'Roo Dhari Batik Patterns', subtitle: 'Textile & Mandala System', filter: 'Brand Identity', image: 'assets/creative/projects/roo-dhari-patterns.jpg', icon: 'assets/creative/projects/roo-dhari-logo.jpg' },
-        { id: 'll-stat', projectId: 'little-looms', slideIndex: 2, title: 'Little Looms Print Suite', subtitle: 'Cards, Tags & Patterns', filter: 'Packaging', image: 'assets/creative/projects/little-looms-stationery.jpg', icon: 'assets/creative/projects/little-looms-logo.jpg' },
+        { id: 'tp-fb', projectId: 'tag-pulse', slideIndex: 1, title: 'Tag Pulse — Grab Yours', subtitle: 'Facebook Feed Ads', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-fb-campaign.jpg', icon: 'assets/creative/projects/tag-pulse-ig-posts.jpg' },
+        { id: 'tp-car', projectId: 'tag-pulse', slideIndex: 2, title: 'Tag Pulse — Campus', subtitle: 'Instagram Carousel', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-carousel.jpg', icon: 'assets/creative/projects/tag-pulse-flyer.jpg' },
+        { id: 'tp-flyer', projectId: 'tag-pulse', slideIndex: 3, title: 'Tag Pulse — Sri Lanka', subtitle: 'Print & Digital Flyer', filter: 'Social Media', image: 'assets/creative/projects/tag-pulse-flyer.jpg', icon: 'assets/creative/projects/tag-pulse-ig-posts.jpg' },
+        { id: 'ha-web', projectId: 'hari-art-photo', slideIndex: 2, title: 'Hari Art Web UI', subtitle: 'Desktop Web Design', filter: 'Digital UI', image: 'assets/creative/projects/hari-art-web-ui.jpg', icon: 'assets/creative/projects/hari-art-flatlay.jpg' },
+        { id: 'ww-app', projectId: 'wareswander', slideIndex: 2, title: 'WaresWander App', subtitle: 'E-Commerce Mobile UI', filter: 'Digital UI', image: 'assets/creative/projects/wareswander-mobile-ui.jpg', icon: 'assets/creative/projects/wareswander-logo.jpg' },
+        { id: 'rd-cards', projectId: 'roo-dhari', slideIndex: 2, title: 'Roo Dhari Cards', subtitle: 'Business Card Design', filter: 'Packaging', image: 'assets/creative/projects/roo-dhari-cards.jpg', icon: 'assets/creative/projects/roo-dhari-logo.jpg' },
+        { id: 'rd-pat', projectId: 'roo-dhari', slideIndex: 3, title: 'Roo Dhari Patterns', subtitle: 'Textile & Mandala', filter: 'Brand Identity', image: 'assets/creative/projects/roo-dhari-patterns.jpg', icon: 'assets/creative/projects/roo-dhari-logo.jpg' },
+        { id: 'll-stat', projectId: 'little-looms', slideIndex: 2, title: 'Little Looms Print', subtitle: 'Cards, Tags & Patterns', filter: 'Packaging', image: 'assets/creative/projects/little-looms-stationery.jpg', icon: 'assets/creative/projects/little-looms-logo.jpg' },
         { id: 'll-app', projectId: 'little-looms', slideIndex: 3, title: 'Little Looms Apparel', subtitle: 'Embroidered Emblem', filter: 'Packaging', image: 'assets/creative/projects/little-looms-apparel.jpg', icon: 'assets/creative/projects/little-looms-logo.jpg' },
-        { id: 'ww-soc', projectId: 'wareswander', slideIndex: 3, title: 'WaresWander Social Grid', subtitle: 'Editorial Post Templates', filter: 'Social Media', image: 'assets/creative/projects/wareswander-social.jpg', icon: 'assets/creative/projects/wareswander-logo.jpg' },
-        { id: 'ha-sign', projectId: 'hari-art-photo', slideIndex: 1, title: 'Hari Art Studio Signage', subtitle: 'Signage & Embossed Cards', filter: 'Brand Identity', image: 'assets/creative/projects/hari-art-signage.jpg', icon: 'assets/creative/projects/hari-art-flatlay.jpg' }
+        { id: 'ww-soc', projectId: 'wareswander', slideIndex: 3, title: 'WaresWander Social', subtitle: 'Editorial Templates', filter: 'Social Media', image: 'assets/creative/projects/wareswander-social.jpg', icon: 'assets/creative/projects/wareswander-logo.jpg' },
+        { id: 'ha-sign', projectId: 'hari-art-photo', slideIndex: 1, title: 'Hari Art Signage', subtitle: 'Signage & Cards', filter: 'Brand Identity', image: 'assets/creative/projects/hari-art-signage.jpg', icon: 'assets/creative/projects/hari-art-flatlay.jpg' }
       ];
 
       // Persist saved hearts in localStorage
@@ -769,7 +778,7 @@ globalThis.tailwind.config = {
         const icon = btn.querySelector('.material-symbols-outlined');
         if (icon) {
           icon.style.fontVariationSettings = active ? "'FILL' 1" : "'FILL' 0";
-          icon.style.color = active ? '#E11D48' : '';
+          icon.style.color = active ? '#F26419' : '';
         }
       }
 
@@ -778,20 +787,20 @@ globalThis.tailwind.config = {
         if (!deliverablesGrid) return;
         const list = category === 'all' ? DELIVERABLES : DELIVERABLES.filter(d => d.filter === category);
         deliverablesGrid.innerHTML = list.map(item =>
-          '<article class="group flex flex-col gap-gutter-md">' +
+          '<article class="group flex flex-col gap-2.5 sm:gap-gutter-md">' +
             '<div class="relative aspect-square rounded-lg overflow-hidden bg-light-surface-container border border-light-outline">' +
               '<button type="button" data-deliv-project="' + item.projectId + '" data-deliv-slide="' + item.slideIndex + '" class="block w-full h-full focus-visible:outline-none">' +
                 '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">' +
               '</button>' +
-              '<button type="button" data-save-id="' + item.id + '" aria-label="Save ' + item.title + '" aria-pressed="false" class="save-btn absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-light-surface-container/85 text-light-on-surface flex items-center justify-center hover:bg-light-surface-container transition-colors">' +
-                '<span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>' +
+              '<button type="button" data-save-id="' + item.id + '" aria-label="Save ' + item.title + '" aria-pressed="false" class="save-btn absolute top-2.5 right-2.5 sm:top-gutter-md sm:right-gutter-md w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-light-surface-container/90 text-light-on-surface flex items-center justify-center hover:bg-light-surface-container transition-colors">' +
+                '<span class="material-symbols-outlined text-[18px] sm:text-body-lg" aria-hidden="true">favorite</span>' +
               '</button>' +
             '</div>' +
-            '<div class="flex items-center gap-gutter-sm px-gutter-xs">' +
-              '<img src="' + item.icon + '" alt="" class="w-8 h-8 shrink-0 rounded-full object-cover border border-light-outline">' +
+            '<div class="flex items-center gap-2 sm:gap-gutter-sm px-0.5 sm:px-gutter-xs">' +
+              '<img src="' + item.icon + '" alt="" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full object-cover border border-light-outline">' +
               '<div class="flex flex-col min-w-0">' +
-                '<h3 class="font-headline text-headline-sm text-light-on-surface truncate">' + item.title + '</h3>' +
-                '<span class="font-body text-body-md text-light-on-surface-variant truncate">' + item.subtitle + '</span>' +
+                '<h3 class="font-headline text-sm sm:text-headline-sm text-light-on-surface truncate">' + item.title + '</h3>' +
+                '<span class="font-body text-xs sm:text-body-md text-light-on-surface-variant truncate">' + item.subtitle + '</span>' +
               '</div>' +
             '</div>' +
           '</article>'
@@ -843,8 +852,9 @@ globalThis.tailwind.config = {
         });
       }
 
-      // Multi-Slide Project Case Study Modal
+      // Multi-Slide Project Case Study Modal + Mobile Swipe Support
       const projectModal = document.getElementById('project-modal');
+      const modalStage = document.getElementById('modal-slide-stage');
       const modalImg = document.getElementById('modal-project-img');
       const modalCat = document.getElementById('modal-project-cat');
       const modalTitle = document.getElementById('modal-project-title');
@@ -854,7 +864,6 @@ globalThis.tailwind.config = {
       const modalDesc = document.getElementById('modal-project-desc');
       const modalTags = document.getElementById('modal-project-tags');
       const modalCta = document.getElementById('modal-project-cta');
-      const modalLink = document.getElementById('modal-project-link');
 
       let currentProject = null;
       let currentSlide = 0;
@@ -874,6 +883,12 @@ globalThis.tailwind.config = {
         });
       }
 
+      function stepSlide(delta) {
+        if (!currentProject) return;
+        currentSlide = (currentSlide + delta + currentProject.slides.length) % currentProject.slides.length;
+        renderActiveSlide();
+      }
+
       function openProjectModal(id, startSlide) {
         const p = PROJECTS[id];
         if (!p || !projectModal) return;
@@ -886,7 +901,7 @@ globalThis.tailwind.config = {
           '<span class="px-3 py-1 rounded-full bg-light-surface border border-light-outline text-xs font-semibold text-light-on-surface">' + t + '</span>'
         ).join('');
         modalThumbs.innerHTML = p.slides.map((s, idx) =>
-          '<button type="button" data-thumb-idx="' + idx + '" class="w-14 h-14 shrink-0 rounded-sm overflow-hidden transition-all opacity-55 hover:opacity-100">' +
+          '<button type="button" data-thumb-idx="' + idx + '" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-sm overflow-hidden transition-all opacity-55 hover:opacity-100">' +
             '<img src="' + s.src + '" alt="' + s.caption + '" class="w-full h-full object-cover">' +
           '</button>'
         ).join('');
@@ -898,13 +913,6 @@ globalThis.tailwind.config = {
         });
         renderActiveSlide();
 
-        if (p.link) {
-          modalLink.href = p.link;
-          modalLink.textContent = p.linkText || 'View live →';
-          modalLink.hidden = false;
-        } else {
-          modalLink.hidden = true;
-        }
         modalCta.onclick = function () {
           projectModal.hidden = true;
           openInquiryModal(p.category);
@@ -913,16 +921,18 @@ globalThis.tailwind.config = {
         document.body.style.overflow = 'hidden';
       }
 
-      document.getElementById('modal-slide-prev')?.addEventListener('click', () => {
-        if (!currentProject) return;
-        currentSlide = (currentSlide - 1 + currentProject.slides.length) % currentProject.slides.length;
-        renderActiveSlide();
-      });
-      document.getElementById('modal-slide-next')?.addEventListener('click', () => {
-        if (!currentProject) return;
-        currentSlide = (currentSlide + 1) % currentProject.slides.length;
-        renderActiveSlide();
-      });
+      document.getElementById('modal-slide-prev')?.addEventListener('click', () => stepSlide(-1));
+      document.getElementById('modal-slide-next')?.addEventListener('click', () => stepSlide(1));
+
+      // Touch swipe inside modal stage
+      let touchStartX = 0;
+      modalStage?.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      modalStage?.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) stepSlide(dx < 0 ? 1 : -1);
+      }, { passive: true });
 
       document.querySelectorAll('[data-project-id]').forEach(el => {
         el.addEventListener('click', () => openProjectModal(el.getAttribute('data-project-id'), 0));
@@ -982,7 +992,7 @@ globalThis.tailwind.config = {
           const brief = document.getElementById('inq-brief').value.trim();
           const subject = encodeURIComponent('Project Inquiry: ' + service + ' (' + name + ')');
           const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nService: ' + service + '\n\nBrief:\n' + brief);
-          inqStatus.innerHTML = 'Thanks, ' + name + '! Your inquiry is ready. <a class="underline font-bold" href="mailto:hariartphotography@gmail.com?subject=' + subject + '&body=' + body + '">Open in Email</a> or <a class="underline font-bold" target="_blank" rel="noopener noreferrer" href="https://wa.me/94750750252?text=' + encodeURIComponent('Hi Harith! I am ' + name + ' (' + email + '). Interested in ' + service + ': ' + brief) + '">Send via WhatsApp</a>.';
+          inqStatus.innerHTML = 'Thanks, ' + name + '! Your inquiry is ready. <a class="underline font-bold" href="mailto:nirmalsandundeniya@gmail.com?subject=' + subject + '&body=' + body + '">Open in Email</a> or <a class="underline font-bold" target="_blank" rel="noopener noreferrer" href="https://wa.me/94750750252?text=' + encodeURIComponent('Hi Harith! I am ' + name + ' (' + email + '). Interested in ' + service + ': ' + brief) + '">Send via WhatsApp</a>.';
           inqStatus.hidden = false;
           inqForm.reset();
         });
@@ -1054,13 +1064,8 @@ globalThis.tailwind.config = {
           if (searchModal) searchModal.hidden = true;
           document.body.style.overflow = '';
         } else if (projectModal && !projectModal.hidden && currentProject) {
-          if (e.key === 'ArrowLeft') {
-            currentSlide = (currentSlide - 1 + currentProject.slides.length) % currentProject.slides.length;
-            renderActiveSlide();
-          } else if (e.key === 'ArrowRight') {
-            currentSlide = (currentSlide + 1) % currentProject.slides.length;
-            renderActiveSlide();
-          }
+          if (e.key === 'ArrowLeft') stepSlide(-1);
+          if (e.key === 'ArrowRight') stepSlide(1);
         }
       });
     })();

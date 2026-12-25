@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Harith Nirmal — Creator &amp; Photography</title>
   <meta name="description" content="Portfolio of Harith Nirmal — CREATE and CAPTURE.">
   <link rel="icon" type="image/png" href="assets/photography/logo/logo.png">
@@ -45,18 +45,14 @@ globalThis.tailwind.config = {
         'gutter-md': '16px',
         'gutter-lg': '24px',
         'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '32px',
       },
       fontFamily: {
         'display': ['"Anton"', 'sans-serif'],
-        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
         'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
       },
       fontSize: {
         'display-hero': ['clamp(72px, 8.5vw, 128px)', { lineHeight: '0.94', letterSpacing: '-1px', fontWeight: '400' }],
-        'display-hero-mobile': ['44px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-hero-mobile': ['clamp(48px, 14vw, 68px)', { lineHeight: '0.95', letterSpacing: '-0.5px', fontWeight: '400' }],
       },
       transitionDuration: {
         'state-change': '200ms',
@@ -73,17 +69,27 @@ globalThis.tailwind.config = {
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     [hidden] { display: none !important; }
-    /* Editorial split-panel hover expansion & portrait color-reveal on desktop */
-    @media (min-width: 768px) {
-      .split-hub:has(.panel-left:hover) .panel-left,
-      .split-hub:has(.panel-left:focus-visible) .panel-left { flex-basis: 58%; }
-      .split-hub:has(.panel-left:hover) .panel-right,
-      .split-hub:has(.panel-left:focus-visible) .panel-right { flex-basis: 42%; }
-      .split-hub:has(.panel-right:hover) .panel-right,
-      .split-hub:has(.panel-right:focus-visible) .panel-right { flex-basis: 58%; }
-      .split-hub:has(.panel-right:hover) .panel-left,
-      .split-hub:has(.panel-right:focus-visible) .panel-left { flex-basis: 42%; }
+    html, body {
+      height: 100%;
+      overscroll-behavior: none;
     }
+
+    /* Desktop hover/focus expansion AND mobile touch/active expansion */
+    .split-hub:has(.panel-left:hover) .panel-left,
+    .split-hub:has(.panel-left:focus-visible) .panel-left,
+    .split-hub.active-left .panel-left { flex-basis: 58%; }
+    .split-hub:has(.panel-left:hover) .panel-right,
+    .split-hub:has(.panel-left:focus-visible) .panel-right,
+    .split-hub.active-left .panel-right { flex-basis: 42%; }
+
+    .split-hub:has(.panel-right:hover) .panel-right,
+    .split-hub:has(.panel-right:focus-visible) .panel-right,
+    .split-hub.active-right .panel-right { flex-basis: 58%; }
+    .split-hub:has(.panel-right:hover) .panel-left,
+    .split-hub:has(.panel-right:focus-visible) .panel-left,
+    .split-hub.active-right .panel-left { flex-basis: 42%; }
+
+    /* Portrait grayscale-to-color reveal (desktop hover + mobile touch/active) */
     .portrait-color-shift {
       filter: grayscale(100%) contrast(1.08);
       transition: filter 450ms cubic-bezier(0.22, 1, 0.36, 1), transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -91,55 +97,119 @@ globalThis.tailwind.config = {
     .split-hub:has(.panel-left:hover) .portrait-color-shift,
     .split-hub:has(.panel-right:hover) .portrait-color-shift,
     .split-hub:has(.panel-left:focus-visible) .portrait-color-shift,
-    .split-hub:has(.panel-right:focus-visible) .portrait-color-shift {
+    .split-hub:has(.panel-right:focus-visible) .portrait-color-shift,
+    .split-hub.active-left .portrait-color-shift,
+    .split-hub.active-right .portrait-color-shift {
       filter: grayscale(0%) saturate(1.18) contrast(1.04);
-      transform: scale(1.02);
+      transform: scale(1.03);
     }
+
+    /* Active panel bg + overlays on mobile touch too */
+    .split-hub.active-left .panel-left .panel-bg { opacity: 0.22; }
+    .split-hub.active-left .panel-left .panel-overlay { opacity: 1; }
+    .split-hub.active-left .panel-left .panel-heading { color: #F26419; transform: scale(1.03); }
+
+    .split-hub.active-right .panel-right .panel-bg { opacity: 0.28; }
+    .split-hub.active-right .panel-right .panel-overlay { opacity: 1; }
+    .split-hub.active-right .panel-right .panel-heading { color: #F26419; transform: scale(1.03); }
+
+    /* Rim glows on both desktop and mobile */
     .split-hub:has(.panel-left:hover) .rim-glow-warm,
-    .split-hub:has(.panel-left:focus-visible) .rim-glow-warm { opacity: 1; }
+    .split-hub:has(.panel-left:focus-visible) .rim-glow-warm,
+    .split-hub.active-left .rim-glow-warm { opacity: 1; }
+
     .split-hub:has(.panel-right:hover) .rim-glow-cool,
-    .split-hub:has(.panel-right:focus-visible) .rim-glow-cool { opacity: 1; }
+    .split-hub:has(.panel-right:focus-visible) .rim-glow-cool,
+    .split-hub.active-right .rim-glow-cool { opacity: 1; }
+
     .grid-pattern-light {
       background-image: linear-gradient(to right, rgba(17, 17, 17, 0.05) 1px, transparent 1px),
                         linear-gradient(to bottom, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
       background-size: 40px 40px;
     }
+
+    /* Subtle ambient motion on touch-only devices so mobile feels alive even before tapping */
+    @media (hover: none) and (pointer: coarse) {
+      @keyframes mobileBreath {
+        0%, 100% { filter: grayscale(92%) contrast(1.06); transform: scale(1); }
+        50% { filter: grayscale(20%) saturate(1.1) contrast(1.04); transform: scale(1.015); }
+      }
+      .split-hub:not(.active-left):not(.active-right) .portrait-color-shift {
+        animation: mobileBreath 6s ease-in-out infinite;
+      }
+      .panel-bg {
+        opacity: 0.1;
+      }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent overflow-hidden">
 
-  <!-- Ultra-Minimal Split-Screen Hub -->
-  <main class="split-hub relative h-dvh min-h-[600px] w-full flex flex-col md:flex-row p-gutter-sm md:p-gutter-md gap-gutter-sm md:gap-gutter-md overflow-hidden bg-light-surface">
+  <!-- Ultra-Minimal Split-Screen Hub (Desktop side-by-side, Mobile stacked with full animations) -->
+  <main id="split-hub" class="split-hub relative h-[100dvh] w-full flex flex-col md:flex-row p-2.5 sm:p-gutter-sm md:p-gutter-md gap-2.5 sm:gap-gutter-sm md:gap-gutter-md overflow-hidden bg-light-surface">
 
-    <!-- LEFT PANEL: CREATE (Warm Off-White #F5F4F0) -->
-    <a href="creative.html" aria-label="CREATE" class="panel-left group relative flex-1 md:basis-1/2 min-h-[46dvh] md:min-h-0 md:h-full rounded-xl bg-light-surface border border-light-outline overflow-hidden flex items-start md:items-center justify-center md:justify-start pt-12 md:pt-0 md:pb-16 p-gutter-lg md:p-gutter-xl md:pl-14 transition-[flex-basis] duration-panel-expand ease-panel-expand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-      <img src="assets/hub/image_1.png" alt="" aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 z-0 w-4/5 h-full object-cover object-left opacity-0 group-hover:opacity-20 group-focus-visible:opacity-20 transition-opacity duration-panel-expand ease-panel-expand">
-      <div class="grid-pattern-light absolute inset-0 z-10 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-panel-expand pointer-events-none" aria-hidden="true"></div>
+    <!-- LEFT / TOP PANEL: CREATE (Warm Off-White #F5F4F0) -->
+    <a href="creative.html" data-side="left" aria-label="CREATE" class="panel-left group relative flex-1 basis-1/2 min-h-0 rounded-xl bg-light-surface border border-light-outline overflow-hidden flex items-start md:items-center justify-center md:justify-start pt-8 sm:pt-12 md:pt-0 md:pb-16 p-gutter-lg md:p-gutter-xl md:pl-14 transition-[flex-basis] duration-panel-expand ease-panel-expand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent select-none">
+      <img src="assets/hub/image_1.png" alt="" aria-hidden="true" class="panel-bg pointer-events-none absolute inset-y-0 left-0 z-0 w-full md:w-4/5 h-full object-cover object-center md:object-left opacity-0 group-hover:opacity-20 group-focus-visible:opacity-20 transition-opacity duration-panel-expand ease-panel-expand">
+      <div class="panel-overlay grid-pattern-light absolute inset-0 z-10 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-panel-expand pointer-events-none" aria-hidden="true"></div>
 
-      <h1 class="relative z-20 font-display text-display-hero-mobile md:text-display-hero uppercase text-light-on-surface group-hover:scale-[1.03] group-hover:text-accent transition-all duration-panel-expand ease-panel-expand">CREATE</h1>
+      <h1 class="panel-heading relative z-20 font-display text-display-hero-mobile md:text-display-hero uppercase text-light-on-surface group-hover:scale-[1.03] group-hover:text-accent transition-all duration-panel-expand ease-panel-expand">CREATE</h1>
     </a>
 
-    <!-- RIGHT PANEL: CAPTURE (Matte Obsidian Black #0B0B0C) -->
-    <a href="photography.html" aria-label="CAPTURE" class="panel-right group relative flex-1 md:basis-1/2 min-h-[46dvh] md:min-h-0 md:h-full rounded-xl bg-dark-surface border border-dark-outline overflow-hidden flex items-end md:items-center justify-center md:justify-end pb-12 md:pb-16 p-gutter-lg md:p-gutter-xl md:pr-14 transition-[flex-basis] duration-panel-expand ease-panel-expand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-      <img src="assets/hub/image_2.png" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-25 group-focus-visible:opacity-25 transition-opacity duration-panel-expand ease-panel-expand">
-      <div class="pointer-events-none absolute inset-gutter-lg z-10 border border-dark-outline/60 rounded-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-panel-expand" aria-hidden="true">
+    <!-- RIGHT / BOTTOM PANEL: CAPTURE (Matte Obsidian Black #0B0B0C) -->
+    <a href="photography.html" data-side="right" aria-label="CAPTURE" class="panel-right group relative flex-1 basis-1/2 min-h-0 rounded-xl bg-dark-surface border border-dark-outline overflow-hidden flex items-end md:items-center justify-center md:justify-end pb-8 sm:pb-12 md:pb-16 p-gutter-lg md:p-gutter-xl md:pr-14 transition-[flex-basis] duration-panel-expand ease-panel-expand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent select-none">
+      <img src="assets/hub/image_2.png" alt="" aria-hidden="true" class="panel-bg pointer-events-none absolute inset-0 z-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-25 group-focus-visible:opacity-25 transition-opacity duration-panel-expand ease-panel-expand">
+      <div class="panel-overlay pointer-events-none absolute inset-4 md:inset-gutter-lg z-10 border border-dark-outline/60 rounded-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-panel-expand" aria-hidden="true">
         <span class="absolute bottom-gutter-sm left-gutter-sm w-3 h-3 border-b border-l border-accent"></span>
         <span class="absolute top-gutter-sm right-gutter-sm w-3 h-3 border-t border-r border-accent"></span>
       </div>
 
-      <h2 class="relative z-20 font-display text-display-hero-mobile md:text-display-hero uppercase text-dark-on-surface group-hover:scale-[1.03] group-hover:text-accent transition-all duration-panel-expand ease-panel-expand">CAPTURE</h2>
+      <h2 class="panel-heading relative z-20 font-display text-display-hero-mobile md:text-display-hero uppercase text-dark-on-surface group-hover:scale-[1.03] group-hover:text-accent transition-all duration-panel-expand ease-panel-expand">CAPTURE</h2>
     </a>
 
     <!-- CENTER IMAGE: Full-Height Portrait -->
-    <div class="pointer-events-none absolute inset-gutter-sm md:inset-gutter-md flex justify-center items-center md:items-end z-10 overflow-hidden">
-      <div class="relative h-[42dvh] md:h-[92%] max-h-full max-w-full flex items-end justify-center drop-shadow-2xl">
-        <div class="rim-glow-warm hidden md:block absolute bottom-12 w-80 md:w-96 h-[60vh] rounded-full bg-accent/25 blur-3xl opacity-0 transition-opacity duration-panel-expand" aria-hidden="true"></div>
-        <div class="rim-glow-cool hidden md:block absolute bottom-12 w-80 md:w-96 h-[60vh] rounded-full bg-dark-primary/15 blur-3xl opacity-0 transition-opacity duration-panel-expand" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-2.5 sm:inset-gutter-sm md:inset-gutter-md flex justify-center items-center md:items-end z-10 overflow-hidden">
+      <div class="relative h-[40dvh] sm:h-[44dvh] md:h-[92%] max-h-full max-w-full flex items-end justify-center drop-shadow-2xl">
+        <div class="rim-glow-warm absolute bottom-6 md:bottom-12 w-56 sm:w-72 md:w-96 h-[34dvh] md:h-[60vh] rounded-full bg-accent/25 blur-3xl opacity-0 transition-opacity duration-panel-expand" aria-hidden="true"></div>
+        <div class="rim-glow-cool absolute bottom-6 md:bottom-12 w-56 sm:w-72 md:w-96 h-[34dvh] md:h-[60vh] rounded-full bg-dark-primary/20 blur-3xl opacity-0 transition-opacity duration-panel-expand" aria-hidden="true"></div>
         <img src="assets/hub/image_3.png" alt="Portrait of Harith Nirmal" class="portrait-color-shift relative z-10 h-full w-auto max-w-full max-h-full object-contain object-bottom md:scale-[1.06] origin-bottom">
       </div>
     </div>
 
   </main>
+
+  <script>
+    (function () {
+      // Preserve desktop split-expansion & color-reveal animation on mobile touch taps
+      const hub = document.getElementById('split-hub');
+      const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+      if (!hub) return;
+
+      hub.querySelectorAll('a[data-side]').forEach(function (panel) {
+        const side = panel.getAttribute('data-side');
+        panel.addEventListener('touchstart', function () {
+          hub.classList.remove('active-left', 'active-right');
+          hub.classList.add(side === 'left' ? 'active-left' : 'active-right');
+        }, { passive: true });
+
+        if (isTouch) {
+          panel.addEventListener('click', function (e) {
+            e.preventDefault();
+            const href = panel.getAttribute('href');
+            hub.classList.remove('active-left', 'active-right');
+            hub.classList.add(side === 'left' ? 'active-left' : 'active-right');
+            setTimeout(function () {
+              window.location.href = href;
+            }, 340);
+          });
+        }
+      });
+
+      window.addEventListener('pageshow', function () {
+        hub.classList.remove('active-left', 'active-right');
+      });
+    })();
+  </script>
 
 </body>
 </html>

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
     <title>Hari Art Photography — Harith Nirmal</title>
     <meta name="description" content="Hari Art Photography by Harith Nirmal — Event, Concert, Engagement, Model, and Product Photography since 2018." />
     <link rel="icon" type="image/png" href="assets/photography/logo/logo.png" />
@@ -17,7 +17,7 @@
     <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
         <!-- Desktop Expandable Glass Sidebar -->
         <aside
-            class="group fixed left-0 top-0 z-[60] hidden h-screen w-16 flex-col items-center justify-between border-r border-white/15 bg-black/60 py-10 backdrop-blur-2xl transition-all duration-500 hover:w-72 md:flex shadow-[0_0_40px_rgba(255,255,255,0.05)]">
+            class="group fixed left-0 top-0 z-[60] hidden h-screen w-16 flex-col items-center justify-between border-r border-white/15 bg-black/60 py-8 backdrop-blur-2xl transition-all duration-500 hover:w-72 md:flex shadow-[0_0_40px_rgba(255,255,255,0.05)]">
             <div
                 class="absolute inset-0 -z-10 bg-white/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
             </div>
@@ -29,6 +29,7 @@
                     class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 font-bold text-white tracking-widest uppercase text-sm">Harith
                     Nirmal</span>
             </a>
+
             <nav class="flex flex-1 flex-col justify-center gap-1 w-full">
                 <a class="nav-link relative flex h-12 w-full items-center pl-5 transition-all duration-300 hover:bg-white/10 group/link"
                     href="#home">
@@ -66,23 +67,71 @@
                         class="absolute left-20 whitespace-nowrap text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 transition-all duration-300 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0">Contact</span>
                 </a>
             </nav>
-            <div class="flex flex-col items-center gap-6">
-                <div
-                    class="flex flex-col gap-4 opacity-0 transition-all duration-300 group-hover:opacity-100 delay-100 translate-y-4 group-hover:translate-y-0">
-                    <div class="flex gap-5">
-                        <a class="text-[10px] font-bold text-white/70 hover:text-white transition-colors"
-                            href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer">WA</a>
-                        <a class="text-[10px] font-bold text-white/70 hover:text-white transition-colors"
-                            href="mailto:hariartphotography@gmail.com">EM</a>
-                    </div>
+
+            <!-- Definitive Icon-Only Switcher (Hub + Creator) & Official Social Icons -->
+            <div class="flex flex-col items-center gap-4 w-full px-2">
+                <!-- Definitive Page Switcher Icons (Only place linking to Hub & Creator on Desktop) -->
+                <div class="flex flex-col group-hover:flex-row items-center justify-center gap-2 border-t border-white/15 pt-4 w-full">
+                    <a href="index.html" title="Hub" aria-label="Go to Hub"
+                        class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black hover:border-white transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="8" height="16" rx="2"/>
+                            <rect x="13" y="4" width="8" height="16" rx="2"/>
+                        </svg>
+                    </a>
+                    <a href="creative.html" title="Creator" aria-label="Go to Creator"
+                        class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/20 text-white/80 hover:bg-[#F26419] hover:text-white hover:border-[#F26419] transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                            <path d="M2 2l7.586 7.586"/>
+                            <circle cx="11" cy="11" r="2"/>
+                        </svg>
+                    </a>
                 </div>
-                <div class="h-12 w-[1px] bg-gradient-to-b from-white/40 to-transparent"></div>
+
+                <!-- Social Icons on Sidebar Hover -->
+                <div
+                    class="flex items-center justify-center gap-3 opacity-0 transition-all duration-300 group-hover:opacity-100 delay-100">
+                    <a class="text-white/70 hover:text-white transition-colors" href="https://www.facebook.com/harithnirmalphotography" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a class="text-white/70 hover:text-white transition-colors" href="https://www.instagram.com/hariart_photography?bqrl=ZzB1bWV3NXgyemd0" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a class="text-white/70 hover:text-white transition-colors" href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.012L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.536 0 10.031-4.494 10.031-10.031C22.066 6.494 17.568 2 12.031 2zm5.854 14.234c-.246.693-1.431 1.324-1.972 1.404-.503.074-1.139.105-1.839-.117-.424-.134-.969-.314-1.667-.616-2.933-1.266-4.849-4.234-4.996-4.43-.147-.196-1.192-1.586-1.192-3.025 0-1.439.754-2.146 1.022-2.439.268-.293.584-.366.779-.366.195 0 .39.002.56.01.18.009.421-.069.659.503.246.591.835 2.039.908 2.186.073.147.122.318.024.513-.098.196-.147.318-.293.489-.147.171-.308.382-.44.513-.147.147-.3.306-.129.6.171.293.76 1.253 1.632 2.03 1.121.999 2.066 1.309 2.359 1.456.293.147.464.122.635-.073.171-.196.733-.856.929-1.149.195-.293.39-.244.659-.147.268.098 1.707.805 2 .952.293.147.488.22.561.342.073.122.073.708-.173 1.401z"/></svg>
+                    </a>
+                    <a class="text-white/70 hover:text-white transition-colors" href="mailto:nirmalsandundeniya@gmail.com" aria-label="Email">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </a>
+                </div>
             </div>
         </aside>
 
+        <!-- Mobile Top-Left Definitive Icon-Only Switcher (Hub + Creator) -->
+        <div class="fixed top-5 left-5 z-[70] md:hidden flex items-center gap-1 p-1 rounded-full bg-black/55 backdrop-blur-xl border border-white/20">
+            <a href="index.html" title="Hub" aria-label="Go to Hub"
+                class="inline-flex items-center justify-center w-9 h-9 rounded-full text-white/85 active:bg-white active:text-black transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="8" height="16" rx="2"/>
+                    <rect x="13" y="4" width="8" height="16" rx="2"/>
+                </svg>
+            </a>
+            <a href="creative.html" title="Creator" aria-label="Go to Creator"
+                class="inline-flex items-center justify-center w-9 h-9 rounded-full text-white/85 active:bg-[#F26419] active:text-white transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                    <path d="M2 2l7.586 7.586"/>
+                    <circle cx="11" cy="11" r="2"/>
+                </svg>
+            </a>
+        </div>
+
         <!-- Mobile Menu Button -->
         <button id="mobile-menu-btn" aria-label="Toggle Menu"
-            class="fixed top-6 right-6 z-[70] md:hidden flex flex-col gap-1.5 w-8 h-8 justify-center items-end group mix-blend-exclusion">
+            class="fixed top-6 right-5 z-[70] md:hidden flex flex-col gap-1.5 w-9 h-9 justify-center items-end group mix-blend-exclusion">
             <span
                 class="h-[2px] w-full bg-white transition-all duration-300 group-[.active]:rotate-45 group-[.active]:translate-y-2"></span>
             <span class="h-[2px] w-2/3 bg-white transition-all duration-300 group-[.active]:opacity-0"></span>
@@ -105,74 +154,84 @@
                 <a href="#contact"
                     class="mobile-link text-3xl font-bold uppercase tracking-widest text-white hover:text-white/70 transition-colors">Contact</a>
             </nav>
-            <div class="flex gap-6 mt-6">
-                <a class="text-xs font-bold text-white/70 hover:text-white transition-colors" href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer">WA</a>
-                <a class="text-xs font-bold text-white/70 hover:text-white transition-colors" href="mailto:hariartphotography@gmail.com">EMAIL</a>
+            <div class="flex items-center gap-4 mt-6">
+                <a class="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center text-white/80 hover:text-white hover:border-white transition-colors" href="https://www.facebook.com/harithnirmalphotography" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                </a>
+                <a class="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center text-white/80 hover:text-white hover:border-white transition-colors" href="https://www.instagram.com/hariart_photography?bqrl=ZzB1bWV3NXgyemd0" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a class="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center text-white/80 hover:text-white hover:border-white transition-colors" href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.012L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.536 0 10.031-4.494 10.031-10.031C22.066 6.494 17.568 2 12.031 2zm5.854 14.234c-.246.693-1.431 1.324-1.972 1.404-.503.074-1.139.105-1.839-.117-.424-.134-.969-.314-1.667-.616-2.933-1.266-4.849-4.234-4.996-4.43-.147-.196-1.192-1.586-1.192-3.025 0-1.439.754-2.146 1.022-2.439.268-.293.584-.366.779-.366.195 0 .39.002.56.01.18.009.421-.069.659.503.246.591.835 2.039.908 2.186.073.147.122.318.024.513-.098.196-.147.318-.293.489-.147.171-.308.382-.44.513-.147.147-.3.306-.129.6.171.293.76 1.253 1.632 2.03 1.121.999 2.066 1.309 2.359 1.456.293.147.464.122.635-.073.171-.196.733-.856.929-1.149.195-.293.39-.244.659-.147.268.098 1.707.805 2 .952.293.147.488.22.561.342.073.122.073.708-.173 1.401z"/></svg>
+                </a>
+                <a class="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center text-white/80 hover:text-white hover:border-white transition-colors" href="mailto:nirmalsandundeniya@gmail.com" aria-label="Email">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </a>
             </div>
         </div>
 
         <main class="flex-1 flex flex-col w-full pl-0 md:pl-16">
             <!-- HERO SECTION -->
-            <section id="home" class="reveal active relative w-full h-screen flex flex-col bg-background-dark overflow-hidden">
+            <section id="home" class="reveal active relative w-full h-[100dvh] flex flex-col bg-background-dark overflow-hidden">
                 <div id="hero-bg" class="absolute inset-0 bg-cover bg-center opacity-60 transition-all duration-1000"
                     style='background-image: url("assets/photography/hero/hero-1.jpg");'>
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-black/40">
                 </div>
 
-                <div class="absolute bottom-32 right-6 md:right-12 z-10 max-w-[280px] md:max-w-sm text-right">
-                    <p class="text-white/75 text-xs italic font-light leading-relaxed drop-shadow-sm">
+                <div class="absolute bottom-24 sm:bottom-32 right-5 left-5 sm:left-auto sm:right-6 md:right-12 z-10 sm:max-w-sm text-right">
+                    <p class="text-white/80 text-xs sm:text-xs italic font-light leading-relaxed drop-shadow-sm">
                         "Relive the energy and emotion of every occasion. From corporate gatherings to intimate
                         celebrations, we capture life as it happens with a raw, unfiltered perspective."
                     </p>
                 </div>
 
-                <div class="absolute bottom-0 left-0 w-full px-6 lg:px-12 pb-2 z-20">
+                <div class="absolute bottom-0 left-0 w-full px-5 sm:px-6 lg:px-12 pb-3 sm:pb-2 z-20">
                     <div
-                        class="grid grid-cols-3 items-center border-t border-white/20 pt-6 text-[10px] font-bold tracking-widest text-neutral-400 uppercase">
+                        class="grid grid-cols-3 items-center border-t border-white/20 pt-4 sm:pt-6 text-[10px] font-bold tracking-widest text-neutral-400 uppercase">
                         <div class="flex items-center gap-2">
                             <span id="hero-indicator" class="text-white/80 font-mono">01 / 03</span>
                         </div>
                         <div class="flex justify-center">
                             <a href="#portfolio"
-                                class="flex flex-col items-center gap-2 group cursor-pointer animate-bounce">
+                                class="flex flex-col items-center gap-1 sm:gap-2 group cursor-pointer animate-bounce">
                                 <span class="text-white group-hover:text-white/80 transition-colors">Explore</span>
                                 <span
                                     class="material-symbols-outlined text-white group-hover:text-white/80 transition-colors">keyboard_arrow_down</span>
                             </a>
                         </div>
-                        <div class="flex justify-end">
-                            <span>Hari Art Photography</span>
+                        <div class="flex justify-end text-right">
+                            <span>Hari Art</span>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- PORTFOLIO SECTION -->
-            <section id="portfolio" class="reveal w-full bg-background-light text-black py-24 px-6 lg:px-12">
+            <section id="portfolio" class="reveal w-full bg-background-light text-black py-16 md:py-24 px-4 sm:px-6 lg:px-12">
                 <div class="max-w-[1600px] mx-auto">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-black pb-4 mb-8 gap-4">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-black pb-4 mb-6 md:mb-8 gap-4">
                         <div>
                             <h2 class="text-xl lg:text-2xl font-bold tracking-widest uppercase">SINCE 2018</h2>
-                            <p class="text-xs text-neutral-600 mt-1">Click any photograph to view full screen</p>
+                            <p class="text-xs text-neutral-600 mt-1">Tap any photograph to view full screen</p>
                         </div>
-                        <div id="gallery-filters" class="flex flex-wrap items-center gap-2">
-                            <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black bg-black text-white transition-colors">All Reel</button>
-                            <button type="button" data-filter="Event" class="filter-btn px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/30 text-black hover:border-black transition-colors">Event</button>
-                            <button type="button" data-filter="Concert" class="filter-btn px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/30 text-black hover:border-black transition-colors">Concert</button>
-                            <button type="button" data-filter="Engagements" class="filter-btn px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/30 text-black hover:border-black transition-colors">Engagements</button>
-                            <button type="button" data-filter="Model Shoots" class="filter-btn px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/30 text-black hover:border-black transition-colors">Model Shoots</button>
-                            <button type="button" data-filter="Product Promotion" class="filter-btn px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/30 text-black hover:border-black transition-colors">Product</button>
+                        <div id="gallery-filters" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+                            <button type="button" data-filter="all" class="filter-btn active shrink-0 px-3.5 py-2 sm:py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black bg-black text-white transition-colors">All Reel</button>
+                            <button type="button" data-filter="Event" class="filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/30 text-black hover:border-black transition-colors">Event</button>
+                            <button type="button" data-filter="Concert" class="filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/30 text-black hover:border-black transition-colors">Concert</button>
+                            <button type="button" data-filter="Engagements" class="filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/30 text-black hover:border-black transition-colors">Engagements</button>
+                            <button type="button" data-filter="Model Shoots" class="filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/30 text-black hover:border-black transition-colors">Model Shoots</button>
+                            <button type="button" data-filter="Product Promotion" class="filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 text-[10px] font-bold uppercase tracking-widest border border-black/30 text-black hover:border-black transition-colors">Product</button>
                         </div>
                     </div>
 
                     <!-- Continuous Cinematic Marquee (Default: All Reel) -->
                     <div id="portfolio-marquee-wrap" class="w-full overflow-hidden py-1">
-                        <div id="portfolio-marquee-track" class="animate-scroll gap-1"></div>
+                        <div id="portfolio-marquee-track" class="animate-scroll gap-1.5 sm:gap-1"></div>
                     </div>
 
-                    <!-- Filtered Grid View (Shown when a specific category filter is selected) -->
-                    <div id="portfolio-filtered-grid" hidden class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 py-1"></div>
+                    <!-- Filtered Grid View (2-col Mobile, 4-col Desktop) -->
+                    <div id="portfolio-filtered-grid" hidden class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 py-1"></div>
 
                     <div class="flex justify-between items-start mt-4 pt-2">
                         <span class="text-[10px] tracking-widest uppercase font-bold">Freelance<br />Photographer</span>
@@ -182,11 +241,11 @@
             </section>
 
             <!-- ABOUT SECTION -->
-            <section id="about" class="reveal w-full bg-background-light text-black pb-24 px-6 lg:px-12">
+            <section id="about" class="reveal w-full bg-background-light text-black pb-16 md:pb-24 px-4 sm:px-6 lg:px-12">
                 <div class="max-w-[1200px] mx-auto flex flex-col items-center">
-                    <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-24">
+                    <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12 lg:gap-24">
                         <div
-                            class="relative w-64 h-64 md:w-80 md:h-80 shrink-0 rounded-full overflow-hidden grayscale hover:grayscale-0 transition-all duration-500">
+                            class="relative w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 shrink-0 rounded-full overflow-hidden grayscale-0 md:grayscale md:hover:grayscale-0 transition-all duration-500">
                             <div class="absolute inset-0 bg-cover bg-center"
                                 style='background-image: url("assets/photography/profile/profile.png");'>
                             </div>
@@ -205,7 +264,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="w-full mt-24">
+                    <div class="w-full mt-14 md:mt-24">
                         <h2
                             class="text-4xl md:text-5xl lg:text-8xl font-black tracking-tighter uppercase text-center md:text-right border-b-4 border-black pb-4">
                             About Me</h2>
@@ -214,10 +273,10 @@
             </section>
 
             <!-- SERVICES SECTION -->
-            <section id="services" class="reveal w-full bg-background-dark text-white py-24 px-6 lg:px-12">
+            <section id="services" class="reveal w-full bg-background-dark text-white py-16 md:py-24 px-4 sm:px-6 lg:px-12">
                 <div class="max-w-[1600px] mx-auto">
                     <div
-                        class="flex justify-between items-start mb-12 text-[10px] tracking-widest uppercase font-bold text-neutral-500">
+                        class="flex justify-between items-start mb-10 md:mb-12 text-[10px] tracking-widest uppercase font-bold text-neutral-500">
                         <div>
                             <p>Freelance</p>
                             <p>Photographer</p>
@@ -227,54 +286,54 @@
                             <p>Art</p>
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
                         <div>
-                            <h2 class="text-4xl md:text-6xl lg:text-8xl font-bold tracking-tighter uppercase mb-8">
+                            <h2 class="text-4xl md:text-6xl lg:text-8xl font-bold tracking-tighter uppercase mb-6 md:mb-8">
                                 Services</h2>
-                            <div class="relative w-full aspect-video overflow-hidden grayscale hover:grayscale-0 transition-all duration-700 mt-12">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-70"
+                            <div class="relative w-full aspect-video overflow-hidden grayscale-0 md:grayscale md:hover:grayscale-0 transition-all duration-700 mt-6 md:mt-12">
+                                <div class="absolute inset-0 bg-cover bg-center opacity-75"
                                     style='background-image: url("assets/photography/services/HRI_3027.jpg");'>
                                 </div>
-                                <div class="absolute bottom-4 left-4 text-xs font-mono text-white/70">50mm f/1.2</div>
+                                <div class="absolute bottom-4 left-4 text-xs font-mono text-white/75">50mm f/1.2</div>
                             </div>
                         </div>
-                        <div class="flex flex-col justify-center gap-12 pt-8">
+                        <div class="flex flex-col justify-center gap-8 md:gap-12 pt-2 md:pt-8">
                             <button type="button" data-book-service="Event Photography"
-                                class="text-left group border-b border-white/20 pb-8 hover:border-white transition-colors cursor-pointer">
-                                <div class="flex justify-between items-baseline mb-2">
-                                    <h3 class="text-2xl font-bold uppercase tracking-wide">Event Photography</h3>
+                                class="text-left group border-b border-white/20 pb-6 md:pb-8 hover:border-white transition-colors cursor-pointer">
+                                <div class="flex justify-between items-baseline gap-2 mb-2">
+                                    <h3 class="text-xl sm:text-2xl font-bold uppercase tracking-wide">Event Photography</h3>
                                     <span
-                                        class="text-[10px] font-bold tracking-widest opacity-60 group-hover:opacity-100 transition-opacity">WORK
+                                        class="text-[10px] font-bold tracking-widest shrink-0 opacity-85 md:opacity-60 group-hover:opacity-100 transition-opacity">WORK
                                         WITH ME →</span>
                                 </div>
-                                <div class="flex gap-4 text-[10px] tracking-widest text-neutral-400 uppercase">
+                                <div class="flex flex-wrap gap-3 sm:gap-4 text-[10px] tracking-widest text-neutral-400 uppercase">
                                     <span>#Corporate</span>
                                     <span>#Parties</span>
                                     <span>#Concerts</span>
                                 </div>
                             </button>
                             <button type="button" data-book-service="Engagement Ceremony"
-                                class="text-left group border-b border-white/20 pb-8 hover:border-white transition-colors cursor-pointer">
-                                <div class="flex justify-between items-baseline mb-2">
-                                    <h3 class="text-2xl font-bold uppercase tracking-wide">Engagement Ceremony</h3>
+                                class="text-left group border-b border-white/20 pb-6 md:pb-8 hover:border-white transition-colors cursor-pointer">
+                                <div class="flex justify-between items-baseline gap-2 mb-2">
+                                    <h3 class="text-xl sm:text-2xl font-bold uppercase tracking-wide">Engagement Ceremony</h3>
                                     <span
-                                        class="text-[10px] font-bold tracking-widest opacity-60 group-hover:opacity-100 transition-opacity">BOOK
+                                        class="text-[10px] font-bold tracking-widest shrink-0 opacity-85 md:opacity-60 group-hover:opacity-100 transition-opacity">BOOK
                                         NOW →</span>
                                 </div>
-                                <div class="flex gap-4 text-[10px] tracking-widest text-neutral-400 uppercase">
+                                <div class="flex flex-wrap gap-3 sm:gap-4 text-[10px] tracking-widest text-neutral-400 uppercase">
                                     <span>#Ceremony</span>
                                     <span>#Reception</span>
                                     <span>#Love</span>
                                 </div>
                             </button>
                             <button type="button" data-book-service="Fashion & Editorial"
-                                class="text-left group border-b border-white/20 pb-8 hover:border-white transition-colors cursor-pointer">
-                                <div class="flex justify-between items-baseline mb-2">
-                                    <h3 class="text-2xl font-bold uppercase tracking-wide">Fashion &amp; Editorial</h3>
+                                class="text-left group border-b border-white/20 pb-6 md:pb-8 hover:border-white transition-colors cursor-pointer">
+                                <div class="flex justify-between items-baseline gap-2 mb-2">
+                                    <h3 class="text-xl sm:text-2xl font-bold uppercase tracking-wide">Fashion &amp; Editorial</h3>
                                     <span
-                                        class="text-[10px] font-bold tracking-widest opacity-60 group-hover:opacity-100 transition-opacity">INQUIRE →</span>
+                                        class="text-[10px] font-bold tracking-widest shrink-0 opacity-85 md:opacity-60 group-hover:opacity-100 transition-opacity">INQUIRE →</span>
                                 </div>
-                                <div class="flex gap-4 text-[10px] tracking-widest text-neutral-400 uppercase">
+                                <div class="flex flex-wrap gap-3 sm:gap-4 text-[10px] tracking-widest text-neutral-400 uppercase">
                                     <span>#Runway</span>
                                     <span>#Studio</span>
                                     <span>#Product</span>
@@ -286,41 +345,40 @@
             </section>
 
             <!-- CONTACT SECTION -->
-            <section id="contact" class="reveal w-full bg-background-dark text-white py-24 px-6 lg:px-12 border-t border-white/10">
+            <section id="contact" class="reveal w-full bg-background-dark text-white py-16 md:py-24 px-4 sm:px-6 lg:px-12 border-t border-white/10">
                 <div class="max-w-[1200px] mx-auto">
-                    <div class="flex flex-col lg:flex-row justify-between items-start gap-12 mb-20">
+                    <div class="flex flex-col lg:flex-row justify-between items-start gap-6 lg:gap-12 mb-12 md:mb-20">
                         <h2 class="text-4xl md:text-6xl lg:text-8xl font-black tracking-tighter uppercase">Contact</h2>
-                        <div class="text-[10px] tracking-widest uppercase font-bold text-right pt-4">
-                            <p>Freelance</p>
-                            <p>Photographer</p>
+                        <div class="text-[10px] tracking-widest uppercase font-bold lg:text-right pt-1 lg:pt-4 text-neutral-400">
+                            <p>Freelance Photographer</p>
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                        <div class="flex flex-col gap-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                        <div class="flex flex-col gap-6 md:gap-8">
                             <span class="text-xs font-bold tracking-widest uppercase">Leave an application for a
                                 photoshoot</span>
-                            <form id="photo-contact-form" class="flex flex-col gap-8 mt-4">
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <form id="photo-contact-form" class="flex flex-col gap-6 md:gap-8 mt-2">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                                     <div class="flex flex-col gap-2">
                                         <input id="photo-name" required
-                                            class="bg-transparent border-b border-neutral-500 py-2 text-sm focus:outline-none focus:border-white placeholder-neutral-400 text-white"
+                                            class="bg-transparent border-b border-neutral-500 py-2.5 text-sm focus:outline-none focus:border-white placeholder-neutral-400 text-white"
                                             placeholder="Name" type="text" />
                                     </div>
                                     <div class="flex flex-col gap-2">
                                         <input id="photo-email" required
-                                            class="bg-transparent border-b border-neutral-500 py-2 text-sm focus:outline-none focus:border-white placeholder-neutral-400 text-white"
+                                            class="bg-transparent border-b border-neutral-500 py-2.5 text-sm focus:outline-none focus:border-white placeholder-neutral-400 text-white"
                                             placeholder="E-mail" type="email" />
                                     </div>
                                 </div>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                                     <div class="flex flex-col gap-2">
                                         <input id="photo-phone"
-                                            class="bg-transparent border-b border-neutral-500 py-2 text-sm focus:outline-none focus:border-white placeholder-neutral-400 text-white"
+                                            class="bg-transparent border-b border-neutral-500 py-2.5 text-sm focus:outline-none focus:border-white placeholder-neutral-400 text-white"
                                             placeholder="Phone / WhatsApp (+94 75 000 0000)" type="tel" />
                                     </div>
                                     <div class="flex flex-col gap-2">
                                         <select id="photo-service"
-                                            class="bg-background-dark border-b border-neutral-500 py-2 text-sm focus:outline-none focus:border-white text-white">
+                                            class="bg-background-dark border-b border-neutral-500 py-2.5 text-sm focus:outline-none focus:border-white text-white">
                                             <option value="Event Photography">Event Photography</option>
                                             <option value="Engagement Ceremony">Engagement Ceremony</option>
                                             <option value="Fashion & Editorial">Fashion &amp; Editorial</option>
@@ -332,26 +390,44 @@
                                 <div id="photo-form-status" hidden class="p-4 border border-white/30 bg-white/10 text-xs leading-relaxed text-white"></div>
                                 <div class="flex justify-end mt-2">
                                     <button
-                                        class="bg-white text-black text-[10px] font-bold tracking-widest uppercase px-8 py-3 rounded-full hover:bg-neutral-200 transition-colors"
+                                        class="w-full sm:w-auto bg-white text-black text-[11px] font-bold tracking-widest uppercase px-8 py-3.5 rounded-full hover:bg-neutral-200 transition-colors"
                                         type="submit">Submit Inquiry</button>
                                 </div>
                             </form>
                         </div>
                         <div class="flex flex-col justify-end">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-neutral-600 pt-12">
-                                <div>
-                                    <h3 class="text-2xl font-bold uppercase tracking-tight mb-3">Hari<br />Art</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-12 border-t border-neutral-600 pt-10 md:pt-12">
+                                <div class="flex flex-col gap-5">
+                                    <h3 class="text-2xl font-bold uppercase tracking-tight">Hari<br />Art</h3>
+                                    <!-- Official Social Media Logos (Facebook, Instagram, WhatsApp, Email) -->
+                                    <div class="flex items-center gap-3">
+                                        <a href="https://www.facebook.com/harithnirmalphotography" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"
+                                            class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center text-white/80 hover:bg-white hover:text-black hover:border-white transition-colors">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                                        </a>
+                                        <a href="https://www.instagram.com/hariart_photography?bqrl=ZzB1bWV3NXgyemd0" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"
+                                            class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center text-white/80 hover:bg-white hover:text-black hover:border-white transition-colors">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                        </a>
+                                        <a href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"
+                                            class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center text-white/80 hover:bg-white hover:text-black hover:border-white transition-colors">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.012L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.536 0 10.031-4.494 10.031-10.031C22.066 6.494 17.568 2 12.031 2zm5.854 14.234c-.246.693-1.431 1.324-1.972 1.404-.503.074-1.139.105-1.839-.117-.424-.134-.969-.314-1.667-.616-2.933-1.266-4.849-4.234-4.996-4.43-.147-.196-1.192-1.586-1.192-3.025 0-1.439.754-2.146 1.022-2.439.268-.293.584-.366.779-.366.195 0 .39.002.56.01.18.009.421-.069.659.503.246.591.835 2.039.908 2.186.073.147.122.318.024.513-.098.196-.147.318-.293.489-.147.171-.308.382-.44.513-.147.147-.3.306-.129.6.171.293.76 1.253 1.632 2.03 1.121.999 2.066 1.309 2.359 1.456.293.147.464.122.635-.073.171-.196.733-.856.929-1.149.195-.293.39-.244.659-.147.268.098 1.707.805 2 .952.293.147.488.22.561.342.073.122.073.708-.173 1.401z"/></svg>
+                                        </a>
+                                        <a href="mailto:nirmalsandundeniya@gmail.com" aria-label="Email" title="Email"
+                                            class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center text-white/80 hover:bg-white hover:text-black hover:border-white transition-colors">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                        </a>
+                                    </div>
                                 </div>
-                                <div class="flex flex-col gap-2 text-[11px] font-medium text-neutral-300">
+                                <div class="flex flex-col gap-2 text-xs font-medium text-neutral-300">
                                     <span class="uppercase tracking-widest font-bold text-white mb-1">Contact Info</span>
-                                    <a class="hover:text-white transition-colors"
-                                        href="mailto:hariartphotography@gmail.com">hariartphotography@gmail.com</a>
+                                    <a class="hover:text-white transition-colors break-all"
+                                        href="mailto:nirmalsandundeniya@gmail.com">nirmalsandundeniya@gmail.com</a>
                                     <a class="hover:text-white transition-colors" href="tel:+94750750252">+94 75 075 0252</a>
-                                    <a class="hover:text-white transition-colors" href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer">WhatsApp: 075 075 0252</a>
                                     <span class="text-neutral-400">Sri Lanka · Available Worldwide</span>
                                 </div>
                             </div>
-                            <div class="mt-12 text-[10px] text-neutral-400 uppercase tracking-widest text-right">
+                            <div class="mt-10 md:mt-12 text-[10px] text-neutral-400 uppercase tracking-widest text-center sm:text-right">
                                 © 2026 Hari Art Photography — Harith Nirmal
                             </div>
                         </div>
@@ -361,28 +437,28 @@
         </main>
     </div>
 
-    <!-- FULL-SCREEN LIGHTBOX MODAL -->
+    <!-- FULL-SCREEN LIGHTBOX MODAL (Touch Swipe + Keyboard) -->
     <div id="photo-lightbox" hidden class="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center p-4 md:p-10">
         <button id="lightbox-close" type="button" aria-label="Close lightbox"
-            class="absolute top-6 right-6 w-11 h-11 rounded-full border border-white/25 bg-black/60 text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+            class="absolute top-5 right-5 sm:top-6 sm:right-6 w-11 h-11 rounded-full border border-white/25 bg-black/60 text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
             <span class="material-symbols-outlined">close</span>
         </button>
 
         <button id="lightbox-prev" type="button" aria-label="Previous photo"
-            class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/25 bg-black/60 text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+            class="absolute left-3 sm:left-4 md:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/25 bg-black/60 text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
             <span class="material-symbols-outlined">chevron_left</span>
         </button>
 
         <button id="lightbox-next" type="button" aria-label="Next photo"
-            class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/25 bg-black/60 text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+            class="absolute right-3 sm:right-4 md:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/25 bg-black/60 text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
             <span class="material-symbols-outlined">chevron_right</span>
         </button>
 
-        <div class="max-w-5xl max-h-[82vh] flex flex-col items-center gap-4">
-            <img id="lightbox-img" src="" alt="" class="max-h-[75vh] max-w-full object-contain shadow-2xl" />
+        <div class="max-w-5xl max-h-[82dvh] flex flex-col items-center gap-4 px-10 sm:px-0">
+            <img id="lightbox-img" src="" alt="" class="max-h-[70dvh] sm:max-h-[75dvh] max-w-full object-contain shadow-2xl" />
             <div class="text-center">
                 <span id="lightbox-sub" class="block text-[10px] font-bold tracking-[0.25em] uppercase text-neutral-400"></span>
-                <h3 id="lightbox-title" class="text-lg font-bold uppercase tracking-widest text-white mt-1"></h3>
+                <h3 id="lightbox-title" class="text-base sm:text-lg font-bold uppercase tracking-widest text-white mt-1"></h3>
             </div>
         </div>
     </div>

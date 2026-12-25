@@ -64,11 +64,21 @@ html {
 .animate-scroll {
     display: flex;
     width: max-content;
+    will-change: transform;
     animation: scroll 48s linear infinite;
 }
 
 .animate-scroll:hover {
     animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
 [hidden] {
