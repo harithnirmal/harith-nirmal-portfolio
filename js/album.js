@@ -629,7 +629,7 @@
 
         // Set page metadata & editorial hero typography
         const title = album.title || "HARI ART PHOTOGRAPHY";
-        const subtitle = album.subtitle || "CAPTURED BY HARI ART";
+        const subtitle = album.subtitle || "• CAPTURED BY HARITH NIRMAL •";
         const year = album.copyrightYear || String(new Date().getFullYear());
 
         document.title = `${title} — Hari Art Photography`;
