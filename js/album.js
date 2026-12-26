@@ -389,7 +389,7 @@
         return minIdx;
     }
 
-    function createPhotoCard(photo, index) {
+    function createPhotoCard(photo, index, colIdx) {
         const card = document.createElement("button");
         card.type = "button";
         card.className = "photo-card is-loading";
@@ -397,6 +397,7 @@
 
         // Preserve natural aspect ratio (portrait/landscape mix) before image loads
         const aspect = photo.width > 0 && photo.height > 0 ? photo.width / photo.height : 0.8;
+        const initialRatioHeight = 1 / aspect;
         card.style.aspectRatio = `${aspect}`;
 
         const img = document.createElement("img");
@@ -412,7 +413,11 @@
             if (!(photo.width > 0 && photo.height > 0) && img.naturalWidth && img.naturalHeight) {
                 photo.width = img.naturalWidth;
                 photo.height = img.naturalHeight;
-                card.style.aspectRatio = `${img.naturalWidth / img.naturalHeight}`;
+                const realAspect = img.naturalWidth / img.naturalHeight;
+                card.style.aspectRatio = `${realAspect}`;
+                if (typeof colIdx === "number" && columnHeights[colIdx] !== undefined) {
+                    columnHeights[colIdx] += 1 / realAspect - initialRatioHeight;
+                }
             }
             card.classList.remove("is-loading");
             img.classList.add("is-loaded");
@@ -431,7 +436,7 @@
         card.appendChild(shield);
 
         card.addEventListener("click", () => openLightbox(index));
-        return { card, ratioHeight: 1 / aspect };
+        return { card, ratioHeight: initialRatioHeight };
     }
 
     function renderNextBatch() {
@@ -440,7 +445,7 @@
 
         for (let i = renderedCount; i < nextEnd; i++) {
             const colIdx = getShortestColumnIndex();
-            const { card, ratioHeight } = createPhotoCard(allPhotos[i], i);
+            const { card, ratioHeight } = createPhotoCard(allPhotos[i], i, colIdx);
             columnElements[colIdx].appendChild(card);
             columnHeights[colIdx] += ratioHeight;
         }
@@ -458,7 +463,7 @@
 
         for (let i = 0; i < targetCount; i++) {
             const colIdx = getShortestColumnIndex();
-            const { card, ratioHeight } = createPhotoCard(allPhotos[i], i);
+            const { card, ratioHeight } = createPhotoCard(allPhotos[i], i, colIdx);
             columnElements[colIdx].appendChild(card);
             columnHeights[colIdx] += ratioHeight;
         }
