@@ -1,22 +1,38 @@
 # Harith Nirmal — Creator & Photography Portfolio
 
-A unified, multi-page portfolio website for **Harith Nirmal (HARI ART)** connecting his **Creator** portfolio and **Hari Art Photography** through an interactive split-screen editorial landing hub.
+A unified, multi-page portfolio website for **Harith Nirmal (HARI ART)** connecting his **Creator** portfolio, **Hari Art Photography**, and **View-Only Editorial Photography Albums** powered by Google Drive API v3.
 
 ## Structure
 
 - **`index.html`** — Split-Screen Landing Hub (`CREATE` ↔ `CAPTURE`) with desktop flex-expansion hover choreography and grayscale-to-color portrait reveal.
-- **`creative.html`** — **HARI ART Creator** featuring interactive project case study modals, live search, saved favorites, creative disciplines, and consultation inquiry flow.
-- **`photography.html`** — **Hari Art Photography** featuring a full-screen hero slider, continuous auto-scrolling showcase reel, category filtering (`Event`, `Concert`, `Engagements`, `Model Shoots`, `Product Promotion`), full-screen keyboard-accessible lightbox, services, and photoshoot booking form.
+- **`creative.html`** — **HARI ART Creator** featuring a smooth-hover 3-column hero reel, `01`-main brand group showcases, live search, and consultation inquiry flow.
+- **`photography.html`** — **Hari Art Photography** featuring a full-screen hero slider, continuous auto-scrolling showcase reel, category filtering, full-screen lightbox, services, and photoshoot booking form.
+- **`album.html`** + **`albums.json`** + **`js/album.js`** + **`css/album.css`** — **View-Only Editorial Photography Album** powered by Google Drive API v3 with adaptive cover-photo theme extraction, high-density pure-visual masonry grid (36 photos per batch), full-screen dark lightbox, and strict view-only image protection.
+
+## Configuring Photography Albums (`albums.json`)
+
+1. Share your Google Drive album folder as **Anyone with the link → Viewer**.
+2. In [Google Cloud Console](https://console.cloud.google.com/):
+   - Enable **Google Drive API**.
+   - Create an **API Key** under **APIs & Services → Credentials**.
+   - Restrict the key to **Google Drive API** only, and add **HTTP referrer** restrictions for your live domain (e.g., `https://harithnirmal.github.io/*` and `http://localhost:*`).
+3. Paste the key into `"googleDriveApiKey"` inside `albums.json`.
+4. Add or edit album entries in `"albums"`:
+   - `id` — URL slug (open specific albums via `album.html?album=<id>`).
+   - `title` / `subtitle` — Displayed centered over the hero gradient.
+   - `driveFolderId` — Google Drive folder ID.
+   - `coverImageId` / `closingImageId` — Optional Drive file IDs (auto-selected from wide shots when omitted).
+   - `themeColor` — Optional hex color (e.g. `#1B2430`). Leave empty (`""`) to automatically extract a deep, muted dominant color from the cover photo.
 
 ## Running Locally
 
-Open `index.html` via any local static server (e.g., VS Code Live Server or Python):
+Open via any local static server (e.g., VS Code Live Server or Python):
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then visit `http://localhost:8000` (or `http://localhost:8000/album.html`).
 
 ## Deploying on GitHub Pages
 
