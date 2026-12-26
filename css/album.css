@@ -492,6 +492,12 @@ body.album-page img {
     outline: none;
 }
 
+.album-more-work {
+    display: flex;
+    justify-content: center;
+    margin: 1.75rem auto 0;
+}
+
 /* =========================================================
    3. CLOSING FULL-BLEED BANNER & MINIMAL FOOTER
    ========================================================= */

@@ -36,6 +36,7 @@
     const bookingTextEl = document.getElementById("booking-text");
     const bookingWhatsappBtn = document.getElementById("booking-whatsapp-btn");
     const bookingWhatsappLabel = document.getElementById("booking-whatsapp-label");
+    const albumMoreWorkEl = document.getElementById("album-more-work");
     const bookingPortfolioBtn = document.getElementById("booking-portfolio-btn");
     const bookingPortfolioLabel = document.getElementById("booking-portfolio-label");
 
@@ -696,9 +697,12 @@
                 bookingPortfolioBtn.href = cta.portfolioHref || "photography.html";
             }
             if (bookingPortfolioLabel) {
-                bookingPortfolioLabel.textContent = cta.portfolioLabel || "Main Photography Site";
+                bookingPortfolioLabel.textContent = cta.portfolioLabel || "MORE WORK";
             }
             bookingCtaSection.hidden = false;
+            if (albumMoreWorkEl) {
+                albumMoreWorkEl.hidden = false;
+            }
         }
 
         // Apply explicit themeColor immediately if configured
