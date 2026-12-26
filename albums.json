@@ -1,0 +1,15 @@
+{
+  "googleDriveApiKey": "",
+  "albums": [
+    {
+      "id": "hari-art-album",
+      "title": "HARI ART GALLERY",
+      "subtitle": "CAPTURED BY HARI ART • 2026",
+      "copyrightYear": "2026",
+      "driveFolderId": "1ZIViSNTmZIK8u1SHvZRr8DvXWG7rbv61",
+      "coverImageId": "",
+      "closingImageId": "",
+      "themeColor": ""
+    }
+  ]
+}

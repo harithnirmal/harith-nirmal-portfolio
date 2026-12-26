@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#141920" />
+    <title>Photography Album — Hari Art Photography</title>
+    <meta name="description" content="Editorial view-only photography album captured by Hari Art Photography." />
+    <link rel="icon" type="image/png" href="assets/photography/logo/logo.png" />
+    <link rel="stylesheet" href="css/google-fonts.css" />
+    <link rel="stylesheet" href="css/album.css" />
+</head>
+
+<body class="album-page">
+    <!-- 1. FULL-BLEED EDITORIAL HERO BANNER (Clean — No Nav Clutter, No Badges, No Download) -->
+    <header class="album-hero">
+        <div class="album-hero-media">
+            <img id="album-hero-img" class="album-hero-img" alt="" draggable="false" referrerpolicy="no-referrer" />
+            <div class="photo-shield" aria-hidden="true"></div>
+        </div>
+        <div class="album-hero-gradient" aria-hidden="true"></div>
+        <div class="album-hero-content">
+            <h1 id="album-title" class="album-title">HARI ART GALLERY</h1>
+            <p id="album-subtitle" class="album-subtitle">CAPTURED BY HARI ART • 2026</p>
+        </div>
+    </header>
+
+    <!-- 2. HIGH-DENSITY PURE-VISUAL PHOTO GRID -->
+    <main class="album-gallery-section" aria-label="Album photographs">
+        <div id="album-status" class="album-status" hidden>
+            <h2 id="album-status-title" class="album-status-title"></h2>
+            <p id="album-status-text" class="album-status-text"></p>
+        </div>
+
+        <div id="masonry-grid" class="masonry-grid"></div>
+
+        <div id="load-more-wrap" class="load-more-wrap" hidden>
+            <button id="load-more-btn" type="button" class="load-more-btn">Load More</button>
+        </div>
+    </main>
+
+    <!-- 3. CLOSING HIGHLIGHT BANNER & MINIMAL FOOTER -->
+    <footer id="album-closing" class="album-closing">
+        <div class="album-closing-media">
+            <img id="album-closing-img" class="album-closing-img" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer" />
+            <div class="photo-shield" aria-hidden="true"></div>
+        </div>
+        <div class="album-closing-gradient" aria-hidden="true"></div>
+        <div class="album-footer-overlay">
+            <div class="album-social-row" aria-label="Social links">
+                <a class="album-social-btn" href="https://www.instagram.com/hariart_photography?bqrl=ZzB1bWV3NXgyemd0" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                </a>
+                <a class="album-social-btn" href="https://www.facebook.com/harithnirmalphotography" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                    </svg>
+                </a>
+                <a class="album-social-btn" href="photography.html" aria-label="Portfolio" title="Hari Art Photography Portfolio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                        <circle cx="12" cy="13" r="4" />
+                    </svg>
+                </a>
+            </div>
+            <p id="album-copyright" class="album-copyright">© 2026 | Hari Art Photography. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 4. FULL-SCREEN DARK VIEW-ONLY LIGHTBOX -->
+    <div id="album-lightbox" class="album-lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
+        <button id="lightbox-close" type="button" class="lightbox-btn lightbox-close" aria-label="Close viewer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
+
+        <button id="lightbox-prev" type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photograph">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+            </svg>
+        </button>
+
+        <button id="lightbox-next" type="button" class="lightbox-btn lightbox-next" aria-label="Next photograph">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+            </svg>
+        </button>
+
+        <div class="lightbox-stage">
+            <div id="lightbox-spinner" class="lightbox-spinner" aria-hidden="true" hidden></div>
+            <img id="lightbox-img" class="lightbox-img" alt="" draggable="false" referrerpolicy="no-referrer" />
+            <div class="photo-shield" aria-hidden="true"></div>
+        </div>
+
+        <div id="lightbox-counter" class="lightbox-counter" aria-live="polite"></div>
+    </div>
+
+    <script src="js/album.js"></script>
+</body>
+
+</html>
