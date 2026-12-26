@@ -11,18 +11,28 @@ A unified, multi-page portfolio website for **Harith Nirmal (HARI ART)** connect
 
 ## Configuring Photography Albums (`albums.json`)
 
+### Option A: Zero API Key via Google Apps Script (Recommended — Auto-Syncing)
+No Google Cloud Console or billing required:
+
 1. Share your Google Drive album folder as **Anyone with the link → Viewer**.
-2. In [Google Cloud Console](https://console.cloud.google.com/):
-   - Enable **Google Drive API**.
-   - Create an **API Key** under **APIs & Services → Credentials**.
-   - Restrict the key to **Google Drive API** only, and add **HTTP referrer** restrictions for your live domain (e.g., `https://harithnirmal.github.io/*` and `http://localhost:*`).
-3. Paste the key into `"googleDriveApiKey"` inside `albums.json`.
-4. Add or edit album entries in `"albums"`:
-   - `id` — URL slug (open specific albums via `album.html?album=<id>`).
-   - `title` / `subtitle` — Displayed centered over the hero gradient.
-   - `driveFolderId` — Google Drive folder ID.
-   - `coverImageId` / `closingImageId` — Optional Drive file IDs (auto-selected from wide shots when omitted).
-   - `themeColor` — Optional hex color (e.g. `#1B2430`). Leave empty (`""`) to automatically extract a deep, muted dominant color from the cover photo.
+2. Open [script.google.com](https://script.google.com) and click **New project**.
+3. Copy the code from `scripts/google-apps-script.gs` and paste it into the editor.
+4. Click **Deploy → New deployment → Web app**:
+   - **Execute as**: `Me`
+   - **Who has access**: `Anyone`
+5. Click **Deploy**, authorize Drive access, and copy the Web App URL (ends with `/exec`).
+6. Paste that URL into `"appsScriptUrl"` inside `albums.json`.
+
+### Option B: Google Drive API v3 Key (Optional Alternative)
+1. Enable **Google Drive API** in [Google Cloud Console](https://console.cloud.google.com/), create an API Key restricted to **Google Drive API** and HTTP referrer `https://harithnirmal.github.io/*`.
+2. Paste the key into `"googleDriveApiKey"` inside `albums.json`.
+
+### Album Fields (`albums.json`)
+- `id` — URL slug (open specific albums via `album.html?album=<id>`).
+- `title` / `subtitle` — Displayed centered over the hero gradient.
+- `driveFolderId` — Google Drive folder ID.
+- `coverImageId` / `closingImageId` — Optional Drive file IDs (auto-selected when omitted).
+- `themeColor` — Optional hex color (e.g. `#111E17`). Leave empty (`""`) to automatically extract a deep, muted dominant color from the cover photo.
 
 ## Running Locally
 
