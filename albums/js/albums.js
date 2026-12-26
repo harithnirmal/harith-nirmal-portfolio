@@ -15,10 +15,12 @@
     const DEFAULT_THEME_HEX = "#12161C";
     const FLIP_DURATION_MS = 750;
     const FLIP_EASING = "cubic-bezier(0.76, 0, 0.24, 1)";
+    const HERO_CYCLE_INTERVAL_MS = 4500;
     const ALBUMS_BASE = (window.__ALBUMS_BASE__ || "/albums").replace(/\/$/, "");
 
     // DOM References
     const brandHomeLink = document.getElementById("brand-home-link");
+    const categoryTabsEl = document.getElementById("category-tabs");
     const footerHomeLink = document.getElementById("footer-home-link");
     const notFoundEl = document.getElementById("album-not-found");
     const returnToAlbumsBtn = document.getElementById("return-to-albums-btn");
@@ -69,11 +71,16 @@
     // App State
     let appConfig = null;
     let allAlbums = [];
+    let allFeaturedAlbums = [];
     let featuredAlbums = [];
+    let activeCategory = "All";
     let activeAlbum = null;
     let activeFeaturedIndex = 0;
     let isFlipping = false;
     let loadGeneration = 0;
+
+    let heroCycleTimer = null;
+    let heroSlideIndex = 0;
 
     let currentPhotos = [];
     let renderedCount = 0;
@@ -444,10 +451,85 @@
     }
 
     /* =========================================================
-       HERO PRELOADING & CAROUSEL RENDERING
+       PHOTOGRAPHY-TYPE CATEGORY TABS & FILTERING
+       ========================================================= */
+    function getCategories() {
+        const configured =
+            Array.isArray(appConfig?.categories) && appConfig.categories.length
+                ? appConfig.categories
+                : ["All", ...Array.from(new Set(allFeaturedAlbums.map((a) => a.category).filter(Boolean)))];
+
+        return configured.filter((cat) => {
+            if (!cat) return false;
+            if (cat.toLowerCase() === "all") return true;
+            return allFeaturedAlbums.some((a) => (a.category || "").toLowerCase() === cat.toLowerCase());
+        });
+    }
+
+    function getFilteredFeaturedAlbums(category) {
+        if (!category || category.toLowerCase() === "all") {
+            return [...allFeaturedAlbums];
+        }
+        return allFeaturedAlbums.filter((a) => (a.category || "").toLowerCase() === category.toLowerCase());
+    }
+
+    function renderCategoryTabs() {
+        if (!categoryTabsEl) return;
+        const showTabs = Boolean(activeAlbum && activeAlbum.featured && notFoundEl.hidden);
+        categoryTabsEl.hidden = !showTabs;
+        if (!showTabs) return;
+
+        const categories = getCategories();
+        categoryTabsEl.innerHTML = "";
+
+        categories.forEach((cat) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const isActive = cat.toLowerCase() === activeCategory.toLowerCase();
+            btn.className = "category-tab" + (isActive ? " is-active" : "");
+            btn.textContent = cat;
+            btn.setAttribute("data-category", cat);
+            btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+            btn.addEventListener("click", () => selectCategory(cat));
+            categoryTabsEl.appendChild(btn);
+        });
+    }
+
+    async function selectCategory(category) {
+        if (isFlipping) return;
+        if (category.toLowerCase() === activeCategory.toLowerCase()) return;
+
+        const nextList = getFilteredFeaturedAlbums(category);
+        if (!nextList.length) return;
+
+        activeCategory = category;
+        featuredAlbums = nextList;
+        renderCategoryTabs();
+
+        const currentInNext = activeAlbum ? featuredAlbums.findIndex((a) => a.slug === activeAlbum.slug) : -1;
+        if (currentInNext >= 0) {
+            activeFeaturedIndex = currentInNext;
+            renderCarousel();
+            return;
+        }
+
+        const nextAlbum = featuredAlbums[0];
+        heroCopy.classList.add("is-transitioning");
+        gridSection.classList.add("is-fading");
+
+        setTimeout(() => {
+            heroCopy.classList.remove("is-transitioning");
+        }, 180);
+
+        await mountAlbum(nextAlbum, "push");
+        gridSection.classList.remove("is-fading");
+    }
+
+    /* =========================================================
+       HERO PRELOADING, CAROUSEL & ONE-BY-ONE HERO CYCLING
        ========================================================= */
     function preloadAdjacentCovers() {
-        if (!featuredAlbums.length) return;
+        if (featuredAlbums.length <= 1) return;
         const nextIdx = (activeFeaturedIndex + 1) % featuredAlbums.length;
         const prevIdx = (activeFeaturedIndex - 1 + featuredAlbums.length) % featuredAlbums.length;
 
@@ -473,10 +555,11 @@
 
     function renderCarousel() {
         const isFeaturedView = Boolean(activeAlbum && activeAlbum.featured && featuredAlbums.length > 0);
-        albumHero.classList.toggle("is-private", !isFeaturedView);
-        carouselWrap.hidden = !isFeaturedView;
+        const showCarousel = isFeaturedView && featuredAlbums.length > 1;
+        albumHero.classList.toggle("is-private", !showCarousel);
+        carouselWrap.hidden = !showCarousel;
 
-        if (!isFeaturedView) return;
+        if (!showCarousel) return;
 
         const upcoming = getUpcomingFeaturedAlbums();
         carouselTrack.innerHTML = "";
@@ -553,15 +636,80 @@
             heroCoverImg.classList.remove("is-loaded");
             return;
         }
+        if (heroCoverImg.getAttribute("src") === url && heroCoverImg.classList.contains("is-loaded")) {
+            return;
+        }
         if (heroCoverImg.src && heroCoverImg.classList.contains("is-loaded")) {
             heroCoverPrev.src = heroCoverImg.src;
             heroCoverPrev.classList.add("is-loaded");
         }
+        heroCoverImg.style.transition = "none";
         heroCoverImg.classList.remove("is-loaded");
+        void heroCoverImg.offsetWidth;
+        heroCoverImg.style.transition = "";
+
         heroCoverImg.onload = () => {
-            heroCoverImg.classList.add("is-loaded");
+            requestAnimationFrame(() => {
+                heroCoverImg.classList.add("is-loaded");
+            });
         };
         heroCoverImg.src = url;
+    }
+
+    function stopHeroCycle() {
+        if (heroCycleTimer) {
+            clearInterval(heroCycleTimer);
+            heroCycleTimer = null;
+        }
+    }
+
+    function preloadHeroSlide(photos, index) {
+        if (!photos || !photos.length) return;
+        const target = photos[((index % photos.length) + photos.length) % photos.length];
+        const url = driveThumbUrl(target, 1600);
+        if (!url) return;
+        const img = new Image();
+        img.referrerPolicy = "no-referrer";
+        img.src = url;
+    }
+
+    function startHeroCycle(photos, expectedGeneration) {
+        stopHeroCycle();
+        if (!photos || photos.length <= 1) return;
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) return;
+
+        const coverId = activeAlbum?.coverImageId || "";
+        const coverIdx = coverId ? photos.findIndex((p) => p && p.id === coverId) : 0;
+        heroSlideIndex = coverIdx >= 0 ? coverIdx : -1;
+
+        preloadHeroSlide(photos, heroSlideIndex + 1);
+
+        heroCycleTimer = setInterval(() => {
+            if (
+                expectedGeneration !== loadGeneration ||
+                isFlipping ||
+                !lightbox.hidden ||
+                document.hidden ||
+                !notFoundEl.hidden ||
+                !currentPhotos.length
+            ) {
+                return;
+            }
+
+            heroSlideIndex = (heroSlideIndex + 1) % photos.length;
+            const nextUrl = driveThumbUrl(photos[heroSlideIndex], 1600);
+            if (!nextUrl) return;
+
+            const preloader = new Image();
+            preloader.referrerPolicy = "no-referrer";
+            preloader.onload = () => {
+                if (expectedGeneration !== loadGeneration || isFlipping || !notFoundEl.hidden) return;
+                setHeroBackdrop(nextUrl);
+                preloadHeroSlide(photos, heroSlideIndex + 1);
+            };
+            preloader.src = nextUrl;
+        }, HERO_CYCLE_INTERVAL_MS);
     }
 
     /* =========================================================
@@ -651,6 +799,7 @@
     async function transitionToFeaturedAlbum(targetFeaturedIdx, clickedCardEl) {
         if (isFlipping || !featuredAlbums[targetFeaturedIdx]) return;
         isFlipping = true;
+        stopHeroCycle();
 
         const targetAlbum = featuredAlbums[targetFeaturedIdx];
         const sourceCard =
@@ -832,6 +981,7 @@
 
     async function populateAlbumGallery(album) {
         const gen = ++loadGeneration;
+        stopHeroCycle();
         currentPhotos = [];
         renderedCount = 0;
         masonryGrid.innerHTML = "";
@@ -893,6 +1043,9 @@
 
         initColumns(getColumnCount());
         renderNextBatch();
+
+        // Cycle the hero backdrop one-by-one through the selected album's photographs
+        startHeroCycle(photos, gen);
     }
 
     /* =========================================================
@@ -990,12 +1143,18 @@
        ROUTE RESOLUTION & INITIAL RENDER
        ========================================================= */
     async function mountAlbum(album, updateUrlMode) {
+        stopHeroCycle();
         notFoundEl.hidden = true;
         albumShell.hidden = false;
 
         activeAlbum = album;
         if (album.featured) {
-            const idx = featuredAlbums.findIndex((a) => a.slug === album.slug);
+            let idx = featuredAlbums.findIndex((a) => a.slug === album.slug);
+            if (idx < 0) {
+                activeCategory = "All";
+                featuredAlbums = [...allFeaturedAlbums];
+                idx = featuredAlbums.findIndex((a) => a.slug === album.slug);
+            }
             activeFeaturedIndex = idx >= 0 ? idx : 0;
         }
 
@@ -1009,21 +1168,24 @@
         const initialCover = getAlbumCoverUrl(album, 1600);
         setHeroBackdrop(initialCover);
         applyAlbumTheme(album, getAlbumCoverUrl(album, 200));
+        renderCategoryTabs();
         renderCarousel();
         await populateAlbumGallery(album);
     }
 
     function showNotFound() {
+        stopHeroCycle();
         activeAlbum = null;
         albumShell.hidden = true;
         notFoundEl.hidden = false;
+        renderCategoryTabs();
         document.title = "Album Not Found — Hari Art Photography";
     }
 
     async function resolveRoute(fromPopState) {
         const slug = getSlugFromLocation();
         if (!slug) {
-            const firstFeatured = featuredAlbums[0] || allAlbums[0];
+            const firstFeatured = featuredAlbums[0] || allFeaturedAlbums[0] || allAlbums[0];
             if (firstFeatured) {
                 await mountAlbum(firstFeatured, "none");
             } else {
@@ -1059,6 +1221,8 @@
         carouselNextBtn?.addEventListener("click", () => stepFeatured(1));
 
         returnToAlbumsBtn?.addEventListener("click", () => {
+            activeCategory = "All";
+            featuredAlbums = [...allFeaturedAlbums];
             const firstFeatured = featuredAlbums[0] || allAlbums[0];
             try {
                 window.history.pushState({}, "", `${ALBUMS_BASE}/`);
@@ -1165,7 +1329,8 @@
         }
 
         allAlbums = Array.isArray(appConfig.albums) ? appConfig.albums : [];
-        featuredAlbums = allAlbums.filter((a) => a.featured === true);
+        allFeaturedAlbums = allAlbums.filter((a) => a.featured === true);
+        featuredAlbums = [...allFeaturedAlbums];
 
         await resolveRoute(false);
     }

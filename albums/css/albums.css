@@ -67,7 +67,7 @@ body.albums-app img {
 }
 
 /* =========================================================
-   MINIMAL TOP-LEFT HEADER (Wordmark ONLY)
+   MINIMAL TOP HEADER (Wordmark + Photography Types)
    ========================================================= */
 .albums-header {
     position: absolute;
@@ -75,20 +75,33 @@ body.albums-app img {
     left: 0;
     right: 0;
     z-index: 30;
-    padding: 24px clamp(20px, 4.5vw, 56px);
+    padding: 20px clamp(20px, 4.5vw, 56px);
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
     pointer-events: none;
+}
+
+@media (min-width: 860px) {
+    .albums-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px clamp(20px, 4.5vw, 56px);
+        gap: 24px;
+    }
 }
 
 .brand-wordmark {
     pointer-events: auto;
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.94);
     text-decoration: none;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.28em;
     text-transform: uppercase;
+    flex-shrink: 0;
     transition: opacity 200ms ease;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
@@ -97,6 +110,65 @@ body.albums-app img {
 .brand-wordmark:focus-visible {
     opacity: 0.7;
     outline: none;
+}
+
+.category-tabs {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0 24px 2px 0;
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+}
+
+@media (min-width: 860px) {
+    .category-tabs {
+        mask-image: none;
+        -webkit-mask-image: none;
+        padding-right: 0;
+    }
+}
+
+.category-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.category-tab {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.category-tab:hover,
+.category-tab:focus-visible {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+}
+
+.category-tab.is-active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.36);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 /* =========================================================
@@ -171,7 +243,7 @@ body.albums-app img {
     object-position: center 30%;
     display: block;
     opacity: 0;
-    transition: opacity 550ms ease;
+    transition: opacity 850ms ease;
 }
 
 .hero-cover-img.is-loaded {
@@ -203,6 +275,21 @@ body.albums-app img {
     object-position: center 30%;
     display: block;
     pointer-events: none;
+}
+
+/* Subtle Top Legibility Scrim for Header & Photography Types */
+.hero-scrim-top {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 160px;
+    z-index: 14;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(8, 10, 14, 0.68) 0%,
+        rgba(8, 10, 14, 0.28) 55%,
+        rgba(8, 10, 14, 0) 100%
+    );
 }
 
 /* Left Legibility Scrim */
@@ -244,7 +331,7 @@ body.albums-app img {
     grid-template-columns: 1fr;
     gap: 32px;
     align-items: end;
-    padding: 96px 0 clamp(36px, 6vh, 64px);
+    padding: 124px 0 clamp(36px, 6vh, 64px);
 }
 
 @media (min-width: 960px) {
@@ -252,6 +339,7 @@ body.albums-app img {
         grid-template-columns: minmax(340px, 44%) minmax(0, 56%);
         gap: 32px;
         align-items: end;
+        padding-top: 104px;
     }
 
     .album-hero.is-private .hero-inner {
@@ -303,9 +391,11 @@ body.albums-app img {
 .hero-description {
     margin: 18px 0 0;
     max-width: 470px;
-    font-size: clamp(0.86rem, 1.15vw, 0.96rem);
+    font-size: clamp(0.88rem, 1.2vw, 1rem);
+    font-style: italic;
+    font-weight: 400;
     line-height: 1.68;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.84);
 }
 
 .hero-actions {
@@ -471,11 +561,12 @@ body.albums-app img {
 .carousel-card-title {
     display: block;
     font-family: "Barlow Condensed", "Manrope", sans-serif;
-    font-size: 1.18rem;
+    font-size: clamp(0.95rem, 1.3vw, 1.18rem);
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: 0.02em;
     text-transform: uppercase;
+    overflow-wrap: break-word;
     color: #ffffff;
 }
 
