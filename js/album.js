@@ -276,6 +276,36 @@
     }
 
     /* =========================================================
+       GOOGLE APPS SCRIPT FETCHER (ZERO API KEY, AUTO-SYNCING)
+       ========================================================= */
+    async function fetchAppsScriptFolderImages(scriptUrl, folderId) {
+        const url = new URL(scriptUrl);
+        if (folderId) {
+            url.searchParams.set("folderId", folderId);
+        }
+
+        // Keep as a simple GET with no custom headers so Apps Script 302 redirect works cleanly with CORS
+        const res = await fetch(url.toString(), { method: "GET", redirect: "follow" });
+        if (!res.ok) {
+            throw new Error(`Apps Script responded with HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        if (data && data.ok === false) {
+            throw new Error(data.error || "Apps Script returned an error");
+        }
+
+        const rawFiles = Array.isArray(data?.files) ? data.files : Array.isArray(data) ? data : [];
+        return rawFiles
+            .filter((f) => f && f.id)
+            .map((f) => ({
+                id: String(f.id),
+                width: Number(f.width) || 0,
+                height: Number(f.height) || 0,
+            }));
+    }
+
+    /* =========================================================
        GOOGLE DRIVE API v3 FETCHER (PAGINATED)
        ========================================================= */
     async function fetchDriveFolderImages(folderId, apiKey) {
@@ -359,7 +389,7 @@
         return minIdx;
     }
 
-    function createPhotoCard(photo, index) {
+    function createPhotoCard(photo, index, colIdx) {
         const card = document.createElement("button");
         card.type = "button";
         card.className = "photo-card is-loading";
@@ -367,6 +397,7 @@
 
         // Preserve natural aspect ratio (portrait/landscape mix) before image loads
         const aspect = photo.width > 0 && photo.height > 0 ? photo.width / photo.height : 0.8;
+        const initialRatioHeight = 1 / aspect;
         card.style.aspectRatio = `${aspect}`;
 
         const img = document.createElement("img");
@@ -382,7 +413,11 @@
             if (!(photo.width > 0 && photo.height > 0) && img.naturalWidth && img.naturalHeight) {
                 photo.width = img.naturalWidth;
                 photo.height = img.naturalHeight;
-                card.style.aspectRatio = `${img.naturalWidth / img.naturalHeight}`;
+                const realAspect = img.naturalWidth / img.naturalHeight;
+                card.style.aspectRatio = `${realAspect}`;
+                if (typeof colIdx === "number" && columnHeights[colIdx] !== undefined) {
+                    columnHeights[colIdx] += 1 / realAspect - initialRatioHeight;
+                }
             }
             card.classList.remove("is-loading");
             img.classList.add("is-loaded");
@@ -401,7 +436,7 @@
         card.appendChild(shield);
 
         card.addEventListener("click", () => openLightbox(index));
-        return { card, ratioHeight: 1 / aspect };
+        return { card, ratioHeight: initialRatioHeight };
     }
 
     function renderNextBatch() {
@@ -410,7 +445,7 @@
 
         for (let i = renderedCount; i < nextEnd; i++) {
             const colIdx = getShortestColumnIndex();
-            const { card, ratioHeight } = createPhotoCard(allPhotos[i], i);
+            const { card, ratioHeight } = createPhotoCard(allPhotos[i], i, colIdx);
             columnElements[colIdx].appendChild(card);
             columnHeights[colIdx] += ratioHeight;
         }
@@ -428,7 +463,7 @@
 
         for (let i = 0; i < targetCount; i++) {
             const colIdx = getShortestColumnIndex();
-            const { card, ratioHeight } = createPhotoCard(allPhotos[i], i);
+            const { card, ratioHeight } = createPhotoCard(allPhotos[i], i, colIdx);
             columnElements[colIdx].appendChild(card);
             columnHeights[colIdx] += ratioHeight;
         }
@@ -643,26 +678,31 @@
             }
         }
 
-        // Fetch Google Drive folder photos via Drive API v3 (or use pre-configured photos if supplied)
+        // Fetch Google Drive folder photos via Apps Script (zero API key), Drive API v3, or pre-configured photos
+        const appsScriptUrl = (album.appsScriptUrl || config.appsScriptUrl || "").trim();
         const apiKey = (album.googleDriveApiKey || config.googleDriveApiKey || "").trim();
 
-        if (Array.isArray(album.photos) && album.photos.length > 0 && !apiKey) {
-            allPhotos = album.photos;
-        } else if (!apiKey) {
-            closingSection.classList.add("is-compact");
-            showStatus(
-                "Connect Google Drive API v3",
-                "Paste your read-only Google Drive API v3 key into <span class=\"album-status-code\">googleDriveApiKey</span> in <span class=\"album-status-code\">albums.json</span> to stream photos from this folder automatically. Restrict the key by HTTP referrer to your GitHub Pages domain."
-            );
-            return;
-        } else if (!album.driveFolderId) {
-            closingSection.classList.add("is-compact");
-            showStatus(
-                "Missing Drive Folder ID",
-                "Set <span class=\"album-status-code\">driveFolderId</span> for this album inside <span class=\"album-status-code\">albums.json</span>."
-            );
-            return;
-        } else {
+        if (appsScriptUrl) {
+            showStatus("Loading Gallery", "Preparing high-resolution album frames...");
+            try {
+                allPhotos = await fetchAppsScriptFolderImages(appsScriptUrl, (album.driveFolderId || "").trim());
+            } catch (err) {
+                closingSection.classList.add("is-compact");
+                showStatus(
+                    "Unable to Load Album",
+                    "Ensure your Google Apps Script Web App is deployed with <strong>Who has access: Anyone</strong>, the folder is shared as <strong>Anyone with the link (Viewer)</strong>, and <span class=\"album-status-code\">appsScriptUrl</span> in <span class=\"album-status-code\">albums.json</span> ends with <span class=\"album-status-code\">/exec</span>."
+                );
+                return;
+            }
+        } else if (apiKey) {
+            if (!album.driveFolderId) {
+                closingSection.classList.add("is-compact");
+                showStatus(
+                    "Missing Drive Folder ID",
+                    "Set <span class=\"album-status-code\">driveFolderId</span> for this album inside <span class=\"album-status-code\">albums.json</span>."
+                );
+                return;
+            }
             showStatus("Loading Gallery", "Preparing high-resolution album frames...");
             try {
                 allPhotos = await fetchDriveFolderImages(album.driveFolderId.trim(), apiKey);
@@ -674,6 +714,15 @@
                 );
                 return;
             }
+        } else if (Array.isArray(album.photos) && album.photos.length > 0) {
+            allPhotos = album.photos;
+        } else {
+            closingSection.classList.add("is-compact");
+            showStatus(
+                "Connect Google Drive Folder",
+                "Deploy <span class=\"album-status-code\">scripts/google-apps-script.gs</span> as a Web App at <strong>script.google.com</strong> (no API key needed) and paste its <span class=\"album-status-code\">/exec</span> URL into <span class=\"album-status-code\">appsScriptUrl</span> inside <span class=\"album-status-code\">albums.json</span>."
+            );
+            return;
         }
 
         if (!allPhotos.length) {
