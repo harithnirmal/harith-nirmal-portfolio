@@ -39,11 +39,12 @@
 </head>
 
 <body class="albums-app">
-    <!-- MINIMAL TOP-LEFT HEADER (Links solely back to main photography site) -->
+    <!-- MINIMAL TOP HEADER (Wordmark + Photography Types) -->
     <header class="albums-header">
         <a id="brand-home-link" class="brand-wordmark" href="/" aria-label="Hari Art Photography Home">
             HARI ART PHOTOGRAPHY
         </a>
+        <nav id="category-tabs" class="category-tabs" aria-label="Photography types"></nav>
     </header>
 
     <!-- UNKNOWN SLUG NOTICE (Hidden by default) -->
@@ -60,14 +61,15 @@
     <div id="album-shell">
         <!-- 1. FULL-BLEED HERO BANNER WITH MANUAL EXPANDING-CARD CAROUSEL -->
         <section id="album-hero" class="album-hero" aria-label="Featured album showcase">
-            <!-- Active Full-Bleed Cover Backdrop -->
+            <!-- Active Full-Bleed Cover Backdrop (Cycles one-by-one through active album photos) -->
             <div class="hero-backdrop">
                 <img id="hero-cover-prev" class="hero-cover-img hero-cover-prev" alt="" draggable="false" referrerpolicy="no-referrer" />
                 <img id="hero-cover-img" class="hero-cover-img" alt="" draggable="false" referrerpolicy="no-referrer" />
                 <div class="photo-shield" aria-hidden="true"></div>
             </div>
 
-            <!-- Left Legibility Scrim + Seamless Bottom Theme Fade -->
+            <!-- Top, Left Legibility Scrims + Seamless Bottom Theme Fade -->
+            <div class="hero-scrim-top" aria-hidden="true"></div>
             <div class="hero-scrim-left" aria-hidden="true"></div>
             <div class="hero-scrim-bottom" aria-hidden="true"></div>
 
