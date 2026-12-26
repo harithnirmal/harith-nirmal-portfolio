@@ -2,14 +2,29 @@
   "googleDriveApiKey": "",
   "albums": [
     {
-      "id": "hari-art-album",
-      "title": "HARI ART GALLERY",
-      "subtitle": "CAPTURED BY HARI ART • 2026",
+      "id": "dimo-environmental-day",
+      "title": "DIMO Environmental Day",
+      "subtitle": "CAPTURED BY HARI ART • WORLD ENVIRONMENT DAY 2026",
       "copyrightYear": "2026",
       "driveFolderId": "1ZIViSNTmZIK8u1SHvZRr8DvXWG7rbv61",
       "coverImageId": "",
       "closingImageId": "",
-      "themeColor": ""
+      "themeColor": "",
+      "description": [
+        "DIMO celebrated World Environment Day 2026 under the theme \"Green Beyond Compliance\", reaffirming its commitment to environmental stewardship and sustainable business practices. The event featured an inspiring keynote address by Mr. Debatosh Paul, Lead Assessor and industry specialist from India, together with engaging activities and an insightful quiz conducted by the DIMO Quiz Club, encouraging greater environmental awareness and responsible practices across the organization.",
+        "Guided by the belief that meaningful change begins with collective action, the celebration reflected DIMO’s continued commitment to embedding sustainability into everyday actions and creating a greener future beyond compliance."
+      ],
+      "tags": [
+        "#DIMO",
+        "#WorldEnvironmentDay",
+        "#GreenBeyondCompliance",
+        "#Sustainability",
+        "#ClimateAction",
+        "#EnvironmentalStewardship",
+        "#ResponsibleBusiness",
+        "#DIMOTribe",
+        "#FuellingDreamsAndAspirations"
+      ]
     }
   ]
 }

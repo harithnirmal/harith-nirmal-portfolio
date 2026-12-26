@@ -1,8 +1,8 @@
 /* Hari Art Photography — View-Only Editorial Album Styles */
 
 :root {
-    --album-bg: #141920;
-    --album-bg-rgb: 20, 25, 32;
+    --album-bg: #111e17;
+    --album-bg-rgb: 17, 30, 23;
     --album-card-border: rgba(255, 255, 255, 0.2);
     --album-card-border-hover: rgba(255, 255, 255, 0.44);
     --album-grid-gap: 7px;
@@ -172,6 +172,37 @@ body.album-page img {
     .album-gallery-section {
         padding: 10px 20px 0;
     }
+}
+
+/* Optional Minimal Editorial Story */
+.album-story {
+    max-width: 780px;
+    margin: 0 auto clamp(1.75rem, 4vw, 2.75rem);
+    padding: 0 12px;
+    text-align: center;
+}
+
+.album-story-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.album-story-body p {
+    margin: 0;
+    font-size: clamp(0.84rem, 1.25vw, 0.96rem);
+    font-weight: 400;
+    line-height: 1.78;
+    color: rgba(255, 255, 255, 0.74);
+}
+
+.album-story-tags {
+    margin: 1.15rem 0 0;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.44);
 }
 
 .masonry-grid {

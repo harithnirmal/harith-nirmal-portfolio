@@ -13,12 +13,15 @@
     "use strict";
 
     const BATCH_SIZE = 36;
-    const DEFAULT_THEME_HEX = "#141920";
+    const DEFAULT_THEME_HEX = "#111E17";
 
     // DOM References
     const heroImg = document.getElementById("album-hero-img");
     const albumTitleEl = document.getElementById("album-title");
     const albumSubtitleEl = document.getElementById("album-subtitle");
+    const albumStoryEl = document.getElementById("album-story");
+    const albumStoryBodyEl = document.getElementById("album-story-body");
+    const albumStoryTagsEl = document.getElementById("album-story-tags");
     const masonryGrid = document.getElementById("masonry-grid");
     const statusBox = document.getElementById("album-status");
     const statusTitle = document.getElementById("album-status-title");
@@ -598,6 +601,30 @@
         albumTitleEl.textContent = title;
         albumSubtitleEl.textContent = subtitle;
         copyrightEl.textContent = `© ${year} | Hari Art Photography. All Rights Reserved.`;
+
+        // Render editorial event story & tags if provided
+        if (albumStoryEl && albumStoryBodyEl) {
+            const paragraphs = Array.isArray(album.description)
+                ? album.description
+                : typeof album.description === "string" && album.description.trim()
+                ? [album.description.trim()]
+                : [];
+            const tags = Array.isArray(album.tags) ? album.tags.filter(Boolean) : [];
+
+            if (paragraphs.length > 0 || tags.length > 0) {
+                albumStoryBodyEl.innerHTML = "";
+                paragraphs.forEach((text) => {
+                    const pEl = document.createElement("p");
+                    pEl.textContent = text;
+                    albumStoryBodyEl.appendChild(pEl);
+                });
+                if (albumStoryTagsEl && tags.length > 0) {
+                    albumStoryTagsEl.textContent = tags.join("  ");
+                    albumStoryTagsEl.hidden = false;
+                }
+                albumStoryEl.hidden = false;
+            }
+        }
 
         // Apply explicit themeColor immediately if configured
         const manualThemeRgb = parseHexColor(album.themeColor);
