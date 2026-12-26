@@ -13,8 +13,8 @@
 </head>
 
 <body class="album-page">
-    <!-- 1. FULL-BLEED EDITORIAL HERO BANNER (Clean — No Nav Clutter, No Badges, No Download) -->
-    <header class="album-hero">
+    <!-- 1. FULL-BLEED EDITORIAL HERO BANNER (or Compact Header when heroBanner: false) -->
+    <header id="album-hero" class="album-hero">
         <div class="album-hero-media">
             <img id="album-hero-img" class="album-hero-img" alt="" draggable="false" referrerpolicy="no-referrer" />
             <div class="photo-shield" aria-hidden="true"></div>
@@ -43,6 +43,28 @@
         <div id="load-more-wrap" class="load-more-wrap" hidden>
             <button id="load-more-btn" type="button" class="load-more-btn">Load More</button>
         </div>
+
+        <!-- Optional Client Booking CTA (WhatsApp + Main Photography Site) -->
+        <section id="album-booking-cta" class="album-booking-cta" aria-label="Book a photoshoot" hidden>
+            <span id="booking-eyebrow" class="booking-eyebrow"></span>
+            <h2 id="booking-heading" class="booking-heading"></h2>
+            <p id="booking-text" class="booking-text"></p>
+            <div class="booking-actions">
+                <a id="booking-whatsapp-btn" class="booking-btn booking-btn-primary" href="https://wa.me/94750750252" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.012L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.536 0 10.031-4.494 10.031-10.031C22.066 6.494 17.568 2 12.031 2zm5.854 14.234c-.246.693-1.431 1.324-1.972 1.404-.503.074-1.139.105-1.839-.117-.424-.134-.969-.314-1.667-.616-2.933-1.266-4.849-4.234-4.996-4.43-.147-.196-1.192-1.586-1.192-3.025 0-1.439.754-2.146 1.022-2.439.268-.293.584-.366.779-.366.195 0 .39.002.56.01.18.009.421-.069.659.503.246.591.835 2.039.908 2.186.073.147.122.318.024.513-.098.196-.147.318-.293.489-.147.171-.308.382-.44.513-.147.147-.3.306-.129.6.171.293.76 1.253 1.632 2.03 1.121.999 2.066 1.309 2.359 1.456.293.147.464.122.635-.073.171-.196.733-.856.929-1.149.195-.293.39-.244.659-.147.268.098 1.707.805 2 .952.293.147.488.22.561.342.073.122.073.708-.173 1.401z" />
+                    </svg>
+                    <span id="booking-whatsapp-label">Book via WhatsApp</span>
+                </a>
+                <a id="booking-portfolio-btn" class="booking-btn booking-btn-secondary" href="photography.html">
+                    <span id="booking-portfolio-label">Main Photography Site</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </a>
+            </div>
+        </section>
     </main>
 
     <!-- 3. CLOSING HIGHLIGHT BANNER & MINIMAL FOOTER -->
