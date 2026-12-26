@@ -38,6 +38,7 @@
     const copyToast = document.getElementById("copy-toast");
 
     const carouselWrap = document.getElementById("hero-carousel-wrap");
+    const carouselViewport = document.getElementById("carousel-viewport");
     const carouselTrack = document.getElementById("carousel-track");
     const carouselPrevBtn = document.getElementById("carousel-prev");
     const carouselNextBtn = document.getElementById("carousel-next");
@@ -77,6 +78,7 @@
     let activeAlbum = null;
     let activeFeaturedIndex = 0;
     let isFlipping = false;
+    let suppressCardClickUntil = 0;
     let loadGeneration = 0;
 
     let heroCycleTimer = null;
@@ -562,6 +564,9 @@
         if (!showCarousel) return;
 
         const upcoming = getUpcomingFeaturedAlbums();
+        carouselTrack.classList.remove("is-dragging");
+        carouselViewport?.classList.remove("is-dragging");
+        carouselTrack.style.transform = "";
         carouselTrack.innerHTML = "";
 
         upcoming.forEach(({ album, featuredIdx }) => {
@@ -607,7 +612,7 @@
             card.appendChild(info);
 
             card.addEventListener("click", () => {
-                if (isFlipping) return;
+                if (isFlipping || Date.now() < suppressCardClickUntil) return;
                 transitionToFeaturedAlbum(featuredIdx, card);
             });
 
@@ -749,7 +754,9 @@
         // Slide remaining upcoming cards forward smoothly
         const allCards = Array.from(carouselTrack.querySelectorAll(".carousel-card"));
         const clickedIndex = allCards.indexOf(sourceCardEl);
-        const shiftPx = rect.width + 16;
+        const trackStyle = window.getComputedStyle(carouselTrack);
+        const trackGap = parseFloat(trackStyle.columnGap || trackStyle.gap) || 16;
+        const shiftPx = rect.width + trackGap;
         allCards.forEach((c, idx) => {
             if (idx > clickedIndex) {
                 c.style.transform = `translate3d(-${shiftPx}px, 0, 0)`;
@@ -849,7 +856,7 @@
     function getColumnCount() {
         const w = window.innerWidth;
         if (w >= 1120) return 4;
-        if (w >= 640) return 3;
+        if (w >= 340) return 3;
         return 2;
     }
 
@@ -1255,51 +1262,184 @@
             if (e.key === "ArrowRight") stepFeatured(1);
         });
 
-        // Touch swipe on hero carousel (manual only)
-        let heroTouchX = 0;
-        let heroTouchY = 0;
-        albumHero?.addEventListener(
-            "touchstart",
+        // Interactive Touch & Mouse Click-Drag Swipe on Carousel Cards (manual only)
+        let dragActive = false;
+        let dragPointerId = null;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let dragStartTime = 0;
+        let dragDeltaX = 0;
+        let dragLockedHorizontal = false;
+
+        function resetCarouselDrag(snapBack) {
+            if (dragPointerId !== null && carouselViewport?.hasPointerCapture?.(dragPointerId)) {
+                try {
+                    carouselViewport.releasePointerCapture(dragPointerId);
+                } catch (_) {}
+            }
+            dragActive = false;
+            dragPointerId = null;
+            dragDeltaX = 0;
+            dragLockedHorizontal = false;
+            carouselViewport?.classList.remove("is-dragging");
+            carouselTrack?.classList.remove("is-dragging");
+            if (snapBack && carouselTrack) {
+                carouselTrack.style.transform = "";
+            }
+        }
+
+        carouselViewport?.addEventListener("pointerdown", (e) => {
+            if (isFlipping || !activeAlbum || !activeAlbum.featured || featuredAlbums.length <= 1) return;
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+
+            dragActive = true;
+            dragPointerId = e.pointerId;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            dragStartTime = performance.now();
+            dragDeltaX = 0;
+            dragLockedHorizontal = false;
+        });
+
+        window.addEventListener("pointermove", (e) => {
+            if (!dragActive || e.pointerId !== dragPointerId) return;
+
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+
+            if (!dragLockedHorizontal) {
+                // Let native vertical page scrolling win if user moves vertically
+                if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+                    resetCarouselDrag(true);
+                    return;
+                }
+                if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+                    dragLockedHorizontal = true;
+                    carouselViewport?.classList.add("is-dragging");
+                    carouselTrack?.classList.add("is-dragging");
+                    try {
+                        carouselViewport?.setPointerCapture?.(dragPointerId);
+                    } catch (_) {}
+                } else {
+                    return;
+                }
+            }
+
+            dragDeltaX = dx;
+            // Smooth damped follow-finger / follow-mouse translation
+            const visualDx = Math.max(-180, Math.min(180, dx * 0.85));
+            if (carouselTrack) {
+                carouselTrack.style.transform = `translate3d(${visualDx}px, 0, 0)`;
+            }
+        });
+
+        function finishCarouselDrag(e) {
+            if (!dragActive || e.pointerId !== dragPointerId) return;
+
+            if (!dragLockedHorizontal) {
+                resetCarouselDrag(false);
+                return;
+            }
+
+            const dx = dragDeltaX;
+            const elapsed = Math.max(1, performance.now() - dragStartTime);
+            const velocity = Math.abs(dx) / elapsed;
+            suppressCardClickUntil = Date.now() + 280;
+
+            const shouldAdvance = Math.abs(dx) >= 42 || (Math.abs(dx) >= 22 && velocity >= 0.35);
+            if (shouldAdvance) {
+                const delta = dx < 0 ? 1 : -1;
+                // Keep dragged track position momentarily when expanding forward so FLIP launches from dragged spot
+                resetCarouselDrag(delta < 0);
+                stepFeatured(delta);
+            } else {
+                resetCarouselDrag(true);
+            }
+        }
+
+        window.addEventListener("pointerup", finishCarouselDrag);
+        window.addEventListener("pointercancel", (e) => {
+            if (!dragActive || e.pointerId !== dragPointerId) return;
+            resetCarouselDrag(true);
+        });
+
+        // Horizontal trackpad / mouse wheel swipe on carousel
+        let lastWheelSwipeAt = 0;
+        carouselViewport?.addEventListener(
+            "wheel",
             (e) => {
-                heroTouchX = e.changedTouches[0].clientX;
-                heroTouchY = e.changedTouches[0].clientY;
-            },
-            { passive: true }
-        );
-        albumHero?.addEventListener(
-            "touchend",
-            (e) => {
-                const dx = e.changedTouches[0].clientX - heroTouchX;
-                const dy = e.changedTouches[0].clientY - heroTouchY;
-                if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
-                    stepFeatured(dx < 0 ? 1 : -1);
+                if (isFlipping || !activeAlbum || !activeAlbum.featured || featuredAlbums.length <= 1) return;
+                if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 26) {
+                    e.preventDefault();
+                    const now = Date.now();
+                    if (now - lastWheelSwipeAt < 820) return;
+                    lastWheelSwipeAt = now;
+                    stepFeatured(e.deltaX > 0 ? 1 : -1);
                 }
             },
-            { passive: true }
+            { passive: false }
         );
 
-        // Touch swipe inside lightbox
-        let lbTouchX = 0;
-        let lbTouchY = 0;
-        lightbox?.addEventListener(
-            "touchstart",
-            (e) => {
-                lbTouchX = e.changedTouches[0].clientX;
-                lbTouchY = e.changedTouches[0].clientY;
-            },
-            { passive: true }
-        );
-        lightbox?.addEventListener(
-            "touchend",
-            (e) => {
-                const dx = e.changedTouches[0].clientX - lbTouchX;
-                const dy = e.changedTouches[0].clientY - lbTouchY;
-                if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
-                    stepLightbox(dx < 0 ? 1 : -1);
-                }
-            },
-            { passive: true }
-        );
+        // Touch & Mouse swipe on hero area outside the card viewport (manual only)
+        let heroSwipeActive = false;
+        let heroSwipeId = null;
+        let heroSwipeX = 0;
+        let heroSwipeY = 0;
+        albumHero?.addEventListener("pointerdown", (e) => {
+            if (isFlipping || !activeAlbum || !activeAlbum.featured || featuredAlbums.length <= 1) return;
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            if (e.target.closest("#carousel-viewport, button, a")) return;
+            heroSwipeActive = true;
+            heroSwipeId = e.pointerId;
+            heroSwipeX = e.clientX;
+            heroSwipeY = e.clientY;
+        });
+        window.addEventListener("pointerup", (e) => {
+            if (!heroSwipeActive || e.pointerId !== heroSwipeId) return;
+            heroSwipeActive = false;
+            heroSwipeId = null;
+            const dx = e.clientX - heroSwipeX;
+            const dy = e.clientY - heroSwipeY;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+                stepFeatured(dx < 0 ? 1 : -1);
+            }
+        });
+        window.addEventListener("pointercancel", (e) => {
+            if (heroSwipeActive && e.pointerId === heroSwipeId) {
+                heroSwipeActive = false;
+                heroSwipeId = null;
+            }
+        });
+
+        // Touch & Mouse click-drag swipe inside lightbox
+        let lbSwipeActive = false;
+        let lbSwipeId = null;
+        let lbSwipeX = 0;
+        let lbSwipeY = 0;
+        lightbox?.addEventListener("pointerdown", (e) => {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            if (e.target.closest("button")) return;
+            lbSwipeActive = true;
+            lbSwipeId = e.pointerId;
+            lbSwipeX = e.clientX;
+            lbSwipeY = e.clientY;
+        });
+        window.addEventListener("pointerup", (e) => {
+            if (!lbSwipeActive || e.pointerId !== lbSwipeId) return;
+            lbSwipeActive = false;
+            lbSwipeId = null;
+            const dx = e.clientX - lbSwipeX;
+            const dy = e.clientY - lbSwipeY;
+            if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+                stepLightbox(dx < 0 ? 1 : -1);
+            }
+        });
+        window.addEventListener("pointercancel", (e) => {
+            if (lbSwipeActive && e.pointerId === lbSwipeId) {
+                lbSwipeActive = false;
+                lbSwipeId = null;
+            }
+        });
 
         // Browser Back / Forward support
         window.addEventListener("popstate", () => resolveRoute(true));
