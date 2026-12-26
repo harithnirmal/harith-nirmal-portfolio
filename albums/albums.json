@@ -1,0 +1,110 @@
+{
+  "googleDriveApiKey": "",
+  "appsScriptUrl": "https://script.google.com/macros/s/AKfycbyXZUuzQbSJzVWPlSYar1PJGIzQBWWuYRFnKq4l7t6w-jyjjH1Rs-1hSha8yCCc5jzC/exec",
+  "albums": [
+    {
+      "slug": "rajarata-26th-convocation",
+      "title": "26th General Convocation",
+      "category": "Convocation",
+      "subtitle": "Rajarata University • 2026",
+      "description": "Milestone moments, ceremonial pride, and candid celebrations from the 26th General Convocation of Rajarata University.",
+      "driveFolderId": "1RhfVrcDrbK-JMwZU_ArsJCxubkUmFxJW",
+      "coverImageId": "",
+      "closingImageId": "",
+      "fallbackCover": "../assets/photography/featured/event/career-day-25.jpg",
+      "themeColor": "",
+      "featured": true
+    },
+    {
+      "slug": "yuganthara-2026",
+      "title": "Yuganthara Talent Show 2026",
+      "category": "Live Stage",
+      "subtitle": "Concert & Performing Arts • 2026",
+      "description": "High-energy stage performances, dramatic lighting, and unforgettable backstage moments from Yuganthara 2026.",
+      "driveFolderId": "",
+      "coverImageId": "",
+      "closingImageId": "",
+      "fallbackCover": "../assets/photography/featured/concert/HRI_4160.jpg",
+      "themeColor": "",
+      "featured": true
+    },
+    {
+      "slug": "iug-baseball-2026",
+      "title": "Inter University Games Baseball",
+      "category": "Sports",
+      "subtitle": "Inter University Games • 2026",
+      "description": "Split-second action, dugout intensity, and championship spirit captured across the Inter University Games Baseball tournament.",
+      "driveFolderId": "",
+      "coverImageId": "",
+      "closingImageId": "",
+      "fallbackCover": "../assets/photography/featured/event/meliora-25.jpg",
+      "themeColor": "",
+      "featured": true
+    },
+    {
+      "slug": "kelaniya-15th-symposium",
+      "title": "15th Students' Research Symposium",
+      "category": "Academic Event",
+      "subtitle": "University of Kelaniya • 2026",
+      "description": "Keynote addresses, research showcases, and formal proceedings from the 15th Students' Research Symposium at University of Kelaniya.",
+      "driveFolderId": "",
+      "coverImageId": "",
+      "closingImageId": "",
+      "fallbackCover": "../assets/photography/featured/event/ieee-agm-25.jpg",
+      "themeColor": "",
+      "featured": true
+    },
+    {
+      "slug": "rudra-2026",
+      "title": "Rudra Talent Show 2026",
+      "category": "Live Stage",
+      "subtitle": "Annual Talent Showcase • 2026",
+      "description": "Vibrant choreography, live music, and electric audience energy documented throughout Rudra Talent Show 2026.",
+      "driveFolderId": "",
+      "coverImageId": "",
+      "closingImageId": "",
+      "fallbackCover": "../assets/photography/featured/concert/HRI_4072.jpg",
+      "themeColor": "",
+      "featured": true
+    },
+    {
+      "slug": "usj-19th-external-convocation",
+      "title": "19th External Degree Convocation",
+      "category": "Convocation",
+      "subtitle": "University of Sri Jayewardenepura • 2026",
+      "description": "Dedicated convocation gallery capturing graduation portraits, family pride, and ceremonial highlights at USJ.",
+      "driveFolderId": "",
+      "coverImageId": "",
+      "closingImageId": "",
+      "fallbackCover": "../assets/photography/featured/event/sereverra-25.jpg",
+      "themeColor": "",
+      "featured": false
+    },
+    {
+      "slug": "qalam-wa-noor-2026",
+      "title": "Qalam wa Noor 2026",
+      "category": "Cultural Event",
+      "subtitle": "Evening Showcase • 2026",
+      "description": "Intimate moments, artistry, and warm atmospheric portraits from Qalam wa Noor 2026.",
+      "driveFolderId": "",
+      "coverImageId": "",
+      "closingImageId": "",
+      "fallbackCover": "../assets/photography/featured/concert/HRI_4286.jpg",
+      "themeColor": "",
+      "featured": false
+    },
+    {
+      "slug": "dimo-environmental-day",
+      "title": "DIMO Environmental Day",
+      "category": "Corporate Event",
+      "subtitle": "World Environment Day • 2026",
+      "description": "DIMO celebrated World Environment Day 2026 under the theme \"Green Beyond Compliance\" with a keynote by Mr. Debatosh Paul, sustainability activities, and the DIMO Quiz Club.",
+      "driveFolderId": "1ZIViSNTmZIK8u1SHvZRr8DvXWG7rbv61",
+      "coverImageId": "",
+      "closingImageId": "",
+      "fallbackCover": "../assets/photography/featured/event/career-day-25.jpg",
+      "themeColor": "",
+      "featured": false
+    }
+  ]
+}
