@@ -16,6 +16,7 @@
     const DEFAULT_THEME_HEX = "#111E17";
 
     // DOM References
+    const albumHeroEl = document.getElementById("album-hero");
     const heroImg = document.getElementById("album-hero-img");
     const albumTitleEl = document.getElementById("album-title");
     const albumSubtitleEl = document.getElementById("album-subtitle");
@@ -28,6 +29,16 @@
     const statusText = document.getElementById("album-status-text");
     const loadMoreWrap = document.getElementById("load-more-wrap");
     const loadMoreBtn = document.getElementById("load-more-btn");
+
+    const bookingCtaSection = document.getElementById("album-booking-cta");
+    const bookingEyebrowEl = document.getElementById("booking-eyebrow");
+    const bookingHeadingEl = document.getElementById("booking-heading");
+    const bookingTextEl = document.getElementById("booking-text");
+    const bookingWhatsappBtn = document.getElementById("booking-whatsapp-btn");
+    const bookingWhatsappLabel = document.getElementById("booking-whatsapp-label");
+    const albumMoreWorkEl = document.getElementById("album-more-work");
+    const bookingPortfolioBtn = document.getElementById("booking-portfolio-btn");
+    const bookingPortfolioLabel = document.getElementById("booking-portfolio-label");
 
     const closingSection = document.getElementById("album-closing");
     const closingImg = document.getElementById("album-closing-img");
@@ -631,11 +642,17 @@
         const title = album.title || "HARI ART PHOTOGRAPHY";
         const subtitle = album.subtitle || "• CAPTURED BY HARITH NIRMAL •";
         const year = album.copyrightYear || String(new Date().getFullYear());
+        const showHeroBanner = album.heroBanner !== false;
 
         document.title = `${title} — Hari Art Photography`;
         albumTitleEl.textContent = title;
         albumSubtitleEl.textContent = subtitle;
         copyrightEl.textContent = `© ${year} | Hari Art Photography. All Rights Reserved.`;
+
+        if (!showHeroBanner) {
+            albumHeroEl?.classList.add("is-minimal");
+            closingSection?.classList.add("is-compact");
+        }
 
         // Render editorial event story & tags if provided
         if (albumStoryEl && albumStoryBodyEl) {
@@ -661,16 +678,45 @@
             }
         }
 
+        // Render optional client booking CTA (WhatsApp + Main Photography Site)
+        if (album.bookingCta && bookingCtaSection) {
+            const cta = album.bookingCta;
+            if (bookingEyebrowEl) bookingEyebrowEl.textContent = cta.eyebrow || "BOOK YOUR SESSION";
+            if (bookingHeadingEl) bookingHeadingEl.textContent = cta.heading || "Book Your Photoshoot";
+            if (bookingTextEl) bookingTextEl.textContent = cta.text || "";
+
+            const waNum = String(cta.whatsappNumber || "94750750252").replace(/[^\d]/g, "");
+            const waMsg = cta.whatsappText || `Hi Harith! I viewed your ${title} showcase and would like to inquire about booking a shoot.`;
+            if (bookingWhatsappBtn) {
+                bookingWhatsappBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+            }
+            if (bookingWhatsappLabel) {
+                bookingWhatsappLabel.textContent = cta.whatsappLabel || "Book via WhatsApp";
+            }
+            if (bookingPortfolioBtn) {
+                bookingPortfolioBtn.href = cta.portfolioHref || "photography.html";
+            }
+            if (bookingPortfolioLabel) {
+                bookingPortfolioLabel.textContent = cta.portfolioLabel || "MORE WORK";
+            }
+            bookingCtaSection.hidden = false;
+            if (albumMoreWorkEl) {
+                albumMoreWorkEl.hidden = false;
+            }
+        }
+
         // Apply explicit themeColor immediately if configured
         const manualThemeRgb = parseHexColor(album.themeColor);
         if (manualThemeRgb) {
             applyThemeRgb(manualThemeRgb);
         }
 
-        // If coverImageId is manually set, show hero immediately and extract adaptive theme if needed
+        // If coverImageId is manually set, show hero immediately (when enabled) and extract adaptive theme if needed
         let activeCover = album.coverImageId ? { id: album.coverImageId } : null;
         if (activeCover) {
-            setBannerImage(heroImg, activeCover, 1600);
+            if (showHeroBanner) {
+                setBannerImage(heroImg, activeCover, 1600);
+            }
             if (!manualThemeRgb) {
                 extractDominantThemeFromUrl(driveThumbUrl(activeCover, 200)).then((extracted) => {
                     if (extracted) applyThemeRgb(extracted);
@@ -733,11 +779,13 @@
 
         hideStatus();
 
-        // Auto-select cover image if coverImageId was omitted
+        // Auto-select cover image for hero banner (when enabled) and adaptive theme extraction
         if (!activeCover) {
             activeCover = pickBestWidePhoto(allPhotos, null, false);
             if (activeCover) {
-                setBannerImage(heroImg, activeCover, 1600);
+                if (showHeroBanner) {
+                    setBannerImage(heroImg, activeCover, 1600);
+                }
                 if (!manualThemeRgb) {
                     const extracted = await extractDominantThemeFromUrl(driveThumbUrl(activeCover, 200));
                     if (extracted) applyThemeRgb(extracted);
@@ -745,15 +793,17 @@
             }
         }
 
-        // Select closing banner highlight photo (configured closingImageId or last wide shot)
-        const closingPhoto = album.closingImageId
-            ? { id: album.closingImageId }
-            : pickBestWidePhoto(allPhotos, activeCover?.id || null, true);
+        // Select closing banner highlight photo only when hero/closing banners are enabled
+        if (showHeroBanner) {
+            const closingPhoto = album.closingImageId
+                ? { id: album.closingImageId }
+                : pickBestWidePhoto(allPhotos, activeCover?.id || null, true);
 
-        if (closingPhoto) {
-            setBannerImage(closingImg, closingPhoto, 1600);
-        } else {
-            closingSection.classList.add("is-compact");
+            if (closingPhoto) {
+                setBannerImage(closingImg, closingPhoto, 1600);
+            } else {
+                closingSection.classList.add("is-compact");
+            }
         }
 
         // Render initial 36-photo batch in shortest-column masonry grid

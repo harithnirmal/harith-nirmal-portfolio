@@ -26,6 +26,27 @@
         "#DIMOTribe",
         "#FuellingDreamsAndAspirations"
       ]
+    },
+    {
+      "id": "graduation",
+      "title": "Graduation Photography",
+      "subtitle": "• CAPTURED BY HARITH NIRMAL •",
+      "copyrightYear": "2026",
+      "driveFolderId": "1RhfVrcDrbK-JMwZU_ArsJCxubkUmFxJW",
+      "heroBanner": false,
+      "coverImageId": "",
+      "closingImageId": "",
+      "themeColor": "",
+      "bookingCta": {
+        "eyebrow": "BOOK YOUR SESSION",
+        "heading": "Book Your Graduation Shoot",
+        "text": "Celebrate your milestone with timeless portraits. Message directly on WhatsApp to check availability and packages.",
+        "whatsappNumber": "94750750252",
+        "whatsappText": "Hi Harith! I viewed your Graduation Photography showcase and would like to inquire about booking a graduation photoshoot.",
+        "whatsappLabel": "Book via WhatsApp",
+        "portfolioLabel": "MORE WORK",
+        "portfolioHref": "photography.html"
+      }
     }
   ]
 }
