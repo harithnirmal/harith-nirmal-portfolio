@@ -3,25 +3,25 @@
 :root {
     --album-bg: #12161c;
     --album-bg-rgb: 18, 22, 28;
-    --album-accent: #e5a93b;
+    --album-accent: #ffffff;
     --album-grid-gap: 4px;
-    --album-card-radius: 8px;
+    --album-card-radius: 0px;
     --album-card-border: rgba(255, 255, 255, 0.18);
-    --album-card-border-hover: rgba(255, 255, 255, 0.44);
+    --album-card-border-hover: rgba(255, 255, 255, 0.52);
     --flip-ease: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @media (min-width: 640px) {
     :root {
         --album-grid-gap: 8px;
-        --album-card-radius: 11px;
+        --album-card-radius: 0px;
     }
 }
 
 @media (min-width: 1024px) {
     :root {
         --album-grid-gap: 10px;
-        --album-card-radius: 12px;
+        --album-card-radius: 0px;
     }
 }
 
@@ -131,7 +131,7 @@ body.albums-app img {
     pointer-events: auto;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -144,7 +144,7 @@ body.albums-app img {
 
 @media (min-width: 860px) {
     .category-tabs {
-        gap: 6px;
+        gap: 8px;
         mask-image: none;
         -webkit-mask-image: none;
         padding-right: 0;
@@ -157,15 +157,15 @@ body.albums-app img {
 
 .category-tab {
     flex-shrink: 0;
-    padding: 6px 11px;
-    border-radius: 9999px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: rgba(255, 255, 255, 0.76);
+    padding: 6px 12px;
+    border-radius: 0;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(0, 0, 0, 0.25);
+    color: rgba(255, 255, 255, 0.82);
     font-family: inherit;
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     cursor: pointer;
     white-space: nowrap;
@@ -176,7 +176,7 @@ body.albums-app img {
 @media (min-width: 860px) {
     .category-tab {
         padding: 7px 14px;
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         letter-spacing: 0.18em;
     }
 }
@@ -184,16 +184,16 @@ body.albums-app img {
 .category-tab:hover,
 .category-tab:focus-visible {
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.1);
     outline: none;
 }
 
 .category-tab.is-active {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.38);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    color: #0a0a0a;
+    background: #ffffff;
+    border-color: #ffffff;
+    text-shadow: none;
 }
 
 /* =========================================================
@@ -411,9 +411,9 @@ body.albums-app img {
 .hero-accent-dash {
     display: block;
     width: 28px;
-    height: 3px;
-    border-radius: 9999px;
-    background-color: var(--album-accent);
+    height: 2px;
+    border-radius: 0;
+    background-color: #ffffff;
     margin-bottom: 10px;
 }
 
@@ -497,9 +497,9 @@ body.albums-app img {
     align-items: center;
     justify-content: center;
     padding: 10px 22px;
-    border-radius: 9999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.82);
-    background: rgba(255, 255, 255, 0.06);
+    border-radius: 0;
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    background: rgba(0, 0, 0, 0.28);
     backdrop-filter: blur(8px);
     color: #ffffff;
     font-family: inherit;
@@ -522,7 +522,7 @@ body.albums-app img {
 .hero-pill-btn:hover,
 .hero-pill-btn:focus-visible {
     background: #ffffff;
-    color: #111111;
+    color: #0a0a0a;
     border-color: #ffffff;
     outline: none;
 }
@@ -530,16 +530,16 @@ body.albums-app img {
 .hero-copy-btn {
     width: 40px;
     height: 40px;
-    border-radius: 9999px;
-    border: none;
-    background: var(--album-accent);
-    color: #111111;
+    border-radius: 0;
+    border: 1px solid #ffffff;
+    background: #ffffff;
+    color: #0a0a0a;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    transition: transform 200ms ease, filter 200ms ease;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease;
 }
 
 @media (min-width: 640px) {
@@ -551,8 +551,10 @@ body.albums-app img {
 
 .hero-copy-btn:hover,
 .hero-copy-btn:focus-visible {
-    transform: translateY(-2px) scale(1.04);
-    filter: brightness(1.08);
+    background: #0a0a0a;
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-2px);
     outline: none;
 }
 
@@ -619,16 +621,16 @@ body.albums-app img {
     transition: none;
 }
 
-/* Portrait Upcoming Album Card (2:3, rounded 12px–14px) */
+/* Portrait Upcoming Album Card (Squared edges matching main photography page) */
 .carousel-card {
     position: relative;
     flex: 0 0 clamp(118px, 31.5vw, 146px);
     aspect-ratio: 2 / 3;
-    border-radius: 12px;
+    border-radius: 0;
     overflow: hidden;
     padding: 0;
     border: 1px solid rgba(255, 255, 255, 0.24);
-    background: rgba(255, 255, 255, 0.06);
+    background: #0a0a0a;
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
     cursor: inherit;
     text-align: left;
@@ -644,7 +646,7 @@ body.albums-app img {
 @media (min-width: 640px) {
     .carousel-card {
         flex: 0 0 clamp(154px, 21vw, 208px);
-        border-radius: 14px;
+        border-radius: 0;
         box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
     }
 }
@@ -652,7 +654,7 @@ body.albums-app img {
 .carousel-card:hover,
 .carousel-card:focus-visible {
     transform: translateY(-6px);
-    border-color: rgba(255, 255, 255, 0.65);
+    border-color: rgba(255, 255, 255, 0.72);
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.52);
     outline: none;
 }
@@ -769,9 +771,9 @@ body.albums-app img {
 .carousel-arrow-btn {
     width: 38px;
     height: 38px;
-    border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.42);
-    background: rgba(255, 255, 255, 0.06);
+    border-radius: 0;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(0, 0, 0, 0.32);
     backdrop-filter: blur(8px);
     color: #ffffff;
     display: inline-flex;
@@ -791,7 +793,7 @@ body.albums-app img {
 .carousel-arrow-btn:hover,
 .carousel-arrow-btn:focus-visible {
     background: #ffffff;
-    color: #111111;
+    color: #0a0a0a;
     border-color: #ffffff;
     outline: none;
 }
@@ -800,15 +802,15 @@ body.albums-app img {
     flex: 1;
     height: 2px;
     background: rgba(255, 255, 255, 0.22);
-    border-radius: 9999px;
+    border-radius: 0;
     overflow: hidden;
 }
 
 .carousel-progress-fill {
     height: 100%;
     width: 20%;
-    background: var(--album-accent);
-    border-radius: 9999px;
+    background: #ffffff;
+    border-radius: 0;
     transition: width 550ms var(--flip-ease);
 }
 
@@ -947,7 +949,7 @@ body.albums-app img {
     max-width: 540px;
     margin: 44px auto;
     padding: 28px 24px;
-    border-radius: 14px;
+    border-radius: 0;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background: rgba(255, 255, 255, 0.04);
     text-align: center;
@@ -972,7 +974,7 @@ body.albums-app img {
 .status-code {
     display: inline-block;
     padding: 2px 7px;
-    border-radius: 6px;
+    border-radius: 0;
     background: rgba(255, 255, 255, 0.1);
     color: #ffffff;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -990,9 +992,9 @@ body.albums-app img {
     align-items: center;
     justify-content: center;
     padding: 13px 34px;
-    border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.06);
+    border-radius: 0;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: rgba(0, 0, 0, 0.28);
     color: #ffffff;
     font-family: inherit;
     font-size: 0.74rem;
@@ -1007,7 +1009,7 @@ body.albums-app img {
 .load-more-btn:hover,
 .load-more-btn:focus-visible {
     background: #ffffff;
-    color: var(--album-bg);
+    color: #0a0a0a;
     border-color: #ffffff;
     outline: none;
 }
@@ -1144,9 +1146,9 @@ body.albums-app img {
     transform: translateX(-50%) translateY(12px);
     z-index: 120;
     padding: 10px 20px;
-    border-radius: 9999px;
-    background: rgba(16, 18, 22, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    background: rgba(10, 10, 10, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.32);
     color: #ffffff;
     font-size: 0.75rem;
     font-weight: 600;
@@ -1196,8 +1198,8 @@ body.albums-app img {
     width: auto;
     height: auto;
     object-fit: contain;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     opacity: 0;
     transition: opacity 240ms ease;
