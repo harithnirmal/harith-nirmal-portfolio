@@ -19,7 +19,7 @@
       "driveFolderId": "1Pn9sRYDVNSx4OjUKTJ_JObaMw2lcyys6",
       "coverImageId": "1qngc_k2WDegadRAjENdoEtA6ARuKr5US",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/event/career-day-25.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
@@ -32,7 +32,7 @@
       "driveFolderId": "1r_pvQTd61nJGyFsRgrV80X1zXaSGt2J1",
       "coverImageId": "1MTMttRLnhOmNgDcmlsrwj7kbbqxzdYOy",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/event/ieee-agm-25.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
@@ -45,7 +45,7 @@
       "driveFolderId": "1jiXblSjza36KYpSq2qx-pQlHmG6GO5KQ",
       "coverImageId": "1HHrzVmJSAmcHAq6X4NWg78gz_LaEZxBM",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/event/sereverra-25.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
@@ -58,7 +58,7 @@
       "driveFolderId": "1rvYFVS1QZXDwn8w8JaNgURyfFs_uGiSE",
       "coverImageId": "1wJV8TaaLc6mS1-IeLEGrZfVMua6Q93fT",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/event/meliora-25.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
@@ -71,7 +71,7 @@
       "driveFolderId": "12ElxIavxoZ-nPf8uihCj76yZd9NewV87",
       "coverImageId": "1FUVr0nCtNbQzLgUmSdh2QgoGRy9kfutw",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/event/career-day-25.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
@@ -84,7 +84,7 @@
       "driveFolderId": "1NVgmnMxfHExMQm3_cQmzZJIgp1qKrxnn",
       "coverImageId": "1uhTKYfI4VRT1lSrRDqTkpjylM2qWfohE",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/event/ieee-agm-25.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
@@ -94,10 +94,10 @@
       "category": "Graduations",
       "subtitle": "Convocation • 2026",
       "description": "“Built through dedication, celebrated in timeless frames.”",
-      "driveFolderId": "1FKY2b_NvQa7O118Jd0qJzbVVPx4pZkK9",
-      "coverImageId": "",
+      "driveFolderId": "1GzLTLGI0cxJpuaHwMJEQvaVxVTB3jd8r",
+      "coverImageId": "1GzLTLGI0cxJpuaHwMJEQvaVxVTB3jd8r",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/event/sereverra-25.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
@@ -110,7 +110,7 @@
       "driveFolderId": "1ZIViSNTmZIK8u1SHvZRr8DvXWG7rbv61",
       "coverImageId": "1iageC8Q1op4UKrKZZX870KEgIRXN8ozK",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/event/career-day-25.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
@@ -123,7 +123,7 @@
       "driveFolderId": "",
       "coverImageId": "",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/event/ieee-agm-25.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
@@ -136,7 +136,7 @@
       "driveFolderId": "",
       "coverImageId": "",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/event/meliora-25.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
@@ -149,7 +149,7 @@
       "driveFolderId": "",
       "coverImageId": "",
       "closingImageId": "",
-      "fallbackCover": "../assets/photography/featured/concert/HRI_4160.jpg",
+      "fallbackCover": "",
       "themeColor": "",
       "featured": true
     },
