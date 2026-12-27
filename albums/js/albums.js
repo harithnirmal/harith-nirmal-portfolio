@@ -16,6 +16,7 @@
     const FLIP_DURATION_MS = 750;
     const FLIP_EASING = "cubic-bezier(0.76, 0, 0.24, 1)";
     const HERO_CYCLE_INTERVAL_MS = 4500;
+    const PAGE_LOAD_TS = Date.now();
     const ALBUMS_BASE = (window.__ALBUMS_BASE__ || "/albums").replace(/\/$/, "");
 
     // DOM References
@@ -67,6 +68,7 @@
 
     // In-memory caches (keyed by driveFolderId & coverUrl)
     const driveCache = new Map();
+    const driveInFlight = new Map();
     const themeCache = new Map();
 
     // App State
@@ -162,12 +164,15 @@
     }
 
     function getAlbumCoverUrl(album, width) {
-        if (album.coverImageId) {
-            return driveThumbUrl(album.coverImageId, width);
-        }
         const cached = album.driveFolderId ? driveCache.get(album.driveFolderId) : null;
         if (cached && cached.length > 0) {
             return driveThumbUrl(cached[0], width);
+        }
+        if (album.coverImageId) {
+            return driveThumbUrl(album.coverImageId, width);
+        }
+        if (Array.isArray(album.photos) && album.photos.length > 0) {
+            return driveThumbUrl(album.photos[0], width);
         }
         return album.fallbackCover || "";
     }
@@ -406,8 +411,9 @@
     async function fetchAppsScript(scriptUrl, folderId) {
         const url = new URL(scriptUrl);
         if (folderId) url.searchParams.set("folderId", folderId);
+        url.searchParams.set("_t", String(PAGE_LOAD_TS));
 
-        const res = await fetch(url.toString(), { method: "GET", redirect: "follow" });
+        const res = await fetch(url.toString(), { method: "GET", redirect: "follow", cache: "no-store" });
         if (!res.ok) throw new Error(`Apps Script HTTP ${res.status}`);
         const data = await res.json();
         if (data && data.ok === false) throw new Error(data.error || "Apps Script error");
@@ -434,22 +440,68 @@
             return driveCache.get(folderId);
         }
 
+        // Reuse in-flight request for the same Drive folder
+        if (driveInFlight.has(folderId)) {
+            return driveInFlight.get(folderId);
+        }
+
         const apiKey = (album.googleDriveApiKey || appConfig?.googleDriveApiKey || "").trim();
         const appsScriptUrl = (album.appsScriptUrl || appConfig?.appsScriptUrl || "").trim();
 
-        let photos = null;
-        if (apiKey) {
-            photos = await fetchDriveApiV3(folderId, apiKey);
-        } else if (appsScriptUrl) {
-            photos = await fetchAppsScript(appsScriptUrl, folderId);
-        } else if (Array.isArray(album.photos) && album.photos.length > 0) {
-            photos = album.photos;
-        } else {
-            return null;
-        }
+        const req = (async () => {
+            let photos = null;
+            if (apiKey) {
+                photos = await fetchDriveApiV3(folderId, apiKey);
+            } else if (appsScriptUrl) {
+                photos = await fetchAppsScript(appsScriptUrl, folderId);
+            } else if (Array.isArray(album.photos) && album.photos.length > 0) {
+                photos = album.photos;
+            } else {
+                return null;
+            }
+            driveCache.set(folderId, photos);
+            return photos;
+        })();
 
-        driveCache.set(folderId, photos);
-        return photos;
+        driveInFlight.set(folderId, req);
+        try {
+            return await req;
+        } finally {
+            driveInFlight.delete(folderId);
+        }
+    }
+
+    function refreshCardCoverInDom(album) {
+        if (!album || !carouselTrack) return;
+        const cardImg = carouselTrack.querySelector(
+            `.carousel-card[data-slug="${CSS.escape(album.slug)}"] .carousel-card-img`
+        );
+        if (!cardImg) return;
+        const nextSrc = getAlbumCoverUrl(album, 800);
+        if (nextSrc && cardImg.getAttribute("src") !== nextSrc) {
+            cardImg.src = nextSrc;
+        }
+    }
+
+    function prefetchFeaturedAlbumCovers() {
+        allFeaturedAlbums.forEach((alb) => {
+            if (!alb || !alb.driveFolderId) return;
+            loadAlbumPhotos(alb)
+                .then((photos) => {
+                    if (!photos || !photos.length) return;
+                    refreshCardCoverInDom(alb);
+                    if (activeAlbum && activeAlbum.slug === alb.slug && !isFlipping) {
+                        const liveHero = getAlbumCoverUrl(alb, 1600);
+                        if (liveHero && heroCoverImg.getAttribute("src") !== liveHero) {
+                            setHeroBackdrop(liveHero);
+                            if (!alb.themeColor) {
+                                applyAlbumTheme(alb, getAlbumCoverUrl(alb, 200));
+                            }
+                        }
+                    }
+                })
+                .catch(() => {});
+        });
     }
 
     /* =========================================================
@@ -684,9 +736,7 @@
         const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduceMotion) return;
 
-        const coverId = activeAlbum?.coverImageId || "";
-        const coverIdx = coverId ? photos.findIndex((p) => p && p.id === coverId) : 0;
-        heroSlideIndex = coverIdx >= 0 ? coverIdx : -1;
+        heroSlideIndex = 0;
 
         preloadHeroSlide(photos, heroSlideIndex + 1);
 
@@ -741,7 +791,7 @@
         clone.style.left = `${rect.left}px`;
         clone.style.width = `${rect.width}px`;
         clone.style.height = `${rect.height}px`;
-        clone.style.borderRadius = "14px";
+        clone.style.borderRadius = "0px";
 
         const img = document.createElement("img");
         img.src = coverUrl;
@@ -776,7 +826,7 @@
                     left: `${rect.left}px`,
                     width: `${rect.width}px`,
                     height: `${rect.height}px`,
-                    borderRadius: "14px",
+                    borderRadius: "0px",
                 },
                 {
                     top: `${targetTop}px`,
@@ -989,33 +1039,23 @@
     async function populateAlbumGallery(album) {
         const gen = ++loadGeneration;
         stopHeroCycle();
+        hideGridStatus();
         currentPhotos = [];
         renderedCount = 0;
         masonryGrid.innerHTML = "";
         loadMoreWrap.hidden = true;
 
         if (!album.driveFolderId && !(Array.isArray(album.photos) && album.photos.length)) {
-            showGridStatus(
-                "Gallery Coming Soon",
-                "Add a Google Drive folder ID for <span class=\"status-code\">" +
-                    album.slug +
-                    "</span> inside <span class=\"status-code\">albums/albums.json</span> to stream photographs automatically."
-            );
             setClosingBanner(album.fallbackCover || "");
             return;
         }
 
-        showGridStatus("Loading Photographs", "Preparing high-resolution frames...");
-
         let photos;
         try {
             photos = await loadAlbumPhotos(album);
-        } catch (err) {
+        } catch (_) {
             if (gen !== loadGeneration) return;
-            showGridStatus(
-                "Unable to Load Album",
-                "Check that this Google Drive folder is shared as <strong>Anyone with the link (Viewer)</strong> and that your Drive API key or Apps Script URL in <span class=\"status-code\">albums/albums.json</span> is active."
-            );
+            hideGridStatus();
             setClosingBanner(album.fallbackCover || "");
             return;
         }
@@ -1023,18 +1063,19 @@
         if (gen !== loadGeneration) return;
 
         if (!photos || !photos.length) {
-            showGridStatus("No Photographs Found", "This album folder does not contain any publicly viewable images yet.");
+            hideGridStatus();
             setClosingBanner(album.fallbackCover || "");
             return;
         }
 
         hideGridStatus();
         currentPhotos = photos;
+        refreshCardCoverInDom(album);
 
-        // If album had no explicit coverImageId, upgrade hero backdrop & adaptive color from first live Drive photo
-        if (!album.coverImageId && photos[0]) {
+        // Sync hero backdrop & adaptive color directly from the live folder's first photograph
+        if (photos[0]) {
             const firstCoverUrl = driveThumbUrl(photos[0], 1600);
-            if (!isFlipping) {
+            if (!isFlipping && firstCoverUrl && heroCoverImg.getAttribute("src") !== firstCoverUrl) {
                 setHeroBackdrop(firstCoverUrl);
             }
             if (!album.themeColor) {
@@ -1045,7 +1086,7 @@
         // Closing full-bleed wide highlight shot
         const closingPhoto = album.closingImageId
             ? { id: album.closingImageId }
-            : pickWidePhoto(photos, album.coverImageId || photos[0]?.id || null, true);
+            : pickWidePhoto(photos, photos[0]?.id || null, true);
         setClosingBanner(closingPhoto ? driveThumbUrl(closingPhoto, 1600) : album.fallbackCover || "");
 
         initColumns(getColumnCount());
@@ -1461,10 +1502,7 @@
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             appConfig = await res.json();
         } catch (_) {
-            showGridStatus(
-                "Album Data Unavailable",
-                "Could not load <span class=\"status-code\">albums/albums.json</span>."
-            );
+            hideGridStatus();
             return;
         }
 
@@ -1473,6 +1511,7 @@
         featuredAlbums = [...allFeaturedAlbums];
 
         await resolveRoute(false);
+        prefetchFeaturedAlbumCovers();
     }
 
     document.addEventListener("DOMContentLoaded", init);
