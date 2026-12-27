@@ -181,4 +181,51 @@ document.addEventListener('DOMContentLoaded', () => {
             contactForm.reset();
         });
     }
+
+    // 8. Convocation Photography Promo Popup (shows once per browser session)
+    const promoModal = document.getElementById('convocation-promo-modal');
+    const promoCard = document.getElementById('convocation-promo-card');
+    const promoCloseBtn = document.getElementById('promo-close-btn');
+    const PROMO_STORAGE_KEY = 'hariart_convocation_promo_dismissed';
+
+    if (promoModal) {
+        let promoDismissed = false;
+        try {
+            promoDismissed = sessionStorage.getItem(PROMO_STORAGE_KEY) === '1';
+        } catch (_) {}
+
+        function openPromoModal() {
+            promoModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => {
+                promoModal.classList.remove('opacity-0');
+                promoCard?.classList.remove('scale-95');
+            });
+        }
+
+        function closePromoModal() {
+            if (promoModal.hidden) return;
+            promoModal.classList.add('opacity-0');
+            promoCard?.classList.add('scale-95');
+            document.body.style.overflow = '';
+            try {
+                sessionStorage.setItem(PROMO_STORAGE_KEY, '1');
+            } catch (_) {}
+            setTimeout(() => {
+                promoModal.hidden = true;
+            }, 260);
+        }
+
+        promoCloseBtn?.addEventListener('click', closePromoModal);
+        promoModal.addEventListener('click', (e) => {
+            if (e.target === promoModal) closePromoModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !promoModal.hidden) closePromoModal();
+        });
+
+        if (!promoDismissed) {
+            setTimeout(openPromoModal, 600);
+        }
+    }
 });
