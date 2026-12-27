@@ -4,8 +4,8 @@
     --album-bg: #12161c;
     --album-bg-rgb: 18, 22, 28;
     --album-accent: #e5a93b;
-    --album-grid-gap: 7px;
-    --album-card-radius: 12px;
+    --album-grid-gap: 4px;
+    --album-card-radius: 8px;
     --album-card-border: rgba(255, 255, 255, 0.18);
     --album-card-border-hover: rgba(255, 255, 255, 0.44);
     --flip-ease: cubic-bezier(0.76, 0, 0.24, 1);
@@ -13,7 +13,15 @@
 
 @media (min-width: 640px) {
     :root {
+        --album-grid-gap: 8px;
+        --album-card-radius: 11px;
+    }
+}
+
+@media (min-width: 1024px) {
+    :root {
         --album-grid-gap: 10px;
+        --album-card-radius: 12px;
     }
 }
 
@@ -75,11 +83,11 @@ body.albums-app img {
     left: 0;
     right: 0;
     z-index: 30;
-    padding: 20px clamp(20px, 4.5vw, 56px);
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 10px;
     pointer-events: none;
 }
 
@@ -95,15 +103,22 @@ body.albums-app img {
 
 .brand-wordmark {
     pointer-events: auto;
-    color: rgba(255, 255, 255, 0.94);
+    color: rgba(255, 255, 255, 0.95);
     text-decoration: none;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
     flex-shrink: 0;
     transition: opacity 200ms ease;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 860px) {
+    .brand-wordmark {
+        font-size: 0.78rem;
+        letter-spacing: 0.28em;
+    }
 }
 
 .brand-wordmark:hover,
@@ -116,9 +131,10 @@ body.albums-app img {
     pointer-events: auto;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     -ms-overflow-style: none;
     padding: 0 24px 2px 0;
@@ -128,6 +144,7 @@ body.albums-app img {
 
 @media (min-width: 860px) {
     .category-tabs {
+        gap: 6px;
         mask-image: none;
         -webkit-mask-image: none;
         padding-right: 0;
@@ -140,20 +157,28 @@ body.albums-app img {
 
 .category-tab {
     flex-shrink: 0;
-    padding: 7px 14px;
+    padding: 6px 11px;
     border-radius: 9999px;
     border: 1px solid transparent;
     background: transparent;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(255, 255, 255, 0.76);
     font-family: inherit;
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     cursor: pointer;
     white-space: nowrap;
-    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.48);
     transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+@media (min-width: 860px) {
+    .category-tab {
+        padding: 7px 14px;
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+    }
 }
 
 .category-tab:hover,
@@ -165,8 +190,8 @@ body.albums-app img {
 
 .category-tab.is-active {
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.36);
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.38);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
 }
@@ -292,19 +317,31 @@ body.albums-app img {
     );
 }
 
-/* Left Legibility Scrim */
+/* Left & Mobile Legibility Scrim */
 .hero-scrim-left {
     position: absolute;
     inset: 0;
     z-index: 14;
     pointer-events: none;
     background: linear-gradient(
-        90deg,
-        rgba(var(--album-bg-rgb), 0.9) 0%,
-        rgba(var(--album-bg-rgb), 0.7) 36%,
-        rgba(var(--album-bg-rgb), 0.28) 64%,
-        rgba(var(--album-bg-rgb), 0.12) 100%
+        to top,
+        rgba(var(--album-bg-rgb), 0.92) 0%,
+        rgba(var(--album-bg-rgb), 0.72) 44%,
+        rgba(var(--album-bg-rgb), 0.34) 72%,
+        rgba(var(--album-bg-rgb), 0.14) 100%
     );
+}
+
+@media (min-width: 960px) {
+    .hero-scrim-left {
+        background: linear-gradient(
+            90deg,
+            rgba(var(--album-bg-rgb), 0.9) 0%,
+            rgba(var(--album-bg-rgb), 0.7) 36%,
+            rgba(var(--album-bg-rgb), 0.28) 64%,
+            rgba(var(--album-bg-rgb), 0.12) 100%
+        );
+    }
 }
 
 /* Seamless Bottom Fade into Theme Color */
@@ -329,9 +366,16 @@ body.albums-app img {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 18px;
     align-items: end;
-    padding: 124px 0 clamp(36px, 6vh, 64px);
+    padding: 96px 0 22px;
+}
+
+@media (min-width: 640px) {
+    .hero-inner {
+        gap: 28px;
+        padding: 116px 0 clamp(32px, 5vh, 52px);
+    }
 }
 
 @media (min-width: 960px) {
@@ -339,7 +383,7 @@ body.albums-app img {
         grid-template-columns: minmax(340px, 44%) minmax(0, 56%);
         gap: 32px;
         align-items: end;
-        padding-top: 104px;
+        padding: 104px 0 clamp(36px, 6vh, 64px);
     }
 
     .album-hero.is-private .hero-inner {
@@ -349,8 +393,14 @@ body.albums-app img {
 
 /* Left Copy Block */
 .hero-copy {
-    padding: 0 clamp(20px, 4.5vw, 56px);
+    padding: 0 16px;
     transition: opacity 280ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+    .hero-copy {
+        padding: 0 clamp(20px, 4.5vw, 56px);
+    }
 }
 
 .hero-copy.is-transitioning {
@@ -360,68 +410,113 @@ body.albums-app img {
 
 .hero-accent-dash {
     display: block;
-    width: 34px;
+    width: 28px;
     height: 3px;
     border-radius: 9999px;
     background-color: var(--album-accent);
-    margin-bottom: 16px;
+    margin-bottom: 10px;
+}
+
+@media (min-width: 640px) {
+    .hero-accent-dash {
+        width: 34px;
+        margin-bottom: 16px;
+    }
 }
 
 .hero-meta {
     margin: 0;
-    font-size: 0.76rem;
+    font-size: 0.68rem;
     font-weight: 600;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.hero-title {
-    margin: 10px 0 0;
-    font-family: "Barlow Condensed", "Manrope", sans-serif;
-    font-size: clamp(2.8rem, 6.2vw, 5.4rem);
-    font-weight: 800;
-    line-height: 0.94;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: #ffffff;
-    text-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-}
-
-.hero-description {
-    margin: 18px 0 0;
-    max-width: 470px;
-    font-size: clamp(0.88rem, 1.2vw, 1rem);
-    font-style: italic;
-    font-weight: 400;
-    line-height: 1.68;
     color: rgba(255, 255, 255, 0.84);
 }
 
+@media (min-width: 640px) {
+    .hero-meta {
+        font-size: 0.76rem;
+        letter-spacing: 0.24em;
+    }
+}
+
+.hero-title {
+    margin: 8px 0 0;
+    font-family: "Barlow Condensed", "Manrope", sans-serif;
+    font-size: clamp(2.25rem, 9.2vw, 3.2rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 8px 32px rgba(0, 0, 0, 0.42);
+}
+
+@media (min-width: 640px) {
+    .hero-title {
+        margin-top: 10px;
+        font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+        line-height: 0.94;
+    }
+}
+
+.hero-description {
+    margin: 10px 0 0;
+    max-width: 470px;
+    font-size: 0.84rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.54;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+@media (min-width: 640px) {
+    .hero-description {
+        margin-top: 18px;
+        font-size: clamp(0.88rem, 1.2vw, 1rem);
+        line-height: 1.68;
+    }
+}
+
 .hero-actions {
-    margin-top: 28px;
+    margin-top: 16px;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
+}
+
+@media (min-width: 640px) {
+    .hero-actions {
+        margin-top: 28px;
+        gap: 14px;
+    }
 }
 
 .hero-pill-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 28px;
+    padding: 10px 22px;
     border-radius: 9999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.8);
-    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(8px);
     color: #ffffff;
     font-family: inherit;
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     cursor: pointer;
     transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+@media (min-width: 640px) {
+    .hero-pill-btn {
+        padding: 12px 28px;
+        font-size: 0.74rem;
+        letter-spacing: 0.2em;
+    }
 }
 
 .hero-pill-btn:hover,
@@ -433,8 +528,8 @@ body.albums-app img {
 }
 
 .hero-copy-btn {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     border-radius: 9999px;
     border: none;
     background: var(--album-accent);
@@ -447,6 +542,13 @@ body.albums-app img {
     transition: transform 200ms ease, filter 200ms ease;
 }
 
+@media (min-width: 640px) {
+    .hero-copy-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
+
 .hero-copy-btn:hover,
 .hero-copy-btn:focus-visible {
     transform: translateY(-2px) scale(1.04);
@@ -457,10 +559,17 @@ body.albums-app img {
 /* Right Expanding-Card Carousel Area */
 .hero-carousel-wrap {
     min-width: 0;
-    padding-left: clamp(20px, 4.5vw, 0px);
+    padding-left: 16px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
+}
+
+@media (min-width: 640px) {
+    .hero-carousel-wrap {
+        padding-left: clamp(20px, 4.5vw, 0px);
+        gap: 20px;
+    }
 }
 
 @media (min-width: 960px) {
@@ -472,28 +581,56 @@ body.albums-app img {
 .carousel-viewport {
     width: 100%;
     overflow: hidden;
-    padding: 8px 0 12px;
+    padding: 4px 0 8px;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+@media (min-width: 640px) {
+    .carousel-viewport {
+        padding: 8px 0 12px;
+    }
+}
+
+.carousel-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+.carousel-viewport.is-dragging .carousel-card {
+    pointer-events: none;
+    transition: none;
 }
 
 .carousel-track {
     display: flex;
     align-items: stretch;
-    gap: 16px;
+    gap: 10px;
     will-change: transform;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Portrait Upcoming Album Card (2:3, rounded 14px) */
+@media (min-width: 640px) {
+    .carousel-track {
+        gap: 16px;
+    }
+}
+
+.carousel-track.is-dragging {
+    transition: none;
+}
+
+/* Portrait Upcoming Album Card (2:3, rounded 12px–14px) */
 .carousel-card {
     position: relative;
-    flex: 0 0 clamp(148px, 21vw, 208px);
+    flex: 0 0 clamp(118px, 31.5vw, 146px);
     aspect-ratio: 2 / 3;
-    border-radius: 14px;
+    border-radius: 12px;
     overflow: hidden;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     background: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
-    cursor: pointer;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+    cursor: inherit;
     text-align: left;
     appearance: none;
     -webkit-appearance: none;
@@ -502,6 +639,14 @@ body.albums-app img {
         border-color 240ms ease,
         opacity 320ms ease,
         box-shadow 260ms ease;
+}
+
+@media (min-width: 640px) {
+    .carousel-card {
+        flex: 0 0 clamp(154px, 21vw, 208px);
+        border-radius: 14px;
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+    }
 }
 
 .carousel-card:hover,
@@ -533,63 +678,99 @@ body.albums-app img {
     pointer-events: none;
     background: linear-gradient(
         to top,
-        rgba(8, 10, 14, 0.88) 0%,
-        rgba(8, 10, 14, 0.32) 45%,
+        rgba(8, 10, 14, 0.9) 0%,
+        rgba(8, 10, 14, 0.36) 46%,
         rgba(8, 10, 14, 0.04) 100%
     );
 }
 
 .carousel-card-info {
     position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 14px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
     z-index: 4;
     pointer-events: none;
 }
 
+@media (min-width: 640px) {
+    .carousel-card-info {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
 .carousel-card-cat {
     display: block;
-    font-size: 0.62rem;
+    font-size: 0.54rem;
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.72);
-    margin-bottom: 4px;
+    color: rgba(255, 255, 255, 0.74);
+    margin-bottom: 3px;
+}
+
+@media (min-width: 640px) {
+    .carousel-card-cat {
+        font-size: 0.62rem;
+        letter-spacing: 0.2em;
+        margin-bottom: 4px;
+    }
 }
 
 .carousel-card-title {
     display: block;
     font-family: "Barlow Condensed", "Manrope", sans-serif;
-    font-size: clamp(0.95rem, 1.3vw, 1.18rem);
+    font-size: 0.82rem;
     font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: 0.02em;
+    line-height: 1.06;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
     overflow-wrap: break-word;
     color: #ffffff;
+}
+
+@media (min-width: 640px) {
+    .carousel-card-title {
+        font-size: clamp(0.98rem, 1.3vw, 1.18rem);
+        letter-spacing: 0.02em;
+    }
 }
 
 /* Carousel Controls Below Cards */
 .carousel-controls {
     display: flex;
     align-items: center;
-    gap: 18px;
-    padding-right: clamp(20px, 4.5vw, 56px);
+    gap: 12px;
+    padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+    .carousel-controls {
+        gap: 18px;
+        padding-right: clamp(20px, 4.5vw, 56px);
+    }
 }
 
 .carousel-nav-btns {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
 }
 
+@media (min-width: 640px) {
+    .carousel-nav-btns {
+        gap: 10px;
+    }
+}
+
 .carousel-arrow-btn {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.42);
     background: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(8px);
     color: #ffffff;
@@ -598,6 +779,13 @@ body.albums-app img {
     justify-content: center;
     cursor: pointer;
     transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+@media (min-width: 640px) {
+    .carousel-arrow-btn {
+        width: 42px;
+        height: 42px;
+    }
 }
 
 .carousel-arrow-btn:hover,
@@ -626,7 +814,7 @@ body.albums-app img {
 
 .carousel-counter {
     font-family: "Barlow Condensed", "Manrope", sans-serif;
-    font-size: 1.9rem;
+    font-size: 1.55rem;
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0.04em;
@@ -634,6 +822,12 @@ body.albums-app img {
     font-variant-numeric: tabular-nums;
     min-width: 2ch;
     text-align: right;
+}
+
+@media (min-width: 640px) {
+    .carousel-counter {
+        font-size: 1.9rem;
+    }
 }
 
 /* =========================================================
@@ -645,7 +839,7 @@ body.albums-app img {
     width: 100%;
     max-width: 1680px;
     margin: 0 auto;
-    padding: 12px 8px 0;
+    padding: 6px 6px 0;
     transition: opacity 320ms ease;
 }
 
@@ -655,7 +849,7 @@ body.albums-app img {
 
 @media (min-width: 640px) {
     .album-grid-section {
-        padding: 16px 14px 0;
+        padding: 14px 12px 0;
     }
 }
 
