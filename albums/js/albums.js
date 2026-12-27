@@ -174,7 +174,7 @@
         if (Array.isArray(album.photos) && album.photos.length > 0) {
             return driveThumbUrl(album.photos[0], width);
         }
-        return album.fallbackCover || "";
+        return "";
     }
 
     /* =========================================================
@@ -473,13 +473,22 @@
 
     function refreshCardCoverInDom(album) {
         if (!album || !carouselTrack) return;
-        const cardImg = carouselTrack.querySelector(
-            `.carousel-card[data-slug="${CSS.escape(album.slug)}"] .carousel-card-img`
-        );
+        const card = carouselTrack.querySelector(`.carousel-card[data-slug="${CSS.escape(album.slug)}"]`);
+        if (!card) return;
+        const cardImg = card.querySelector(".carousel-card-img");
         if (!cardImg) return;
+
         const nextSrc = getAlbumCoverUrl(album, 800);
-        if (nextSrc && cardImg.getAttribute("src") !== nextSrc) {
-            cardImg.src = nextSrc;
+        if (nextSrc) {
+            card.classList.remove("is-empty-glass");
+            cardImg.hidden = false;
+            if (cardImg.getAttribute("src") !== nextSrc) {
+                cardImg.src = nextSrc;
+            }
+        } else {
+            card.classList.add("is-empty-glass");
+            cardImg.hidden = true;
+            cardImg.removeAttribute("src");
         }
     }
 
@@ -622,19 +631,28 @@
         carouselTrack.innerHTML = "";
 
         upcoming.forEach(({ album, featuredIdx }) => {
+            const coverUrl = getAlbumCoverUrl(album, 800);
             const card = document.createElement("button");
             card.type = "button";
-            card.className = "carousel-card";
+            card.className = "carousel-card" + (coverUrl ? "" : " is-empty-glass");
             card.setAttribute("role", "listitem");
             card.setAttribute("data-slug", album.slug);
             card.setAttribute("aria-label", `Select ${album.title}`);
 
             const img = document.createElement("img");
             img.className = "carousel-card-img";
-            img.src = getAlbumCoverUrl(album, 800);
             img.alt = "";
             img.draggable = false;
             img.referrerPolicy = "no-referrer";
+            img.onerror = () => {
+                img.hidden = true;
+                card.classList.add("is-empty-glass");
+            };
+            if (coverUrl) {
+                img.src = coverUrl;
+            } else {
+                img.hidden = true;
+            }
 
             const shield = document.createElement("div");
             shield.className = "photo-shield";
@@ -690,9 +708,14 @@
 
     function setHeroBackdrop(url) {
         if (!url) {
+            albumHero.classList.add("is-empty-glass");
             heroCoverImg.classList.remove("is-loaded");
+            heroCoverPrev.classList.remove("is-loaded");
+            heroCoverImg.removeAttribute("src");
+            heroCoverPrev.removeAttribute("src");
             return;
         }
+        albumHero.classList.remove("is-empty-glass");
         if (heroCoverImg.getAttribute("src") === url && heroCoverImg.classList.contains("is-loaded")) {
             return;
         }
@@ -709,6 +732,12 @@
             requestAnimationFrame(() => {
                 heroCoverImg.classList.add("is-loaded");
             });
+        };
+        heroCoverImg.onerror = () => {
+            heroCoverImg.classList.remove("is-loaded");
+            if (!heroCoverPrev.classList.contains("is-loaded")) {
+                albumHero.classList.add("is-empty-glass");
+            }
         };
         heroCoverImg.src = url;
     }
@@ -1046,7 +1075,7 @@
         loadMoreWrap.hidden = true;
 
         if (!album.driveFolderId && !(Array.isArray(album.photos) && album.photos.length)) {
-            setClosingBanner(album.fallbackCover || "");
+            setClosingBanner("");
             return;
         }
 
@@ -1056,7 +1085,7 @@
         } catch (_) {
             if (gen !== loadGeneration) return;
             hideGridStatus();
-            setClosingBanner(album.fallbackCover || "");
+            setClosingBanner("");
             return;
         }
 
@@ -1064,7 +1093,10 @@
 
         if (!photos || !photos.length) {
             hideGridStatus();
-            setClosingBanner(album.fallbackCover || "");
+            if (!isFlipping && !album.coverImageId) {
+                setHeroBackdrop("");
+            }
+            setClosingBanner("");
             return;
         }
 
@@ -1087,7 +1119,7 @@
         const closingPhoto = album.closingImageId
             ? { id: album.closingImageId }
             : pickWidePhoto(photos, photos[0]?.id || null, true);
-        setClosingBanner(closingPhoto ? driveThumbUrl(closingPhoto, 1600) : album.fallbackCover || "");
+        setClosingBanner(closingPhoto ? driveThumbUrl(closingPhoto, 1600) : "");
 
         initColumns(getColumnCount());
         renderNextBatch();
