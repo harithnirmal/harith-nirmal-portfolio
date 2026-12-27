@@ -122,21 +122,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Render Portfolio Marquee + Filterable Grid + Lightbox
-    const marqueeWrap = document.getElementById('portfolio-marquee-wrap');
+    // 5. Render Continuous Portfolio Marquee (Each card links straight to the Albums page)
     const marqueeTrack = document.getElementById('portfolio-marquee-track');
-    const filteredGrid = document.getElementById('portfolio-filtered-grid');
-    const filterButtons = document.querySelectorAll('.filter-btn');
 
-    let activePhotos = PORTFOLIO_PHOTOS;
-    let lightboxIndex = 0;
-
-    function createPhotoCard(photo, idx, isMarquee) {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = isMarquee
-            ? 'text-left group relative w-[220px] sm:w-[280px] md:w-[400px] shrink-0 aspect-[3/4] overflow-hidden bg-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black'
-            : 'text-left group relative w-full aspect-[3/4] overflow-hidden bg-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black';
+    function createPhotoCard(photo) {
+        const card = document.createElement('a');
+        card.href = 'albums/';
+        card.className =
+            'block text-left group relative w-[220px] sm:w-[280px] md:w-[400px] shrink-0 aspect-[3/4] overflow-hidden bg-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black';
         card.innerHTML = `
             <img src="${photo.src}" alt="${photo.subtitle} — ${photo.category}" loading="lazy"
                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -145,114 +138,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h3 class="text-white text-base sm:text-2xl font-bold uppercase leading-none">${photo.category}</h3>
             </div>
         `;
-        card.addEventListener('click', () => openLightbox(idx));
         return card;
     }
 
     if (marqueeTrack) {
         // Append twice for seamless infinite loop
-        [...PORTFOLIO_PHOTOS, ...PORTFOLIO_PHOTOS].forEach((photo, i) => {
-            marqueeTrack.appendChild(createPhotoCard(photo, i % PORTFOLIO_PHOTOS.length, true));
+        [...PORTFOLIO_PHOTOS, ...PORTFOLIO_PHOTOS].forEach((photo) => {
+            marqueeTrack.appendChild(createPhotoCard(photo));
         });
     }
-
-    filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const cat = btn.getAttribute('data-filter');
-            filterButtons.forEach(b => {
-                b.classList.remove('active', 'bg-black', 'text-white', 'border-black');
-                b.classList.add('border-black/30', 'text-black');
-            });
-            btn.classList.add('active', 'bg-black', 'text-white', 'border-black');
-            btn.classList.remove('border-black/30');
-
-            if (cat === 'all') {
-                activePhotos = PORTFOLIO_PHOTOS;
-                if (marqueeWrap) marqueeWrap.hidden = false;
-                if (filteredGrid) filteredGrid.hidden = true;
-            } else {
-                activePhotos = PORTFOLIO_PHOTOS.filter(p => p.category === cat);
-                if (marqueeWrap) marqueeWrap.hidden = true;
-                if (filteredGrid) {
-                    filteredGrid.innerHTML = '';
-                    activePhotos.forEach((photo, idx) => {
-                        filteredGrid.appendChild(createPhotoCard(photo, idx, false));
-                    });
-                    filteredGrid.hidden = false;
-                }
-            }
-        });
-    });
-
-    // Lightbox Controls
-    const lightbox = document.getElementById('photo-lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxSub = document.getElementById('lightbox-sub');
-    const lightboxTitle = document.getElementById('lightbox-title');
-
-    function updateLightbox() {
-        const photo = activePhotos[lightboxIndex];
-        if (!photo || !lightboxImg) return;
-        lightboxImg.src = photo.src;
-        lightboxImg.alt = `${photo.subtitle} — ${photo.category}`;
-        if (lightboxSub) lightboxSub.textContent = photo.subtitle;
-        if (lightboxTitle) lightboxTitle.textContent = photo.category;
-    }
-
-    function openLightbox(idx) {
-        lightboxIndex = idx;
-        updateLightbox();
-        if (lightbox) {
-            lightbox.hidden = false;
-            document.body.style.overflow = 'hidden';
-        }
-    }
-
-    function closeLightbox() {
-        if (lightbox) {
-            lightbox.hidden = true;
-            document.body.style.overflow = '';
-        }
-    }
-
-    document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
-    document.getElementById('lightbox-prev')?.addEventListener('click', () => {
-        lightboxIndex = (lightboxIndex - 1 + activePhotos.length) % activePhotos.length;
-        updateLightbox();
-    });
-    document.getElementById('lightbox-next')?.addEventListener('click', () => {
-        lightboxIndex = (lightboxIndex + 1) % activePhotos.length;
-        updateLightbox();
-    });
-    lightbox?.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-    });
-
-    // Touch swipe navigation inside Lightbox for mobile
-    let lbTouchStartX = 0;
-    lightbox?.addEventListener('touchstart', (e) => {
-        lbTouchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
-    lightbox?.addEventListener('touchend', (e) => {
-        const dx = e.changedTouches[0].clientX - lbTouchStartX;
-        if (Math.abs(dx) > 40) {
-            lightboxIndex = (lightboxIndex + (dx < 0 ? 1 : -1) + activePhotos.length) % activePhotos.length;
-            updateLightbox();
-        }
-    }, { passive: true });
-
-    document.addEventListener('keydown', (e) => {
-        if (!lightbox || lightbox.hidden) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') {
-            lightboxIndex = (lightboxIndex - 1 + activePhotos.length) % activePhotos.length;
-            updateLightbox();
-        }
-        if (e.key === 'ArrowRight') {
-            lightboxIndex = (lightboxIndex + 1) % activePhotos.length;
-            updateLightbox();
-        }
-    });
 
     // 6. Service Buttons -> Scroll to Contact & Pre-select Service
     document.querySelectorAll('[data-book-service]').forEach(btn => {
